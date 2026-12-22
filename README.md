@@ -1,6 +1,8 @@
-# 宝宝启蒙小课堂 · 使用与验收说明
+# 宝宝启蒙小课堂
 
-交付文件（均在同一目录）：
+访问地址：https://teishcky.github.io/baby-learn/
+
+交付文件：
 
 - `index.html`：新版单文件成品（约 92 KB，纯 HTML + CSS + JavaScript，无框架、无外链、无图片）。
 - `manifest.webmanifest`、`sw.js`、`icons/`：PWA 应用清单、离线缓存脚本与图标，部署时与 `index.html` 放在同一目录。
