@@ -1,0 +1,2701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#F5F6FF">
+<meta name="apple-mobile-web-app-title" content="宝宝启蒙">
+<meta name="application-name" content="宝宝启蒙小课堂">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<title>宝宝启蒙小课堂</title>
+<style>
+/* ============================================================
+   设计变量
+   ============================================================ */
+:root{
+  --ink: #2E3454;
+  --ink-2: #697294;
+  --muted: #9AA3C0;
+  --line: #E9ECF7;
+  --card: #FFFFFF;
+  --primary: #5F86F2;
+  --primary-deep: #4B70DE;
+  --side-w: clamp(168px, 17.5vw, 228px);
+
+  --font: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-play: "Trebuchet MS", "Verdana", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-letter: "Comic Sans MS", "Chalkboard SE", "Comic Sans", "Trebuchet MS", var(--font-play);
+  --emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Segoe UI Symbol", sans-serif;
+
+  --shadow-card: 0 14px 36px rgba(97, 112, 178, .10), 0 2px 6px rgba(97, 112, 178, .04);
+  --shadow-soft: 0 8px 22px rgba(97, 112, 178, .08);
+}
+
+*, *::before, *::after{
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body{
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+body{
+  height: 100vh;
+  height: 100dvh;
+  background: #F6F5FD;
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+
+[hidden]{ display: none !important; }
+
+button{
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+button:focus-visible,
+.stage:focus-visible{
+  outline: 3px solid rgba(95, 134, 242, .48);
+  outline-offset: 3px;
+}
+
+.sr-only{
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+ruby{
+  ruby-position: over;
+  -webkit-ruby-position: before;
+}
+ruby rt{
+  font-family: var(--font);
+  font-size: .44em;
+  font-weight: 600;
+  color: #8D96B4;
+  letter-spacing: .03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   单壳布局：左侧导航 + 右侧页面
+   ============================================================ */
+.shell{
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ---------- 侧边栏 ---------- */
+.sidebar{
+  position: relative;
+  z-index: 3;
+  flex: none;
+  width: var(--side-w);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(16px, 2.6vh, 24px) clamp(10px, 1.2vw, 16px) clamp(12px, 1.8vh, 18px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .96) 0%, rgba(252, 252, 255, .94) 100%);
+  border-right: 1px solid rgba(226, 230, 246, .9);
+  box-shadow: 6px 0 24px rgba(105, 118, 180, .04);
+}
+
+.brand{
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 5px 10px;
+}
+.brand-logo{
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--emoji);
+  font-size: 25px;
+  line-height: 1;
+  background: linear-gradient(135deg, #E9E2FF 0%, #F8E2F2 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .8), 0 7px 16px rgba(126, 108, 226, .16);
+}
+.brand-text{
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.brand-name{
+  font-size: clamp(16px, 1.45vw, 19px);
+  font-weight: 800;
+  color: #343A5E;
+  line-height: 1.24;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.brand-sub{
+  margin-top: 4px;
+  font-size: 8px;
+  font-weight: 700;
+  color: #AEB5CB;
+  letter-spacing: .13em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.side-rule{
+  flex: none;
+  height: 1px;
+  margin: 4px 4px 12px;
+  background: linear-gradient(90deg, rgba(232, 235, 247, 0) 0%, #E8EBF7 14%, #E8EBF7 86%, rgba(232, 235, 247, 0) 100%);
+}
+
+.nav{
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.nav::-webkit-scrollbar{ display: none; }
+
+.nav-item{
+  flex: none;
+  width: 100%;
+  min-height: 50px;
+  height: clamp(48px, 6.8vh, 56px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-radius: 16px;
+  color: #5D6788;
+  font-size: clamp(15px, 1.7vw, 17px);
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-align: left;
+  transition: background .18s ease, color .18s ease, transform .12s ease, box-shadow .18s ease;
+}
+.nav-ico{
+  flex: none;
+  width: 24px;
+  font-family: var(--emoji);
+  font-size: 20px;
+  line-height: 1;
+  text-align: center;
+  transition: transform .18s ease;
+}
+.nav-label{ white-space: nowrap; }
+.nav-item:hover:not(.is-active){ background: #F5F4FC; color: #444D74; }
+.nav-item:active{ transform: scale(.98); }
+.nav-item.is-active{
+  color: #5A4FD4;
+  background: linear-gradient(100deg, #ECE7FF 0%, #F5E7F8 58%, #FCE7F2 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(178, 165, 240, .55), 0 6px 16px rgba(124, 108, 240, .11);
+}
+.nav-item.is-active .nav-ico{ transform: scale(1.08); }
+
+.nav-group{
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #AFB6CD;
+  letter-spacing: .1em;
+  line-height: 1.4;
+}
+.nav-group::after{
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #EEF0F8;
+}
+
+.side-foot{
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+}
+.fs-btn{
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #7C85A3;
+  background: #FAFAFE;
+  box-shadow: inset 0 0 0 1px #E9ECF7;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background .15s ease, color .15s ease, transform .12s ease;
+}
+.fs-btn svg{ width: 17px; height: 17px; display: block; }
+.fs-btn .icon-exit{ display: none; }
+.fs-btn.is-fs .icon-enter{ display: none; }
+.fs-btn.is-fs .icon-exit{ display: block; }
+.fs-btn:hover{ background: #FFFFFF; color: #4F5C86; }
+.fs-btn:active{ transform: scale(.97); }
+.side-note{
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: #B3B9CE;
+  letter-spacing: .06em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* ---------- 右侧主区域 ---------- */
+.main{
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: clamp(16px, 2.6vh, 24px) clamp(16px, 2.6vw, 34px) clamp(14px, 2.2vh, 22px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  background:
+    radial-gradient(900px 520px at 10% -8%, rgba(198, 212, 255, .58) 0%, rgba(198, 212, 255, 0) 62%),
+    radial-gradient(820px 600px at 100% 102%, rgba(252, 212, 234, .55) 0%, rgba(252, 212, 234, 0) 60%),
+    linear-gradient(135deg, #F5F6FF 0%, #F8F7FF 46%, #FCF5FA 100%);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.main::-webkit-scrollbar{ display: none; }
+
+.view-host{
+  height: 100%;
+  min-height: 0;
+}
+
+.view{
+  height: 100%;
+  min-height: 0;
+}
+.view-enter{
+  animation: viewIn .32s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes viewIn{
+  from{ opacity: 0; transform: translateY(8px); }
+  to{ opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   首页
+   ============================================================ */
+.home-view{
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.6vh, 18px);
+  padding: 2px 2px 4px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.home-view::-webkit-scrollbar{ display: none; }
+
+.hero{
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(10px, 1.4vw, 18px);
+  padding: clamp(14px, 2.2vh, 22px) clamp(16px, 2.2vw, 28px);
+  border-radius: 28px;
+  background: linear-gradient(115deg, #DDE9FF 0%, #E9E5FF 46%, #FBE3F1 100%);
+  box-shadow: 0 12px 30px rgba(122, 132, 200, .12), inset 0 1px 0 rgba(255, 255, 255, .75);
+  overflow: hidden;
+}
+.hero::before{
+  content: "";
+  position: absolute;
+  width: 190px; height: 190px;
+  right: 16%; top: -124px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .28);
+  pointer-events: none;
+}
+.hero::after{
+  content: "";
+  position: absolute;
+  width: 150px; height: 150px;
+  left: -54px; bottom: -104px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .24);
+  pointer-events: none;
+}
+.hero-copy{
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+.hero-eyebrow{
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 4px;
+  font-size: clamp(12px, 1.3vw, 14px);
+  font-weight: 700;
+  color: #6D77A8;
+  letter-spacing: .04em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.hero h1{
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 800;
+  color: #2C3357;
+  line-height: 1.2;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.hero-date{
+  margin: 5px 0 0;
+  font-size: clamp(15px, 1.75vw, 19px);
+  font-weight: 700;
+  color: #4C5885;
+  line-height: 1.35;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.hero-sub{
+  margin: 3px 0 0;
+  font-size: clamp(12px, 1.45vw, 15px);
+  font-weight: 500;
+  color: #727CA3;
+  line-height: 1.45;
+}
+
+.hero-stats{
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  gap: clamp(7px, .9vw, 10px);
+}
+.stat{
+  min-width: clamp(76px, 7.4vw, 96px);
+  padding: clamp(8px, 1.3vh, 13px) 9px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+  background: rgba(255, 255, 255, .74);
+  box-shadow: 0 6px 16px rgba(124, 135, 200, .10), inset 0 0 0 1px rgba(255, 255, 255, .85);
+}
+.stat-label{
+  font-size: clamp(10.5px, 1.05vw, 12px);
+  font-weight: 600;
+  color: #7D86A8;
+  letter-spacing: .02em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.stat-num{
+  font-size: clamp(20px, 2.2vw, 27px);
+  font-weight: 800;
+  color: #33406E;
+  line-height: 1.12;
+  letter-spacing: .01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* 今日推荐 */
+.today-card{
+  flex: 1 0 auto;
+  min-height: 258px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.2vh, 12px);
+  padding: clamp(14px, 2vh, 20px) clamp(14px, 1.8vw, 22px);
+  border-radius: 26px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+.card-head{
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px;
+}
+.card-heading{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.heading-ico{
+  flex: none;
+  font-family: var(--emoji);
+  font-size: 22px;
+  line-height: 1;
+}
+.card-heading h2{
+  margin: 0;
+  font-size: clamp(19px, 2.1vw, 24px);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.mini-chip{
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #F1EEFF;
+  color: #6D5FD8;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.head-note{
+  flex: none;
+  font-size: clamp(11.5px, 1.2vw, 13px);
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pick-list{
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(8px, 1.1vh, 11px);
+}
+.pick-row{
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 58px;
+  max-height: 98px;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.2vw, 14px);
+  padding: 7px clamp(10px, 1.2vw, 16px);
+  border-radius: 18px;
+  background: #F8F9FE;
+  box-shadow: inset 0 0 0 1px rgba(232, 235, 248, .9);
+  text-align: left;
+  transition: transform .12s ease, background .15s ease, box-shadow .15s ease;
+}
+.pick-row:hover{
+  background: #FFFFFF;
+  box-shadow: 0 8px 20px rgba(97, 112, 178, .12), inset 0 0 0 1px #E4E9FA;
+}
+.pick-row:active{
+  transform: translateY(1px) scale(.995);
+}
+.pick-tag{
+  flex: none;
+  min-width: clamp(62px, 6.8vw, 84px);
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: clamp(14px, 1.45vw, 16px);
+  font-weight: 800;
+  letter-spacing: .04em;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(80, 95, 160, .14);
+}
+.tag-pinyin{ background: linear-gradient(135deg, #8574EF 0%, #6B5AE0 100%); }
+.tag-numbers{ background: linear-gradient(135deg, #64A0F1 0%, #4680E2 100%); }
+.tag-colors{ background: linear-gradient(135deg, #EC8DB8 0%, #D96C9D 100%); }
+.tag-shapes{ background: linear-gradient(135deg, #F0A35C 0%, #DF8740 100%); }
+.tag-english{ background: linear-gradient(135deg, #54BAB5 0%, #349791 100%); }
+
+.pick-body{
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pick-title{
+  font-size: clamp(17px, 1.9vw, 21px);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pick-sub{
+  font-size: clamp(12px, 1.3vw, 14px);
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.3;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pick-go{
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #5B78DC;
+  background: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(92, 112, 190, .12), inset 0 0 0 1.5px #E5EAFC;
+  transition: transform .15s ease, background .15s ease, color .15s ease;
+}
+.pick-go svg{
+  width: 18px; height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pick-row:hover .pick-go{
+  background: #5F86F2;
+  color: #FFFFFF;
+  transform: translateX(2px);
+}
+
+/* 首页下方两张提示卡 */
+.home-bottom{
+  flex: none;
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  gap: clamp(12px, 1.5vw, 18px);
+  align-items: stretch;
+}
+.discovery-card,
+.tips-card{
+  min-height: clamp(152px, 20vh, 184px);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(14px, 1.8vh, 18px) clamp(16px, 1.8vw, 22px);
+  border-radius: 26px;
+  box-shadow: var(--shadow-soft);
+}
+.discovery-card{
+  gap: clamp(5px, .8vh, 8px);
+  background: linear-gradient(135deg, #E8F8F1 0%, #F3FBF7 56%, #ECF9F4 100%);
+  box-shadow: var(--shadow-soft), inset 0 0 0 1px rgba(205, 237, 223, .9);
+}
+.tips-card{
+  gap: 6px;
+  background: linear-gradient(135deg, #FFF3E5 0%, #FFF9F2 60%, #FFF3E8 100%);
+  box-shadow: var(--shadow-soft), inset 0 0 0 1px rgba(250, 229, 208, .95);
+}
+.bottom-head{
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: clamp(14px, 1.45vw, 16px);
+  font-weight: 800;
+  color: #3B456A;
+  line-height: 1.4;
+  letter-spacing: .01em;
+}
+.bottom-ico{
+  flex: none;
+  font-family: var(--emoji);
+  font-size: 17px;
+  line-height: 1;
+}
+.mini-chip--mint{
+  height: 22px;
+  padding: 0 8px;
+  margin-left: 2px;
+  background: rgba(255, 255, 255, .74);
+  color: #4E9882;
+  font-size: 11px;
+}
+.disc-body{
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.disc-emoji{
+  flex: none;
+  width: clamp(42px, 6vh, 52px);
+  height: clamp(42px, 6vh, 52px);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--emoji);
+  font-size: clamp(24px, 3.6vh, 30px);
+  line-height: 1;
+  background: rgba(255, 255, 255, .74);
+  box-shadow: 0 4px 10px rgba(90, 130, 115, .08), inset 0 0 0 1px rgba(255, 255, 255, .85);
+}
+.disc-copy{ min-width: 0; }
+.disc-copy h3{
+  margin: 0;
+  font-size: clamp(16px, 1.65vw, 19px);
+  font-weight: 800;
+  color: #2F3D55;
+  line-height: 1.35;
+  letter-spacing: .01em;
+}
+.disc-copy p{
+  margin: 3px 0 0;
+  font-size: clamp(12px, 1.25vw, 13.5px);
+  font-weight: 500;
+  color: #647886;
+  line-height: 1.55;
+}
+.go-btn{
+  flex: none;
+  align-self: flex-start;
+  height: 42px;
+  padding: 0 16px 0 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #7EA8F8 0%, #5C87F1 100%);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  line-height: 1;
+  box-shadow: 0 6px 14px rgba(90, 125, 235, .25), inset 0 1px 0 rgba(255, 255, 255, .25);
+  transition: transform .12s ease, filter .15s ease, box-shadow .15s ease;
+}
+.go-btn svg{
+  width: 16px; height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.go-btn:hover{ filter: brightness(1.03); }
+.go-btn:active{ transform: translateY(2px); box-shadow: 0 2px 8px rgba(90, 125, 235, .22); }
+
+.tip-list{
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+.tip-list li{
+  position: relative;
+  padding-left: 15px;
+  font-size: clamp(12px, 1.22vw, 13.5px);
+  font-weight: 600;
+  color: #6E6680;
+  line-height: 1.55;
+}
+.tip-list li::before{
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .64em;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #F3B37A;
+}
+
+/* ============================================================
+   学习模块页
+   ============================================================ */
+.module-view{
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.5vh, 16px);
+  height: 100%;
+}
+
+.page-head{
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: clamp(52px, 7.6vh, 64px);
+  padding: 2px 4px 0;
+}
+.head-main{
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.2vw, 14px);
+  min-width: 0;
+}
+.head-icon{
+  flex: none;
+  width: clamp(48px, 6.4vh, 60px);
+  height: clamp(48px, 6.4vh, 60px);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--emoji);
+  font-size: clamp(25px, 3.3vh, 32px);
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .75), 0 8px 16px rgba(110, 120, 190, .10);
+}
+.head-icon.tone-violet{ background: linear-gradient(135deg, #EAE4FF 0%, #F8E5F5 100%); }
+.head-icon.tone-sky{ background: linear-gradient(135deg, #DFEEFF 0%, #EAF6FF 100%); }
+.head-icon.tone-rose{ background: linear-gradient(135deg, #FFE5F0 0%, #FFF0E4 100%); }
+.head-icon.tone-peach{ background: linear-gradient(135deg, #FFEBD3 0%, #FFF5E6 100%); }
+.head-icon.tone-mint{ background: linear-gradient(135deg, #DDF5F0 0%, #E8F2FF 100%); }
+
+.head-text{ min-width: 0; }
+.head-title-row{
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.head-title-row h1{
+  margin: 0;
+  font-size: clamp(22px, 2.6vw, 31px);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.head-pinyin{
+  font-size: clamp(11px, 1.05vw, 13px);
+  font-weight: 600;
+  color: #A0A8C3;
+  letter-spacing: .03em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.head-sub{
+  margin: 3px 0 0;
+  font-size: clamp(12px, 1.22vw, 14px);
+  font-weight: 600;
+  color: #8A93B2;
+  line-height: 1.45;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.head-actions{
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: clamp(6px, .7vw, 10px);
+}
+.count-chip{
+  flex: none;
+  height: 46px;
+  padding: 0 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #FFF5DC;
+  color: #B37B18;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px rgba(247, 215, 141, .78);
+}
+.count-chip .star{
+  color: #F3B33D;
+  font-size: 15px;
+  line-height: 1;
+}
+.count-chip b{
+  margin-right: 1px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #A96E0B;
+}
+.listen-btn{
+  flex: none;
+  height: 46px;
+  padding: 0 clamp(12px, 1.4vw, 17px);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: #FFFFFF;
+  color: #4E76DF;
+  font-size: clamp(13px, 1.32vw, 15px);
+  font-weight: 800;
+  letter-spacing: .01em;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 5px 14px rgba(95, 125, 230, .10), inset 0 0 0 2px #DDE7FF;
+  transition: transform .12s ease, background .15s ease, box-shadow .15s ease;
+}
+.listen-btn svg{
+  width: 19px; height: 19px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.listen-btn:hover{ background: #F7FAFF; }
+.listen-btn:active{ transform: scale(.96); }
+
+/* 学习卡片 */
+.learn-card{
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.25vh, 14px);
+  padding: clamp(12px, 1.6vw, 18px);
+  border-radius: 28px;
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+.card-top{
+  flex: none;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px;
+}
+.kicker{
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: #F3F1FF;
+  color: #6B5DD6;
+  font-size: clamp(12.5px, 1.3vw, 14px);
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.kicker-mark{ font-size: 13px; color: #8D7BF0; line-height: 1; }
+.pager{
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #F7F8FD;
+  color: #8A93B0;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px #EDF0F8;
+}
+
+.tabs{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.tab{
+  height: 46px;
+  padding: 0 clamp(14px, 1.8vw, 22px);
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #697395;
+  font-size: clamp(14px, 1.42vw, 16px);
+  font-weight: 800;
+  letter-spacing: .01em;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1.5px #E6EAF7;
+  transition: background .16s ease, color .16s ease, box-shadow .16s ease, transform .12s ease;
+}
+.tab:hover:not(.is-active){ background: #F7F8FE; color: #4B5A8B; }
+.tab:active{ transform: scale(.97); }
+.tab.is-active{
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #8C7CF4 0%, #6D8BF3 100%);
+  box-shadow: 0 6px 14px rgba(108, 124, 235, .28), inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+
+/* 核心展示面板 */
+.stage{
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(8px, 1.4vh, 16px) clamp(12px, 2vw, 26px);
+  border-radius: 24px;
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+  background-color: var(--stage-bg, #F7F7FC);
+  background-image: var(--stage-grad, none);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .65);
+  transition: background-color .45s ease, box-shadow .3s ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.stage::before,
+.stage::after{
+  content: "";
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  background: var(--deco, rgba(142, 132, 244, .08));
+  pointer-events: none;
+  transition: background-color .3s ease;
+}
+.stage::before{
+  width: clamp(120px, 18vw, 210px);
+  height: clamp(120px, 18vw, 210px);
+  left: -58px; top: -74px;
+}
+.stage::after{
+  width: clamp(90px, 13vw, 150px);
+  height: clamp(90px, 13vw, 150px);
+  right: -38px; bottom: -54px;
+}
+.stage.tone-violet{
+  --stage-bg: #F5F2FF;
+  --stage-grad: linear-gradient(135deg, #F2EEFF 0%, #F9F7FF 52%, #FFF2FA 100%);
+  --deco: rgba(139, 123, 244, .09);
+}
+.stage.tone-sky{
+  --stage-bg: #F1F7FF;
+  --stage-grad: linear-gradient(135deg, #EDF5FF 0%, #F8FBFF 52%, #F1F8FF 100%);
+  --deco: rgba(96, 152, 240, .09);
+}
+.stage.tone-rose{
+  --stage-bg: #F8F7FC;
+  --stage-grad: linear-gradient(135deg, #F6F6FC 0%, #FCFCFF 52%, #FAF6FB 100%);
+  --deco: rgba(233, 150, 188, .09);
+}
+.stage.tone-peach{
+  --stage-bg: #FFF7EC;
+  --stage-grad: linear-gradient(135deg, #FFF4E6 0%, #FFFAF3 52%, #FFF2F4 100%);
+  --deco: rgba(240, 165, 100, .11);
+}
+.stage.tone-mint{
+  --stage-bg: #F0FAF7;
+  --stage-grad: linear-gradient(135deg, #E9F8F4 0%, #F6FBFA 50%, #EEF4FF 100%);
+  --deco: rgba(86, 183, 174, .10);
+}
+.stage.tinted{
+  background-image: none;
+  box-shadow: inset 0 0 0 2px rgba(46, 52, 84, .08);
+}
+.stage.tinted.tint-dark{
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .12);
+}
+.stage.tinted::before,
+.stage.tinted::after{ background: rgba(255, 255, 255, .16); }
+
+.stage-content{
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, .9vh, 11px);
+  will-change: transform, opacity;
+}
+.stage-content.swap{
+  animation: swapIn .32s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes swapIn{
+  from{ opacity: .25; transform: translateY(10px) scale(.97); }
+  to{ opacity: 1; transform: none; }
+}
+
+.item-main{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  /* 给 p / g / y 等下伸字母和 emoji 留出空隙，避免贴到拼音标注 */
+  padding-bottom: clamp(10px, 1.8vh, 16px);
+}
+.visual{ will-change: transform; }
+.visual.pop{ animation: pop .52s cubic-bezier(.34, 1.56, .64, 1); }
+@keyframes pop{
+  0%{ transform: scale(1) rotate(0deg); }
+  30%{ transform: scale(1.14) rotate(-2deg); }
+  58%{ transform: scale(.96) rotate(1.6deg); }
+  78%{ transform: scale(1.05) rotate(-.8deg); }
+  100%{ transform: scale(1) rotate(0deg); }
+}
+
+/* 主元素：字母 / 数字 */
+.v-text{
+  font-family: var(--font-play);
+  font-weight: 800;
+  font-size: clamp(104px, 22.5vh, 200px);
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: .01em;
+  text-shadow: 0 5px 0 rgba(90, 100, 160, .12);
+}
+.v-letter{
+  font-family: var(--font-letter);
+  font-weight: 700;
+  font-size: clamp(108px, 23.2vh, 208px);
+  letter-spacing: 0;
+  text-shadow: 0 5px 0 rgba(90, 100, 160, .12);
+}
+
+/* 主元素：大 emoji */
+.v-emoji{
+  font-family: var(--emoji);
+  font-size: clamp(100px, 21vh, 192px);
+  line-height: 1.2;
+}
+
+/* 主元素：大色块 */
+.v-color{
+  width: clamp(140px, 25vh, 230px);
+  aspect-ratio: 1 / 1;
+  border-radius: clamp(24px, 4vh, 40px);
+  border: clamp(5px, .75vh, 8px) solid rgba(46, 52, 84, .10);
+  box-shadow: 0 8px 0 rgba(80, 90, 140, .10), 0 16px 26px rgba(80, 90, 140, .14);
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+.stage.tinted .v-color{
+  border-color: rgba(255, 255, 255, .92);
+  box-shadow: 0 9px 0 rgba(0, 0, 0, .16), 0 18px 28px rgba(0, 0, 0, .20);
+}
+.stage.tinted:not(.tint-dark) .v-color{
+  border-color: rgba(62, 54, 44, .28);
+  box-shadow: 0 9px 0 rgba(62, 54, 44, .16), 0 18px 28px rgba(62, 54, 44, .18);
+}
+
+/* 主元素：CSS 形状 */
+.v-shape{
+  --s: clamp(140px, 24.5vh, 226px);
+  width: var(--s);
+  height: var(--s);
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .38) 0%, rgba(255, 255, 255, 0) 46%),
+    var(--shape-color);
+  filter: drop-shadow(0 6px 0 rgba(90, 100, 160, .13)) drop-shadow(0 11px 11px rgba(90, 100, 160, .12));
+}
+.v-shape.s-circle{ border-radius: 50%; }
+.v-shape.s-square{
+  width: calc(var(--s) * .82);
+  height: calc(var(--s) * .82);
+  border-radius: 18%;
+}
+.v-shape.s-triangle{
+  width: var(--s);
+  height: calc(var(--s) * .9);
+  clip-path: polygon(50% 3%, 97% 97%, 3% 97%);
+}
+.v-shape.s-rect{
+  width: calc(var(--s) * 1.16);
+  height: calc(var(--s) * .68);
+  border-radius: 14%;
+}
+.v-shape.s-star{
+  width: var(--s);
+  height: var(--s);
+  clip-path: polygon(50% 1%, 61% 36%, 97% 36%, 68% 58%, 79% 94%, 50% 73%, 21% 94%, 32% 58%, 3% 36%, 39% 36%);
+}
+.v-shape.s-heart{
+  --w: calc(var(--s) * .92);
+  width: var(--w);
+  height: calc(var(--w) * .9);
+  position: relative;
+  background: transparent;
+}
+.v-shape.s-heart::before,
+.v-shape.s-heart::after{
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 52%;
+  height: 84%;
+  background: var(--shape-color);
+  border-radius: 50% 50% 0 0;
+}
+.v-shape.s-heart::before{
+  left: 50%;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+.v-shape.s-heart::after{
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+
+/* 中文名 + 拼音 */
+.item-label{
+  padding-top: 2px;
+  font-size: clamp(28px, 4vh, 44px);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.14;
+  letter-spacing: .05em;
+  text-align: center;
+  text-shadow: none;
+  transition: color .3s ease, text-shadow .3s ease;
+}
+.item-label ruby{ margin: 0 .04em; }
+.item-label rt{
+  font-size: .42em;
+  font-weight: 600;
+  color: #8D96B4;
+  letter-spacing: .03em;
+  transition: color .3s ease;
+}
+.stage.tint-dark .item-label{
+  color: #FFF9EC;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .14);
+}
+.stage.tint-dark .item-label rt{ color: rgba(255, 249, 236, .84); }
+
+/* 示例 */
+.item-example{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0px, .3vh, 4px);
+  min-height: clamp(48px, 8.2vh, 88px);
+}
+.ex-emoji{
+  font-family: var(--emoji);
+  font-size: clamp(48px, 8.4vh, 84px);
+  line-height: 1;
+}
+.ex-word{
+  font-family: var(--font-play);
+  font-size: clamp(17px, 2.3vh, 25px);
+  font-weight: 700;
+  color: #7A83A4;
+  letter-spacing: .04em;
+  line-height: 1.15;
+}
+.ex-word--big{
+  font-size: clamp(24px, 3.6vh, 38px);
+  color: var(--ink);
+  letter-spacing: .03em;
+}
+
+/* 数字模块的数量图 */
+.num-grid{
+  display: grid;
+  justify-content: center;
+  justify-items: center;
+  gap: clamp(2px, .55vh, 7px);
+}
+.num-grid.large{ font-size: clamp(44px, 8vh, 80px); }
+.num-grid.small{ font-size: clamp(26px, 4.7vh, 44px); }
+.num-emoji{
+  font-family: var(--emoji);
+  line-height: 1;
+}
+
+/* 翻页底栏：只放箭头 */
+.pager-bar{
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(10px, 1.4vw, 16px);
+}
+.arrow-btn{
+  height: clamp(88px, 11.6vh, 112px);
+  min-height: 88px;
+  border-radius: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .12s ease, box-shadow .15s ease, filter .15s ease, background .15s ease;
+}
+.arrow-btn svg{
+  width: clamp(34px, 4.6vh, 46px);
+  height: clamp(34px, 4.6vh, 46px);
+  display: block;
+}
+.arrow-btn.prev{
+  color: #5569D8;
+  background: #F2F4FE;
+  box-shadow: inset 0 0 0 1.5px #E2E7FB, 0 5px 0 #E1E6F6;
+}
+.arrow-btn.next{
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #7EA8F8 0%, #5D88F2 100%);
+  box-shadow: 0 6px 16px rgba(90, 125, 235, .28), inset 0 2px 0 rgba(255, 255, 255, .25);
+}
+.arrow-btn.prev:hover{ background: #EBEFFE; }
+.arrow-btn.next:hover{ filter: brightness(1.03); }
+.arrow-btn:active{ transform: translateY(3px) scale(.995); }
+.arrow-btn.prev:active{ box-shadow: inset 0 0 0 1.5px #E2E7FB, 0 2px 0 #E1E6F6; }
+.arrow-btn.next:active{ box-shadow: 0 2px 8px rgba(90, 125, 235, .22), inset 0 2px 0 rgba(255, 255, 255, .25); }
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width: 900px){
+  .home-bottom{ grid-template-columns: 1fr; gap: 12px; }
+  .discovery-card, .tips-card{ min-height: 0; }
+}
+
+@media (max-width: 840px){
+  .head-pinyin{ display: none; }
+  .head-sub{ font-size: 12px; }
+  .hero h1{ font-size: clamp(24px, 3.2vw, 32px); }
+  .hero-sub{ font-size: 12px; }
+}
+
+@media (max-width: 720px){
+  .hero{ flex-direction: column; align-items: stretch; gap: 12px; }
+  .hero-stats{ width: 100%; }
+  .stat{ flex: 1; min-width: 0; padding-left: 6px; padding-right: 6px; }
+  .head-note{ display: none; }
+}
+
+@media (max-width: 640px){
+  :root{ --side-w: 72px; }
+  .sidebar{
+    align-items: center;
+    padding: 14px 8px 12px;
+  }
+  .brand{ justify-content: center; padding: 0 0 10px; }
+  .brand-text{ display: none; }
+  .brand-logo{ width: 42px; height: 42px; }
+  .side-rule{ width: 100%; margin: 2px 0 8px; }
+  .nav{ align-items: center; width: 100%; }
+  .nav-item{ justify-content: center; padding: 0; border-radius: 16px; gap: 0; }
+  .nav-ico{ width: auto; font-size: 22px; }
+  .nav-label{ display: none; }
+  .nav-group{
+    width: 100%;
+    justify-content: center;
+    padding: 6px 0 2px;
+    font-size: 0;
+  }
+  .nav-group::after{ display: none; }
+  .fs-btn{ width: 44px; padding: 0; }
+  .fs-label{ display: none; }
+  .side-note{ display: none; }
+
+  .main{ padding: 14px 12px 12px; }
+  .page-head{ flex-wrap: wrap; row-gap: 8px; }
+  .head-actions{ margin-left: auto; }
+  .card-top{ flex-wrap: wrap; row-gap: 8px; }
+  .tabs{ gap: 6px; }
+  .tab{ height: 42px; padding: 0 12px; font-size: 13px; }
+  .discovery-card, .tips-card{ border-radius: 22px; }
+  .learn-card{ border-radius: 24px; }
+}
+
+@media (max-width: 480px){
+  .head-actions{ width: 100%; justify-content: space-between; }
+  .count-chip{ height: 42px; }
+  .listen-btn{ height: 42px; padding: 0 14px; }
+  .head-sub{ white-space: normal; }
+  .pick-tag{ min-width: 54px; height: 40px; padding: 0 8px; font-size: 13px; }
+  .pick-go{ width: 34px; height: 34px; }
+  .hero{ border-radius: 24px; padding-left: 14px; padding-right: 14px; }
+  .stat-num{ font-size: 19px; }
+  .stat-label{ font-size: 10px; }
+  .today-card{ padding-left: 12px; padding-right: 12px; border-radius: 22px; }
+  .disc-copy p{ font-size: 12px; }
+  .v-text{ font-size: clamp(88px, 20vh, 140px); }
+  .v-letter{ font-size: clamp(92px, 21vh, 146px); }
+  .v-emoji{ font-size: clamp(84px, 19vh, 132px); }
+  .v-color{ width: clamp(112px, 21vh, 156px); }
+  .v-shape{ --s: clamp(112px, 21vh, 158px); }
+  .item-label{ font-size: clamp(24px, 3.8vh, 34px); }
+  .ex-emoji{ font-size: clamp(40px, 7.4vh, 58px); }
+  .num-grid.large{ font-size: clamp(38px, 7.2vh, 60px); }
+  .num-grid.small{ font-size: clamp(22px, 4.2vh, 32px); }
+  .arrow-btn{ height: 88px; border-radius: 20px; }
+}
+
+/* 矮屏优化（不影响 768 高度） */
+@media (max-height: 660px){
+  .main{ padding-top: 12px; padding-bottom: 10px; }
+  .hero{ padding-top: 12px; padding-bottom: 12px; }
+  .hero-sub{ display: none; }
+  .home-bottom{ min-height: 0; }
+  .discovery-card, .tips-card{ min-height: 0; padding-top: 12px; padding-bottom: 12px; }
+  .today-card{ min-height: 232px; padding-top: 12px; padding-bottom: 12px; }
+  .module-view{ gap: 8px; }
+  .page-head{ min-height: 46px; }
+  .head-icon{ width: 44px; height: 44px; border-radius: 14px; font-size: 23px; }
+  .head-title-row h1{ font-size: 22px; }
+  .head-sub{ display: none; }
+  .count-chip, .listen-btn{ height: 42px; }
+  .learn-card{ padding: 10px 12px; gap: 8px; border-radius: 24px; }
+  .card-top{ min-height: 40px; }
+  .kicker{ height: 32px; }
+  .tab{ height: 40px; }
+  .stage{ padding-top: 4px; padding-bottom: 4px; }
+  .v-text{ font-size: clamp(86px, 20vh, 150px); }
+  .v-letter{ font-size: clamp(90px, 21vh, 156px); }
+  .v-emoji{ font-size: clamp(82px, 19vh, 144px); }
+  .v-color{ width: clamp(116px, 22vh, 168px); }
+  .v-shape{ --s: clamp(116px, 22vh, 168px); }
+  .item-label{ font-size: clamp(24px, 3.8vh, 34px); }
+  .ex-emoji{ font-size: clamp(38px, 7.4vh, 58px); }
+  .num-grid.large{ font-size: clamp(36px, 7.2vh, 62px); }
+  .num-grid.small{ font-size: clamp(22px, 4.2vh, 34px); }
+  .arrow-btn{ height: 88px; min-height: 88px; border-radius: 20px; }
+}
+
+/* ============================================================
+   手机竖屏：导航栏移至底部，主流 App 标签栏样式
+   （放在矮屏规则之后，保证竖屏下底部栏与安全区始终生效）
+   ============================================================ */
+@media (max-width: 640px) and (orientation: portrait){
+  .shell{ flex-direction: column; }
+
+  /* 主内容在上，底部栏在下 */
+  .main{
+    order: 1;
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    padding:
+      calc(14px + env(safe-area-inset-top, 0px))
+      calc(12px + env(safe-area-inset-right, 0px))
+      10px
+      calc(12px + env(safe-area-inset-left, 0px));
+  }
+
+  .sidebar{
+    order: 2;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    align-items: stretch;
+    padding:
+      6px
+      calc(6px + env(safe-area-inset-right, 0px))
+      calc(6px + env(safe-area-inset-bottom, 0px))
+      calc(6px + env(safe-area-inset-left, 0px));
+    background: rgba(255, 255, 255, .97);
+    border-right: 0;
+    border-top: 1px solid rgba(226, 230, 246, .95);
+    box-shadow: 0 -8px 26px rgba(105, 118, 180, .08);
+  }
+
+  .brand, .side-rule, .side-foot, .nav-group{ display: none; }
+
+  /* 手机竖屏首页：收紧间距，主流手机高度下尽量一屏显示 */
+  .home-view{ gap: 10px; }
+  .hero{ padding: 12px 14px; gap: 10px; }
+  .today-card{ min-height: 0; padding: 12px 12px; }
+  .pick-list{ gap: 7px; }
+  .pick-row{ min-height: 52px; }
+  .discovery-card, .tips-card{ padding: 12px 14px; }
+
+  .nav{
+    flex: none;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+    overflow: visible;
+  }
+  .nav-item{
+    width: 100%;
+    height: auto;
+    min-height: 56px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 2px;
+    border-radius: 16px;
+    font-size: 11px;
+    line-height: 1.15;
+    text-align: center;
+  }
+  .nav-ico{
+    width: 46px;
+    height: 28px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    border-radius: 999px;
+    transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+  }
+  .nav-label{
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .nav-item:hover:not(.is-active){ background: transparent; }
+  .nav-item.is-active{
+    background: transparent;
+    box-shadow: none;
+  }
+  .nav-item.is-active .nav-ico{
+    transform: none;
+    background: linear-gradient(100deg, #ECE7FF 0%, #F5E7F8 58%, #FCE7F2 100%);
+    box-shadow: inset 0 0 0 1.5px rgba(178, 165, 240, .55), 0 4px 10px rgba(124, 108, 240, .14);
+  }
+  .nav-item:active .nav-ico{ transform: scale(.94); }
+}
+
+/* 小屏手机竖屏（如 320×568）：进一步压缩展示元素，避免内容被上下裁切 */
+@media (max-width: 640px) and (orientation: portrait) and (max-height: 620px){
+  .head-icon{ width: 42px; height: 42px; border-radius: 13px; font-size: 21px; }
+  .head-title-row h1{ font-size: 20px; }
+  .learn-card{ padding: 10px 10px 8px; gap: 6px; }
+  .stage{ padding: 2px 8px; }
+  .stage-content{ gap: 0; }
+  .item-main{ padding-bottom: 4px; }
+  .v-text{ font-size: clamp(62px, 16.5vh, 118px); }
+  .v-letter{ font-size: clamp(64px, 17vh, 122px); }
+  .v-emoji{ font-size: clamp(60px, 16vh, 116px); }
+  .v-color{ width: clamp(84px, 17vh, 126px); }
+  .v-shape{ --s: clamp(86px, 17.5vh, 128px); }
+  .item-label{ font-size: clamp(20px, 4.6vh, 30px); padding-top: 0; }
+  .item-example{ min-height: 0; gap: 0; }
+  .ex-emoji{ font-size: clamp(30px, 7vh, 44px); }
+  .ex-word{ font-size: 14px; }
+  .ex-word--big{ font-size: 18px; }
+  .num-grid.large{ font-size: clamp(24px, 5.4vh, 36px); gap: 2px; }
+  .num-grid.small{ font-size: clamp(17px, 4vh, 26px); gap: 2px; }
+  .arrow-btn{ height: 72px; min-height: 72px; border-radius: 18px; }
+  .arrow-btn svg{ width: 28px; height: 28px; }
+}
+
+/* 手机横屏（矮屏）：压缩左侧栏与展示元素，保证 6 个入口全部可见、内容不被裁切 */
+@media (max-height: 480px) and (max-width: 960px) and (orientation: landscape){
+  .sidebar{ padding: 8px 8px 6px; }
+  .brand, .side-rule, .side-note{ display: none; }
+  .nav{ gap: 4px; }
+  .nav-item{
+    height: 40px;
+    min-height: 40px;
+    padding: 0 10px;
+    border-radius: 12px;
+    font-size: 14px;
+    gap: 8px;
+  }
+  .nav-ico{ width: 22px; font-size: 18px; }
+  .nav-group{ padding: 4px 10px 0; font-size: 0; }
+  .nav-group::after{ display: none; }
+  .side-foot{ padding-top: 4px; }
+  .fs-btn{ height: 36px; border-radius: 12px; }
+
+  .module-view{ gap: 6px; }
+  .page-head{ min-height: 38px; }
+  .head-icon{ width: 36px; height: 36px; border-radius: 12px; font-size: 19px; }
+  .head-title-row h1{ font-size: 19px; }
+  .head-sub{ display: none; }
+  .count-chip, .listen-btn{ height: 34px; font-size: 12px; }
+  .learn-card{ padding: 8px 10px; gap: 6px; border-radius: 20px; }
+  .card-top{ min-height: 30px; }
+  .kicker{ height: 28px; padding: 0 10px; font-size: 12px; }
+  .pager{ height: 26px; padding: 0 9px; font-size: 11.5px; }
+  .tab{ height: 32px; padding: 0 12px; font-size: 12.5px; }
+  .stage{ padding: 2px 8px; border-radius: 16px; }
+  .stage-content{ gap: 0; }
+  .item-main{ padding-bottom: 0; }
+  .v-text{ font-size: clamp(44px, 16.5vh, 72px); }
+  .v-letter{ font-size: clamp(46px, 17vh, 74px); }
+  .v-emoji{ font-size: clamp(42px, 16vh, 70px); }
+  .v-color{ width: clamp(48px, 13vh, 76px); border-width: 4px; border-radius: 12px; }
+  .v-shape{ --s: clamp(50px, 13.5vh, 78px); }
+  .item-label{ padding-top: 0; font-size: clamp(16px, 4.6vh, 22px); }
+  .item-example{ min-height: 0; gap: 0; }
+  .ex-emoji{ font-size: clamp(22px, 6.8vh, 32px); }
+  .ex-word{ font-size: 11.5px; }
+  .ex-word--big{ font-size: clamp(13px, 4vh, 19px); }
+  .num-grid.large{ font-size: clamp(16px, 5.2vh, 28px); gap: 2px; }
+  .num-grid.small{ font-size: clamp(13px, 4vh, 21px); gap: 2px; }
+  .arrow-btn{ height: 60px; min-height: 60px; border-radius: 15px; }
+  .arrow-btn svg{ width: 26px; height: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="shell" id="shell">
+
+  <!-- 左侧导航 -->
+  <aside class="sidebar" aria-label="主导航">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">🧸</div>
+      <div class="brand-text">
+        <span class="brand-name">宝宝启蒙<br>小课堂</span>
+        <span class="brand-sub">LITTLE LEARNER</span>
+      </div>
+    </div>
+    <div class="side-rule" aria-hidden="true"></div>
+
+    <nav class="nav" id="nav" aria-label="学习板块">
+      <button class="nav-item is-active" type="button" data-section="home" aria-current="page">
+        <span class="nav-ico" aria-hidden="true">🏠</span><span class="nav-label">首页</span>
+      </button>
+      <div class="nav-group" aria-hidden="true">启蒙板块</div>
+      <button class="nav-item" type="button" data-section="pinyin">
+        <span class="nav-ico" aria-hidden="true">🔤</span><span class="nav-label">拼音</span>
+      </button>
+      <button class="nav-item" type="button" data-section="numbers">
+        <span class="nav-ico" aria-hidden="true">🔢</span><span class="nav-label">数字</span>
+      </button>
+      <button class="nav-item" type="button" data-section="colors">
+        <span class="nav-ico" aria-hidden="true">🎨</span><span class="nav-label">颜色</span>
+      </button>
+      <button class="nav-item" type="button" data-section="shapes">
+        <span class="nav-ico" aria-hidden="true">🔷</span><span class="nav-label">形状</span>
+      </button>
+      <button class="nav-item" type="button" data-section="english">
+        <span class="nav-ico" aria-hidden="true">🅰️</span><span class="nav-label">英文</span>
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <button id="fsBtn" class="fs-btn" type="button" title="全屏" aria-label="全屏">
+        <svg class="icon-enter" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        <svg class="icon-exit" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+        <span class="fs-label">全屏</span>
+      </button>
+      <div class="side-note">每天进步一点点</div>
+    </div>
+  </aside>
+
+  <!-- 右侧页面 -->
+  <main class="main" id="main">
+    <div class="view-host" id="viewHost"></div>
+  </main>
+</div>
+
+<noscript>
+  <div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#F5F6FF;color:#2E3454;font-family:sans-serif;text-align:center;">
+    请开启浏览器的 JavaScript 后再打开本页面。
+  </div>
+</noscript>
+
+<script>
+'use strict';
+
+/* ============================================================
+   一、内容数据
+   每个内容项统一结构：
+   { id, main, mainType, label, pinyin, example, speak, speakLang }
+   额外字段：
+   - 字母模块 word：英文单词（页面展示与播报）
+   - 形状模块 color：形状填充色
+   ============================================================ */
+const DATA = {
+
+  /* ---------- 拼音（a–z，26 个） ---------- */
+  pinyin: [
+    { id: 'a',  main: 'a', mainType: 'text', label: '阿姨', pinyin: 'ā yí',   example: '👩', speak: '啊', speakLang: 'zh-CN' },
+    { id: 'b',  main: 'b', mainType: 'text', label: '爸爸', pinyin: 'bà ba',  example: '👨', speak: '玻', speakLang: 'zh-CN' },
+    { id: 'c',  main: 'c', mainType: 'text', label: '草',   pinyin: 'cǎo',    example: '🌿', speak: '雌', speakLang: 'zh-CN' },
+    { id: 'd',  main: 'd', mainType: 'text', label: '灯',   pinyin: 'dēng',   example: '💡', speak: '得', speakLang: 'zh-CN' },
+    { id: 'e',  main: 'e', mainType: 'text', label: '鹅',   pinyin: 'é',      example: '🦢', speak: '鹅', speakLang: 'zh-CN' },
+    { id: 'f',  main: 'f', mainType: 'text', label: '飞机', pinyin: 'fēi jī', example: '✈️', speak: '佛', speakLang: 'zh-CN' },
+    { id: 'g',  main: 'g', mainType: 'text', label: '狗',   pinyin: 'gǒu',    example: '🐶', speak: '哥', speakLang: 'zh-CN' },
+    { id: 'h',  main: 'h', mainType: 'text', label: '花',   pinyin: 'huā',    example: '🌸', speak: '喝', speakLang: 'zh-CN' },
+    { id: 'i',  main: 'i', mainType: 'text', label: '衣服', pinyin: 'yī fu',  example: '👕', speak: '衣', speakLang: 'zh-CN' },
+    { id: 'j',  main: 'j', mainType: 'text', label: '鸡',   pinyin: 'jī',     example: '🐔', speak: '基', speakLang: 'zh-CN' },
+    { id: 'k',  main: 'k', mainType: 'text', label: '裤子', pinyin: 'kù zi',  example: '👖', speak: '科', speakLang: 'zh-CN' },
+    { id: 'l',  main: 'l', mainType: 'text', label: '鹿',   pinyin: 'lù',     example: '🦌', speak: '勒', speakLang: 'zh-CN' },
+    { id: 'm',  main: 'm', mainType: 'text', label: '猫',   pinyin: 'māo',    example: '🐱', speak: '摸', speakLang: 'zh-CN' },
+    { id: 'n',  main: 'n', mainType: 'text', label: '鸟',   pinyin: 'niǎo',   example: '🐦', speak: '讷', speakLang: 'zh-CN' },
+    { id: 'o',  main: 'o', mainType: 'text', label: '喔喔', pinyin: 'ō ō',    example: '🐓', speak: '喔', speakLang: 'zh-CN' },
+    { id: 'p',  main: 'p', mainType: 'text', label: '苹果', pinyin: 'píng guǒ', example: '🍎', speak: '坡', speakLang: 'zh-CN' },
+    { id: 'q',  main: 'q', mainType: 'text', label: '球',   pinyin: 'qiú',    example: '⚽', speak: '欺', speakLang: 'zh-CN' },
+    { id: 'r',  main: 'r', mainType: 'text', label: '肉',   pinyin: 'ròu',    example: '🍖', speak: '日', speakLang: 'zh-CN' },
+    { id: 's',  main: 's', mainType: 'text', label: '水',   pinyin: 'shuǐ',   example: '💧', speak: '思', speakLang: 'zh-CN' },
+    { id: 't',  main: 't', mainType: 'text', label: '兔',   pinyin: 'tù',     example: '🐰', speak: '特', speakLang: 'zh-CN' },
+    { id: 'u',  main: 'u', mainType: 'text', label: '乌龟', pinyin: 'wū guī', example: '🐢', speak: '乌', speakLang: 'zh-CN' },
+    { id: 'v',  main: 'v', mainType: 'text', label: '鱼',   pinyin: 'yú',     example: '🐟', speak: '迂', speakLang: 'zh-CN' },
+    { id: 'w',  main: 'w', mainType: 'text', label: '娃娃', pinyin: 'wá wa',  example: '🧸', speak: '乌', speakLang: 'zh-CN' },
+    { id: 'x',  main: 'x', mainType: 'text', label: '西瓜', pinyin: 'xī guā', example: '🍉', speak: '希', speakLang: 'zh-CN' },
+    { id: 'y',  main: 'y', mainType: 'text', label: '月亮', pinyin: 'yuè liang', example: '🌙', speak: '衣', speakLang: 'zh-CN' },
+    { id: 'z',  main: 'z', mainType: 'text', label: '桌子', pinyin: 'zhuō zi', example: '🪑', speak: '资', speakLang: 'zh-CN' }
+  ],
+
+  /* ---------- 数字（0–9，10 个） ---------- */
+  numbers: [
+    { id: '0', main: '0', mainType: 'text', label: '零', pinyin: 'líng', example: '🍽️', speak: '零', speakLang: 'zh-CN' },
+    { id: '1', main: '1', mainType: 'text', label: '一', pinyin: 'yī',   example: '🍎', speak: '一', speakLang: 'zh-CN' },
+    { id: '2', main: '2', mainType: 'text', label: '二', pinyin: 'èr',   example: '🍎', speak: '二', speakLang: 'zh-CN' },
+    { id: '3', main: '3', mainType: 'text', label: '三', pinyin: 'sān',  example: '🍎', speak: '三', speakLang: 'zh-CN' },
+    { id: '4', main: '4', mainType: 'text', label: '四', pinyin: 'sì',   example: '🍎', speak: '四', speakLang: 'zh-CN' },
+    { id: '5', main: '5', mainType: 'text', label: '五', pinyin: 'wǔ',   example: '🍎', speak: '五', speakLang: 'zh-CN' },
+    { id: '6', main: '6', mainType: 'text', label: '六', pinyin: 'liù',  example: '🍎', speak: '六', speakLang: 'zh-CN' },
+    { id: '7', main: '7', mainType: 'text', label: '七', pinyin: 'qī',   example: '🍎', speak: '七', speakLang: 'zh-CN' },
+    { id: '8', main: '8', mainType: 'text', label: '八', pinyin: 'bā',   example: '🍎', speak: '八', speakLang: 'zh-CN' },
+    { id: '9', main: '9', mainType: 'text', label: '九', pinyin: 'jiǔ',  example: '🍎', speak: '九', speakLang: 'zh-CN' }
+  ],
+
+  /* ---------- 颜色（9 种） ---------- */
+  colors: [
+    { id: 'red',    main: '#E53935', mainType: 'color', label: '红色', pinyin: 'hóng sè', example: '🍎', speak: '红色', speakLang: 'zh-CN' },
+    { id: 'yellow', main: '#FDD835', mainType: 'color', label: '黄色', pinyin: 'huáng sè', example: '🍌', speak: '黄色', speakLang: 'zh-CN' },
+    { id: 'blue',   main: '#1E88E5', mainType: 'color', label: '蓝色', pinyin: 'lán sè', example: '💧', speak: '蓝色', speakLang: 'zh-CN' },
+    { id: 'green',  main: '#43A047', mainType: 'color', label: '绿色', pinyin: 'lǜ sè', example: '🌿', speak: '绿色', speakLang: 'zh-CN' },
+    { id: 'orange', main: '#FB8C00', mainType: 'color', label: '橙色', pinyin: 'chéng sè', example: '🍊', speak: '橙色', speakLang: 'zh-CN' },
+    { id: 'purple', main: '#8E24AA', mainType: 'color', label: '紫色', pinyin: 'zǐ sè', example: '🍇', speak: '紫色', speakLang: 'zh-CN' },
+    { id: 'black',  main: '#212121', mainType: 'color', label: '黑色', pinyin: 'hēi sè', example: '🐧', speak: '黑色', speakLang: 'zh-CN' },
+    { id: 'white',  main: '#FFFFFF', mainType: 'color', label: '白色', pinyin: 'bái sè', example: '☁️', speak: '白色', speakLang: 'zh-CN' },
+    { id: 'pink',   main: '#F48FB1', mainType: 'color', label: '粉色', pinyin: 'fěn sè', example: '🌸', speak: '粉色', speakLang: 'zh-CN' }
+  ],
+
+  /* ---------- 形状（6 种，CSS 绘制） ---------- */
+  shapes: [
+    { id: 'circle',   main: 'circle',   mainType: 'shape', label: '圆形',   pinyin: 'yuán xíng',      example: '🍪', speak: '圆形',   speakLang: 'zh-CN', color: '#FF8A65' },
+    { id: 'square',   main: 'square',   mainType: 'shape', label: '方形',   pinyin: 'fāng xíng',      example: '📦', speak: '方形',   speakLang: 'zh-CN', color: '#FFB74D' },
+    { id: 'triangle', main: 'triangle', mainType: 'shape', label: '三角形', pinyin: 'sān jiǎo xíng',  example: '🍕', speak: '三角形', speakLang: 'zh-CN', color: '#7BC67E' },
+    { id: 'rect',     main: 'rect',     mainType: 'shape', label: '长方形', pinyin: 'cháng fāng xíng', example: '📱', speak: '长方形', speakLang: 'zh-CN', color: '#A48FF5' },
+    { id: 'star',     main: 'star',     mainType: 'shape', label: '星星',   pinyin: 'xīng xing',      example: '⭐', speak: '星星',   speakLang: 'zh-CN', color: '#FFD54F' },
+    { id: 'heart',    main: 'heart',    mainType: 'shape', label: '爱心',   pinyin: 'ài xīn',         example: '❤️', speak: '爱心',   speakLang: 'zh-CN', color: '#F48FB1' }
+  ],
+
+  /* ---------- 英文字母（A–Z，26 个） ---------- */
+  letters: [
+    { id: 'A', main: 'A', mainType: 'text', label: '苹果',   pinyin: 'píng guǒ',   example: '🍎', word: 'apple',     speak: 'A, apple',     speakLang: 'en-US' },
+    { id: 'B', main: 'B', mainType: 'text', label: '球',     pinyin: 'qiú',        example: '⚽', word: 'ball',      speak: 'B, ball',      speakLang: 'en-US' },
+    { id: 'C', main: 'C', mainType: 'text', label: '猫',     pinyin: 'māo',        example: '🐱', word: 'cat',       speak: 'C, cat',       speakLang: 'en-US' },
+    { id: 'D', main: 'D', mainType: 'text', label: '狗',     pinyin: 'gǒu',        example: '🐶', word: 'dog',       speak: 'D, dog',       speakLang: 'en-US' },
+    { id: 'E', main: 'E', mainType: 'text', label: '鸡蛋',   pinyin: 'jī dàn',     example: '🥚', word: 'egg',       speak: 'E, egg',       speakLang: 'en-US' },
+    { id: 'F', main: 'F', mainType: 'text', label: '鱼',     pinyin: 'yú',         example: '🐟', word: 'fish',      speak: 'F, fish',      speakLang: 'en-US' },
+    { id: 'G', main: 'G', mainType: 'text', label: '葡萄',   pinyin: 'pú tao',     example: '🍇', word: 'grapes',    speak: 'G, grapes',    speakLang: 'en-US' },
+    { id: 'H', main: 'H', mainType: 'text', label: '帽子',   pinyin: 'mào zi',     example: '🎩', word: 'hat',       speak: 'H, hat',       speakLang: 'en-US' },
+    { id: 'I', main: 'I', mainType: 'text', label: '冰淇淋', pinyin: 'bīng qí lín', example: '🍦', word: 'ice cream', speak: 'I, ice cream', speakLang: 'en-US' },
+    { id: 'J', main: 'J', mainType: 'text', label: '果汁',   pinyin: 'guǒ zhī',    example: '🧃', word: 'juice',     speak: 'J, juice',     speakLang: 'en-US' },
+    { id: 'K', main: 'K', mainType: 'text', label: '风筝',   pinyin: 'fēng zheng', example: '🪁', word: 'kite',      speak: 'K, kite',      speakLang: 'en-US' },
+    { id: 'L', main: 'L', mainType: 'text', label: '狮子',   pinyin: 'shī zi',     example: '🦁', word: 'lion',      speak: 'L, lion',      speakLang: 'en-US' },
+    { id: 'M', main: 'M', mainType: 'text', label: '牛奶',   pinyin: 'niú nǎi',    example: '🥛', word: 'milk',      speak: 'M, milk',      speakLang: 'en-US' },
+    { id: 'N', main: 'N', mainType: 'text', label: '鼻子',   pinyin: 'bí zi',      example: '👃', word: 'nose',      speak: 'N, nose',      speakLang: 'en-US' },
+    { id: 'O', main: 'O', mainType: 'text', label: '橙子',   pinyin: 'chéng zi',   example: '🍊', word: 'orange',    speak: 'O, orange',    speakLang: 'en-US' },
+    { id: 'P', main: 'P', mainType: 'text', label: '熊猫',   pinyin: 'xióng māo',  example: '🐼', word: 'panda',     speak: 'P, panda',     speakLang: 'en-US' },
+    { id: 'Q', main: 'Q', mainType: 'text', label: '女王',   pinyin: 'nǚ wáng',    example: '👑', word: 'queen',     speak: 'Q, queen',     speakLang: 'en-US' },
+    { id: 'R', main: 'R', mainType: 'text', label: '兔子',   pinyin: 'tù zi',      example: '🐰', word: 'rabbit',    speak: 'R, rabbit',    speakLang: 'en-US' },
+    { id: 'S', main: 'S', mainType: 'text', label: '太阳',   pinyin: 'tài yáng',   example: '☀️', word: 'sun',       speak: 'S, sun',       speakLang: 'en-US' },
+    { id: 'T', main: 'T', mainType: 'text', label: '树',     pinyin: 'shù',        example: '🌳', word: 'tree',      speak: 'T, tree',      speakLang: 'en-US' },
+    { id: 'U', main: 'U', mainType: 'text', label: '雨伞',   pinyin: 'yǔ sǎn',     example: '☂️', word: 'umbrella',  speak: 'U, umbrella',  speakLang: 'en-US' },
+    { id: 'V', main: 'V', mainType: 'text', label: '面包车', pinyin: 'miàn bāo chē', example: '🚐', word: 'van',     speak: 'V, van',       speakLang: 'en-US' },
+    { id: 'W', main: 'W', mainType: 'text', label: '水',     pinyin: 'shuǐ',       example: '💧', word: 'water',     speak: 'W, water',     speakLang: 'en-US' },
+    { id: 'X', main: 'X', mainType: 'text', label: '木琴',   pinyin: 'mù qín',     example: '🎹', word: 'xylophone', speak: 'X, xylophone', speakLang: 'en-US' },
+    { id: 'Y', main: 'Y', mainType: 'text', label: '黄色',   pinyin: 'huáng sè',   example: '💛', word: 'yellow',    speak: 'Y, yellow',    speakLang: 'en-US' },
+    { id: 'Z', main: 'Z', mainType: 'text', label: '斑马',   pinyin: 'bān mǎ',     example: '🦓', word: 'zebra',     speak: 'Z, zebra',     speakLang: 'en-US' }
+  ],
+
+  /* ---------- 英文单词（26 个生活名词） ---------- */
+  words: [
+    { id: 'apple',  main: '🍎', mainType: 'emoji', label: '苹果', pinyin: 'píng guǒ',   example: 'apple',  speak: 'apple',  speakLang: 'en-US' },
+    { id: 'banana', main: '🍌', mainType: 'emoji', label: '香蕉', pinyin: 'xiāng jiāo', example: 'banana', speak: 'banana', speakLang: 'en-US' },
+    { id: 'cat',    main: '🐱', mainType: 'emoji', label: '猫',   pinyin: 'māo',        example: 'cat',    speak: 'cat',    speakLang: 'en-US' },
+    { id: 'dog',    main: '🐶', mainType: 'emoji', label: '狗',   pinyin: 'gǒu',        example: 'dog',    speak: 'dog',    speakLang: 'en-US' },
+    { id: 'car',    main: '🚗', mainType: 'emoji', label: '汽车', pinyin: 'qì chē',     example: 'car',    speak: 'car',    speakLang: 'en-US' },
+    { id: 'ball',   main: '⚽', mainType: 'emoji', label: '球',   pinyin: 'qiú',        example: 'ball',   speak: 'ball',   speakLang: 'en-US' },
+    { id: 'book',   main: '📖', mainType: 'emoji', label: '书',   pinyin: 'shū',        example: 'book',   speak: 'book',   speakLang: 'en-US' },
+    { id: 'milk',   main: '🥛', mainType: 'emoji', label: '牛奶', pinyin: 'niú nǎi',    example: 'milk',   speak: 'milk',   speakLang: 'en-US' },
+    { id: 'water',  main: '💧', mainType: 'emoji', label: '水',   pinyin: 'shuǐ',       example: 'water',  speak: 'water',  speakLang: 'en-US' },
+    { id: 'shoe',   main: '👟', mainType: 'emoji', label: '鞋',   pinyin: 'xié',        example: 'shoe',   speak: 'shoe',   speakLang: 'en-US' },
+    { id: 'hat',    main: '🎩', mainType: 'emoji', label: '帽子', pinyin: 'mào zi',     example: 'hat',    speak: 'hat',    speakLang: 'en-US' },
+    { id: 'bed',    main: '🛏️', mainType: 'emoji', label: '床',   pinyin: 'chuáng',     example: 'bed',    speak: 'bed',    speakLang: 'en-US' },
+    { id: 'cup',    main: '🥤', mainType: 'emoji', label: '杯子', pinyin: 'bēi zi',     example: 'cup',    speak: 'cup',    speakLang: 'en-US' },
+    { id: 'fish',   main: '🐟', mainType: 'emoji', label: '鱼',   pinyin: 'yú',         example: 'fish',   speak: 'fish',   speakLang: 'en-US' },
+    { id: 'bird',   main: '🐦', mainType: 'emoji', label: '鸟',   pinyin: 'niǎo',       example: 'bird',   speak: 'bird',   speakLang: 'en-US' },
+    { id: 'sun',    main: '☀️', mainType: 'emoji', label: '太阳', pinyin: 'tài yáng',   example: 'sun',    speak: 'sun',    speakLang: 'en-US' },
+    { id: 'moon',   main: '🌙', mainType: 'emoji', label: '月亮', pinyin: 'yuè liang',  example: 'moon',   speak: 'moon',   speakLang: 'en-US' },
+    { id: 'star',   main: '⭐', mainType: 'emoji', label: '星星', pinyin: 'xīng xing',  example: 'star',   speak: 'star',   speakLang: 'en-US' },
+    { id: 'tree',   main: '🌳', mainType: 'emoji', label: '树',   pinyin: 'shù',        example: 'tree',   speak: 'tree',   speakLang: 'en-US' },
+    { id: 'flower', main: '🌸', mainType: 'emoji', label: '花',   pinyin: 'huā',        example: 'flower', speak: 'flower', speakLang: 'en-US' },
+    { id: 'duck',   main: '🦆', mainType: 'emoji', label: '鸭子', pinyin: 'yā zi',      example: 'duck',   speak: 'duck',   speakLang: 'en-US' },
+    { id: 'bear',   main: '🐻', mainType: 'emoji', label: '熊',   pinyin: 'xióng',      example: 'bear',   speak: 'bear',   speakLang: 'en-US' },
+    { id: 'bike',   main: '🚲', mainType: 'emoji', label: '自行车', pinyin: 'zì xíng chē', example: 'bike', speak: 'bike',   speakLang: 'en-US' },
+    { id: 'cake',   main: '🍰', mainType: 'emoji', label: '蛋糕', pinyin: 'dàn gāo',    example: 'cake',   speak: 'cake',   speakLang: 'en-US' },
+    { id: 'hand',   main: '✋', mainType: 'emoji', label: '手',   pinyin: 'shǒu',       example: 'hand',   speak: 'hand',   speakLang: 'en-US' },
+    { id: 'eye',    main: '👁️', mainType: 'emoji', label: '眼睛', pinyin: 'yǎn jing',   example: 'eye',    speak: 'eye',    speakLang: 'en-US' }
+  ]
+};
+
+/* 左侧导航对应的页面元数据 */
+const VIEWS = {
+  pinyin: {
+    title: '拼音小课堂', pinyin: 'pīn yīn xiǎo kè táng',
+    subtitle: '听一听，读一读，认识 26 个拼音朋友',
+    icon: '🔤', tone: 'violet', kicker: '拼音朋友', sources: ['pinyin'], total: 26
+  },
+  numbers: {
+    title: '数字小课堂', pinyin: 'shù zì xiǎo kè táng',
+    subtitle: '从 0 到 9，数一数，读一读',
+    icon: '🔢', tone: 'sky', kicker: '数字宝宝', sources: ['numbers'], total: 10
+  },
+  colors: {
+    title: '颜色小课堂', pinyin: 'yán sè xiǎo kè táng',
+    subtitle: '点一点色块，看看周围变成了什么颜色',
+    icon: '🎨', tone: 'rose', kicker: '颜色乐园', sources: ['colors'], total: 9
+  },
+  shapes: {
+    title: '形状小课堂', pinyin: 'xíng zhuàng xiǎo kè táng',
+    subtitle: '找一找，生活里的圆形、方形和三角形',
+    icon: '🔷', tone: 'peach', kicker: '形状王国', sources: ['shapes'], total: 6
+  },
+  english: {
+    title: '英文小课堂', pinyin: 'yīng wén xiǎo kè táng',
+    subtitle: '字母和单词一起学，听一听，说一说',
+    icon: '🅰️', tone: 'mint', kicker: '', sources: ['letters', 'words'], total: 52
+  }
+};
+
+/* 英文页的两个标签：字母 + 单词 */
+const EN_TABS = [
+  { source: 'letters', label: '字母 A–Z' },
+  { source: 'words',   label: '单词 26 个' }
+];
+
+const SECTION_LABEL = {
+  pinyin: '拼音', numbers: '数字', colors: '颜色', shapes: '形状', english: '英文'
+};
+
+/* 首页每日方案：下标 0 = 星期日 … 6 = 星期六 */
+const DAY_PLANS = [
+  { /* 星期日 */
+    picks: [
+      { section: 'pinyin',  source: 'pinyin',  index: 12 },
+      { section: 'numbers', source: 'numbers', index: 3 },
+      { section: 'english', source: 'letters', index: 0 }
+    ],
+    discover: {
+      section: 'colors', source: 'colors', index: 2, emoji: '💧',
+      title: '蓝色在哪里？',
+      text: '天空、大海和水滴都是蓝色的。蓝色读作 lán sè。'
+    }
+  },
+  { /* 星期一 */
+    picks: [
+      { section: 'pinyin',  source: 'pinyin',  index: 1 },
+      { section: 'colors',  source: 'colors',  index: 1 },
+      { section: 'english', source: 'words',   index: 1 }
+    ],
+    discover: {
+      section: 'shapes', source: 'shapes', index: 0, emoji: '🍪',
+      title: '圆圆的东西真不少',
+      text: '饼干、车轮和太阳，都是圆圆的。圆形读作 yuán xíng。'
+    }
+  },
+  { /* 星期二 */
+    picks: [
+      { section: 'pinyin', source: 'pinyin', index: 15 },
+      { section: 'numbers', source: 'numbers', index: 5 },
+      { section: 'shapes', source: 'shapes', index: 0 }
+    ],
+    discover: {
+      section: 'numbers', source: 'numbers', index: 3, emoji: '🍎',
+      title: '三颗苹果排排站',
+      text: '数字 3 读作 sān。一颗、两颗、三颗，正好是三个。'
+    }
+  },
+  { /* 星期三 */
+    picks: [
+      { section: 'pinyin',  source: 'pinyin',  index: 23 },
+      { section: 'colors',  source: 'colors',  index: 2 },
+      { section: 'english', source: 'letters', index: 2 }
+    ],
+    discover: {
+      section: 'english', source: 'words', index: 15, emoji: '☀️',
+      title: '太阳的英文是 sun',
+      text: '太阳的英文是 sun。白天它挂在天上，暖洋洋的。'
+    }
+  },
+  { /* 星期四 */
+    picks: [
+      { section: 'pinyin',  source: 'pinyin',  index: 19 },
+      { section: 'numbers', source: 'numbers', index: 9 },
+      { section: 'english', source: 'words',   index: 15 }
+    ],
+    discover: {
+      section: 'colors', source: 'colors', index: 3, emoji: '🌿',
+      title: '绿色藏在哪里？',
+      text: '树叶和小草是绿色的。绿色读作 lǜ sè。'
+    }
+  },
+  { /* 星期五 */
+    picks: [
+      { section: 'colors',  source: 'colors',  index: 0 },
+      { section: 'shapes',  source: 'shapes',  index: 4 },
+      { section: 'english', source: 'letters', index: 1 }
+    ],
+    discover: {
+      section: 'pinyin', source: 'pinyin', index: 12, emoji: '🐱',
+      title: 'm 和猫咪',
+      text: 'm 读作“摸”，猫咪的“猫”开头就是 m，māo。'
+    }
+  },
+  { /* 星期六 */
+    picks: [
+      { section: 'pinyin',  source: 'pinyin',  index: 6 },
+      { section: 'shapes',  source: 'shapes',  index: 5 },
+      { section: 'english', source: 'words',   index: 0 }
+    ],
+    discover: {
+      section: 'english', source: 'letters', index: 1, emoji: '⚽',
+      title: 'B, ball!',
+      text: '字母 B 和 ball 是好朋友，ball 就是球。B, ball！'
+    }
+  }
+];
+
+/* ============================================================
+   二、基础变量与工具
+   ============================================================ */
+const $ = (id) => document.getElementById(id);
+const viewHost = $('viewHost');
+const navEl = $('nav');
+const fsBtnEl = $('fsBtn');
+
+const state = { section: null, source: null, index: 0 };
+let tintTimer = null;
+let clockTimer = null;
+let currentDateKey = '';
+
+const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+const pad2 = (n) => (n < 10 ? '0' : '') + n;
+const dateKeyOf = (d) => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+
+/* 中文词 + 拼音 → ruby 标注；音节数与字数不一致时整体标注 */
+function makeRuby(text, pinyin){
+  const frag = document.createDocumentFragment();
+  const chars = Array.from(String(text || ''));
+  const pys = String(pinyin || '').trim().split(/\s+/).filter(Boolean);
+  if(chars.length && chars.length === pys.length){
+    chars.forEach((ch, i) => {
+      const r = document.createElement('ruby');
+      r.appendChild(document.createTextNode(ch));
+      const rt = document.createElement('rt');
+      rt.textContent = pys[i];
+      r.appendChild(rt);
+      frag.appendChild(r);
+    });
+  } else {
+    const r = document.createElement('ruby');
+    r.appendChild(document.createTextNode(String(text || '')));
+    const rt = document.createElement('rt');
+    rt.textContent = pys.join(' ');
+    r.appendChild(rt);
+    frag.appendChild(r);
+  }
+  return frag;
+}
+
+function makeEmojiSpan(text, cls){
+  const s = document.createElement('span');
+  s.className = cls;
+  s.textContent = text;
+  return s;
+}
+
+/* ============================================================
+   三、语音播报（SpeechSynthesis）
+   - 中文 zh-CN，英文 en-US
+   - 短锁 LOCK_MS：点击播报 800ms 内不重复触发
+   - force=true：进板块 / 翻页 / 切换英文标签时自动播报，先取消旧语音
+   ============================================================ */
+const Speech = {
+  synth: ('speechSynthesis' in window) ? window.speechSynthesis : null,
+  voices: [],
+  token: 0,
+  lastAt: -1e9,
+  LOCK_MS: 800,
+
+  init(){
+    if(!this.synth) return;
+    const load = () => {
+      try { this.voices = this.synth.getVoices() || []; } catch (e) { this.voices = []; }
+    };
+    load();
+    if(typeof this.synth.addEventListener === 'function'){
+      try { this.synth.addEventListener('voiceschanged', load); } catch (e) {}
+    } else {
+      try { this.synth.onvoiceschanged = load; } catch (e) {}
+    }
+  },
+
+  pickVoice(lang){
+    if(!this.synth) return null;
+    let list = this.voices;
+    if(!list || !list.length){
+      try { list = this.synth.getVoices() || []; this.voices = list; } catch (e) { list = []; }
+    }
+    const norm = (v) => String(v && v.lang || '').toLowerCase().replace(/_/g, '-');
+    const target = String(lang || '').toLowerCase().replace(/_/g, '-');
+    const prefix = target.slice(0, 2);
+    return list.find(v => norm(v) === target)
+        || list.find(v => norm(v).startsWith(prefix + '-'))
+        || list.find(v => norm(v).startsWith(prefix))
+        || null;
+  },
+
+  cancel(){
+    this.token++;
+    if(!this.synth) return;
+    try { this.synth.cancel(); } catch (e) {}
+  },
+
+  speak(parts, force){
+    if(!this.synth || !parts || !parts.length) return false;
+    const now = performance.now();
+    if(!force && (now - this.lastAt) < this.LOCK_MS) return false;
+    this.lastAt = now;
+
+    let active = false;
+    try { active = !!(this.synth.speaking || this.synth.pending); } catch (e) {}
+    if(active) this.cancel();
+    else this.token++;
+    const token = ++this.token;
+
+    let i = 0;
+    const next = () => {
+      if(token !== this.token) return;
+      if(i >= parts.length) return;
+      const p = parts[i++];
+      let u;
+      try { u = new SpeechSynthesisUtterance(String(p.text)); } catch (e) { return; }
+      u.lang = p.lang || 'zh-CN';
+      const voice = this.pickVoice(u.lang);
+      if(voice){ try { u.voice = voice; } catch (e) {} }
+      u.rate = typeof p.rate === 'number' ? p.rate : 0.82;
+      u.pitch = 1.02;
+      u.volume = 1;
+      u.onend = () => { if(token === this.token) next(); };
+      u.onerror = () => { if(token === this.token) next(); };
+      try {
+        if(this.synth.paused){ try { this.synth.resume(); } catch (e) {} }
+        this.synth.speak(u);
+      } catch (e) {}
+    };
+    next();
+    return true;
+  }
+};
+
+function buildSpeech(source, item){
+  /* 单词：先英文，再中文；字母：字母名 + 英文单词；其余：单项中文 */
+  if(source === 'words'){
+    return [
+      { text: item.speak, lang: 'en-US' },
+      { text: item.label, lang: 'zh-CN' }
+    ];
+  }
+  return [{ text: item.speak, lang: item.speakLang || 'zh-CN' }];
+}
+
+function speechLabel(source, item){
+  if(source === 'letters') return item.speak;
+  if(source === 'words') return item.speak + '，' + item.label;
+  return item.label;
+}
+
+/* ============================================================
+   四、日期、问候与首页
+   ============================================================ */
+function greetingFor(hour){
+  if(hour < 5)  return { greet: '夜深了', sub: '该休息啦，明天再一起探索吧。' };
+  if(hour < 11) return { greet: '早上好', sub: '新的一天开始啦，今天也要元气满满哦。' };
+  if(hour < 13) return { greet: '中午好', sub: '吃过午饭，来听一个小故事吧。' };
+  if(hour < 18) return { greet: '下午好', sub: '点一点，听一听，今天也要元气满满哦。' };
+  if(hour < 23) return { greet: '晚上好', sub: '睡前听一听，和今天说声晚安吧。' };
+  return { greet: '夜深了', sub: '该休息啦，明天再一起探索吧。' };
+}
+
+function homeTemplate(){
+  return `
+  <section class="view home-view view-enter" id="homeView" aria-label="首页">
+    <header class="hero">
+      <div class="hero-copy">
+        <div class="hero-eyebrow"><span aria-hidden="true">🌟</span> 每日陪伴</div>
+        <h1 id="greeting">下午好，宝宝！</h1>
+        <p class="hero-date" id="dateLine">2026年1月1日 · 星期四</p>
+        <p class="hero-sub" id="heroSub">点一点，听一听，今天也要元气满满哦。</p>
+      </div>
+      <div class="hero-stats" aria-label="今日概览">
+        <div class="stat">
+          <span class="stat-label">现在时间</span>
+          <strong class="stat-num" id="clockLine">00:00</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">学习板块</span>
+          <strong class="stat-num">6</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">启蒙内容</span>
+          <strong class="stat-num">103</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="today-card" aria-labelledby="todayTitle">
+      <div class="card-head">
+        <div class="card-heading">
+          <span class="heading-ico" aria-hidden="true">📅</span>
+          <h2 id="todayTitle">今天玩什么</h2>
+          <span class="mini-chip" id="todayChip">今天 · 3 项</span>
+        </div>
+        <span class="head-note">点一行，直接去听</span>
+      </div>
+      <div class="pick-list" id="pickList"></div>
+    </section>
+
+    <div class="home-bottom">
+      <section class="discovery-card" aria-labelledby="discoverHeading">
+        <div class="bottom-head" id="discoverHeading">
+          <span class="bottom-ico" aria-hidden="true">✨</span><span>今日小发现</span>
+          <span class="mini-chip mini-chip--mint">每日更新</span>
+        </div>
+        <div class="disc-body">
+          <div class="disc-emoji" id="discoverEmoji" aria-hidden="true">🍎</div>
+          <div class="disc-copy">
+            <h3 id="discoverTitle">三颗苹果排排站</h3>
+            <p id="discoverText"></p>
+          </div>
+        </div>
+        <button class="go-btn" id="discoverBtn" type="button">
+          <span>去听一听</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </section>
+
+      <section class="tips-card" aria-labelledby="tipsHeading">
+        <div class="bottom-head" id="tipsHeading">
+          <span class="bottom-ico" aria-hidden="true">💡</span><span>给爸爸妈妈的小提示</span>
+        </div>
+        <ul class="tip-list">
+          <li>每次玩 5–10 分钟，跟着宝宝的兴趣走。</li>
+          <li>点大图、色块或“再听一次”，都会再读一遍。</li>
+          <li>颜色页背景会短暂变成对应颜色，帮助宝宝建立联想。</li>
+        </ul>
+      </section>
+    </div>
+  </section>`;
+}
+
+function renderDateTime(now){
+  const greetingEl = $('greeting');
+  if(!greetingEl) return;
+  const g = greetingFor(now.getHours());
+  greetingEl.textContent = g.greet + '，宝宝！';
+  $('dateLine').textContent = now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日 · ' + WEEKDAYS[now.getDay()];
+  $('heroSub').textContent = g.sub;
+  $('clockLine').textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+}
+
+function describePick(pick){
+  const items = DATA[pick.source];
+  const item = items && items[pick.index];
+  if(!item) return { title: '', sub: '' };
+  if(pick.source === 'letters') return { title: item.main + ' · ' + item.word, sub: item.label + ' · ' + item.pinyin };
+  if(pick.source === 'words')   return { title: item.example + ' · ' + item.label, sub: item.pinyin };
+  if(pick.source === 'colors' || pick.source === 'shapes') return { title: item.label, sub: item.pinyin };
+  return { title: item.main + ' · ' + item.label, sub: item.pinyin };
+}
+
+function renderHomeData(now){
+  const listEl = $('pickList');
+  if(!listEl) return;
+  const plan = DAY_PLANS[now.getDay()] || DAY_PLANS[0];
+  listEl.innerHTML = '';
+
+  plan.picks.forEach((pick) => {
+    const info = describePick(pick);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pick-row';
+    btn.dataset.section = pick.section;
+    btn.dataset.source = pick.source;
+    btn.dataset.index = String(pick.index);
+    btn.setAttribute('aria-label', SECTION_LABEL[pick.section] + '：' + info.title + '，去听一听');
+    btn.innerHTML =
+      '<span class="pick-tag tag-' + pick.section + '">' + SECTION_LABEL[pick.section] + '</span>' +
+      '<span class="pick-body">' +
+        '<span class="pick-title">' + info.title + '</span>' +
+        '<span class="pick-sub">' + info.sub + '</span>' +
+      '</span>' +
+      '<span class="pick-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>';
+    listEl.appendChild(btn);
+  });
+
+  const d = plan.discover;
+  $('discoverEmoji').textContent = d.emoji;
+  $('discoverTitle').textContent = d.title;
+  $('discoverText').textContent = d.text;
+  const dBtn = $('discoverBtn');
+  dBtn.dataset.section = d.section;
+  dBtn.dataset.source = d.source;
+  dBtn.dataset.index = String(d.index);
+
+  const chip = $('todayChip');
+  if(chip) chip.textContent = WEEKDAYS[now.getDay()] + ' · ' + plan.picks.length + ' 项';
+}
+
+function updateClock(){
+  const now = new Date();
+  const key = dateKeyOf(now);
+  if(state.section !== 'home'){
+    currentDateKey = key;
+    return;
+  }
+  if(key !== currentDateKey){
+    currentDateKey = key;
+    renderDateTime(now);
+    renderHomeData(now);
+  } else {
+    const clockEl = $('clockLine');
+    if(clockEl) clockEl.textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+  }
+}
+
+function showHome(){
+  if(state.section === 'home') return;
+  Speech.cancel();
+  clearTint();
+  state.section = 'home';
+  state.source = null;
+  state.index = 0;
+  updateNav();
+  viewHost.innerHTML = homeTemplate();
+  const now = new Date();
+  currentDateKey = dateKeyOf(now);
+  renderDateTime(now);
+  renderHomeData(now);
+}
+
+/* ============================================================
+   五、学习模块页
+   ============================================================ */
+function moduleTemplate(view){
+  const tabsHTML = view.sources.length > 1
+    ? EN_TABS.map(t => '<button class="tab" type="button" role="tab" data-source="' + t.source + '" aria-selected="false">' + t.label + '</button>').join('')
+    : '';
+  return `
+  <section class="view module-view view-enter" id="moduleView" aria-labelledby="moduleTitle">
+    <header class="page-head">
+      <div class="head-main">
+        <div class="head-icon tone-${view.tone}" aria-hidden="true">${view.icon}</div>
+        <div class="head-text">
+          <div class="head-title-row">
+            <h1 id="moduleTitle">${view.title}</h1>
+            <span class="head-pinyin">${view.pinyin}</span>
+          </div>
+          <p class="head-sub">${view.subtitle}</p>
+        </div>
+      </div>
+      <div class="head-actions">
+        <span class="count-chip" title="本板块内容数量"><span class="star" aria-hidden="true">★</span><b>${view.total}</b> 项</span>
+        <button id="listenBtn" class="listen-btn" type="button" aria-label="再听一次">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.8l5 4V5.2l-5 4H4z"/><path d="M16 8.6a4.8 4.8 0 0 1 0 6.8M18.6 6a8.4 8.4 0 0 1 0 12"/></svg>
+          <span>再听一次</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="learn-card">
+      <div class="card-top">
+        <div class="tabs" id="tabs" role="tablist" aria-label="英文内容分类" hidden>${tabsHTML}</div>
+        <div class="kicker" id="kicker"><span class="kicker-mark" aria-hidden="true">✦</span><span id="kickerText"></span></div>
+        <span class="pager" id="pager" aria-label="当前进度">1 / 1</span>
+      </div>
+
+      <div class="stage" id="stage" role="button" tabindex="0" aria-label="点一点，再听一次">
+        <div class="stage-content">
+          <div class="item-main" id="itemMain"></div>
+          <div class="item-label" id="itemLabel"></div>
+          <div class="item-example" id="itemExample"></div>
+        </div>
+      </div>
+
+      <footer class="pager-bar">
+        <button id="prevBtn" class="arrow-btn prev" type="button" aria-label="上一个">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 9 15 24l15 15" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="nextBtn" class="arrow-btn next" type="button" aria-label="下一个">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 9l15 15-15 15" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </footer>
+    </section>
+  </section>`;
+}
+
+function updateNav(){
+  if(!navEl) return;
+  navEl.querySelectorAll('.nav-item').forEach((btn) => {
+    const active = btn.dataset.section === state.section;
+    btn.classList.toggle('is-active', active);
+    if(active) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
+  });
+}
+
+function syncTabs(){
+  document.querySelectorAll('#tabs .tab').forEach((btn) => {
+    const active = btn.dataset.source === state.source;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+}
+
+function renderCardTop(){
+  const tabsEl = $('tabs');
+  const kickerEl = $('kicker');
+  if(!tabsEl || !kickerEl) return;
+  const view = VIEWS[state.section];
+  if(view.sources.length > 1){
+    tabsEl.hidden = false;
+    kickerEl.hidden = true;
+    syncTabs();
+  } else {
+    tabsEl.hidden = true;
+    kickerEl.hidden = false;
+    const k = $('kickerText');
+    if(k) k.textContent = view.kicker;
+  }
+}
+
+function renderMainContent(source, item){
+  const box = $('itemMain');
+  if(!box) return;
+  box.innerHTML = '';
+  const v = document.createElement('div');
+  v.className = 'visual';
+  if(item.mainType === 'text'){
+    v.classList.add('v-text');
+    if(source === 'letters') v.classList.add('v-letter');
+    v.textContent = item.main;
+  } else if(item.mainType === 'color'){
+    v.classList.add('v-color');
+    v.style.background = 'radial-gradient(circle at 30% 24%, rgba(255,255,255,.30) 0%, rgba(255,255,255,0) 38%), ' + item.main;
+  } else if(item.mainType === 'shape'){
+    v.classList.add('v-shape', 's-' + item.main);
+    v.style.setProperty('--shape-color', item.color);
+  } else {
+    v.classList.add('v-emoji');
+    v.textContent = item.main;
+  }
+  box.appendChild(v);
+}
+
+function renderExample(source, item){
+  const box = $('itemExample');
+  if(!box) return;
+  box.innerHTML = '';
+  if(source === 'numbers'){
+    const n = parseInt(item.main, 10);
+    if(!n){
+      /* 0：空盘子 */
+      box.appendChild(makeEmojiSpan(item.example, 'ex-emoji'));
+    } else {
+      const grid = document.createElement('div');
+      grid.className = 'num-grid ' + (n <= 3 ? 'large' : 'small');
+      grid.style.gridTemplateColumns = 'repeat(' + Math.min(n, 3) + ', auto)';
+      for(let i = 0; i < n; i++){
+        grid.appendChild(makeEmojiSpan(item.example, 'num-emoji'));
+      }
+      box.appendChild(grid);
+    }
+  } else if(source === 'letters'){
+    box.appendChild(makeEmojiSpan(item.example, 'ex-emoji'));
+    const w = document.createElement('span');
+    w.className = 'ex-word';
+    w.textContent = item.word || '';
+    box.appendChild(w);
+  } else if(source === 'words'){
+    const w = document.createElement('span');
+    w.className = 'ex-word ex-word--big';
+    w.textContent = item.example;
+    box.appendChild(w);
+  } else {
+    box.appendChild(makeEmojiSpan(item.example, 'ex-emoji'));
+  }
+}
+
+function renderItem(autoSpeak){
+  if(state.section === 'home') return;
+  const items = DATA[state.source];
+  if(!items) return;
+  const item = items[state.index];
+  if(!item) return;
+  const view = VIEWS[state.section];
+
+  const pager = $('pager');
+  if(pager) pager.textContent = (state.index + 1) + ' / ' + items.length;
+
+  renderMainContent(state.source, item);
+
+  const labelEl = $('itemLabel');
+  if(labelEl){
+    labelEl.innerHTML = '';
+    labelEl.appendChild(makeRuby(item.label, item.pinyin));
+  }
+
+  renderExample(state.source, item);
+
+  const stage = $('stage');
+  if(stage){
+    stage.className = 'stage tone-' + view.tone;
+    stage.style.backgroundColor = '';
+    stage.dataset.source = state.source;
+    stage.setAttribute('aria-label', '点一点，再听一次：' + speechLabel(state.source, item));
+
+    if(state.source === 'colors') applyTint(item.main);
+    else clearTint();
+
+    const content = stage.querySelector('.stage-content');
+    if(content){
+      content.classList.remove('swap');
+      void content.offsetWidth;
+      content.classList.add('swap');
+    }
+  }
+
+  if(autoSpeak){
+    Speech.speak(buildSpeech(state.source, item), true);
+  }
+}
+
+function mountModuleView(){
+  const view = VIEWS[state.section];
+  if(!view) return;
+  viewHost.innerHTML = moduleTemplate(view);
+}
+
+function openSection(section, opts){
+  opts = opts || {};
+  if(section === 'home'){
+    if(state.section !== 'home') showHome();
+    return;
+  }
+  const view = VIEWS[section];
+  if(!view) return;
+
+  const source = (opts.source && view.sources.indexOf(opts.source) >= 0) ? opts.source : view.sources[0];
+  const items = DATA[source];
+  let index = Number.isInteger(opts.index) ? opts.index : 0;
+  if(!items || !items.length) return;
+  if(index < 0 || index >= items.length) index = 0;
+
+  clearTimeout(tintTimer);
+  tintTimer = null;
+
+  state.section = section;
+  state.source = source;
+  state.index = index;
+
+  updateNav();
+  mountModuleView();
+  renderCardTop();
+  renderItem(opts.speak !== false);
+}
+
+function switchSource(source){
+  if(state.section !== 'english') return;
+  if(VIEWS.english.sources.indexOf(source) < 0) return;
+  if(state.source === source) return;
+  state.source = source;
+  state.index = 0;
+  syncTabs();
+  renderItem(true);
+}
+
+function go(delta){
+  if(state.section === 'home' || !state.section) return;
+  const items = DATA[state.source];
+  if(!items || !items.length) return;
+  state.index = (state.index + delta + items.length) % items.length;
+  renderItem(true);
+}
+
+/* ============================================================
+   六、颜色模块：面板短暂变为该色，并自动切换文字深浅
+   ============================================================ */
+function isDarkColor(hex){
+  const c = String(hex || '').replace('#', '');
+  const full = c.length === 3 ? c.split('').map(ch => ch + ch).join('') : c;
+  if(full.length < 6) return false;
+  const r = parseInt(full.slice(0, 2), 16);
+  const g = parseInt(full.slice(2, 4), 16);
+  const b = parseInt(full.slice(4, 6), 16);
+  if(Number.isNaN(r) || Number.isNaN(g) || Number.isNaN(b)) return false;
+  const lin = (v) => {
+    const s = v / 255;
+    return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  const L = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  return L < 0.35;
+}
+
+function applyTint(hex){
+  const stage = $('stage');
+  if(!stage) return;
+  stage.style.backgroundColor = hex;
+  stage.classList.add('tinted');
+  stage.classList.toggle('tint-dark', isDarkColor(hex));
+  clearTimeout(tintTimer);
+  tintTimer = setTimeout(clearTint, 1700);
+}
+
+function clearTint(){
+  clearTimeout(tintTimer);
+  tintTimer = null;
+  const stage = $('stage');
+  if(!stage) return;
+  stage.style.backgroundColor = '';
+  stage.classList.remove('tinted', 'tint-dark');
+}
+
+/* ============================================================
+   七、点击播报与动画
+   ============================================================ */
+function popMain(){
+  const v = document.querySelector('#itemMain .visual');
+  if(!v) return;
+  v.classList.remove('pop');
+  void v.offsetWidth; /* 强制重排以重启动画 */
+  v.classList.add('pop');
+}
+
+function repeatCurrent(){
+  if(state.section === 'home' || !state.section) return;
+  const items = DATA[state.source];
+  const item = items && items[state.index];
+  if(!item) return;
+  /* 动画与变色即时响应；播报受 800ms 短锁保护 */
+  popMain();
+  if(state.source === 'colors') applyTint(item.main);
+  Speech.speak(buildSpeech(state.source, item), false);
+}
+
+/* ============================================================
+   八、全屏（仅供家长，位于侧栏底部）
+   ============================================================ */
+function requestFullscreenSafe(){
+  const docEl = document.documentElement;
+  const fn = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
+  if(!fn) return;
+  try {
+    const p = fn.call(docEl);
+    if(p && typeof p.catch === 'function') p.catch(() => {});
+  } catch (e) {}
+}
+
+function isFullscreen(){
+  return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+
+function toggleFullscreen(){
+  if(isFullscreen()){
+    const exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if(exit){
+      try {
+        const p = exit.call(document);
+        if(p && typeof p.catch === 'function') p.catch(() => {});
+      } catch (e) {}
+    }
+  } else {
+    requestFullscreenSafe();
+  }
+}
+
+function updateFsButton(){
+  if(!fsBtnEl || fsBtnEl.hidden) return;
+  const fs = isFullscreen();
+  fsBtnEl.classList.toggle('is-fs', fs);
+  fsBtnEl.title = fs ? '退出全屏' : '全屏';
+  fsBtnEl.setAttribute('aria-label', fs ? '退出全屏' : '全屏');
+  const label = fsBtnEl.querySelector('.fs-label');
+  if(label) label.textContent = fs ? '退出全屏' : '全屏';
+}
+
+/* ============================================================
+   九、事件绑定
+   ============================================================ */
+function onNavClick(e){
+  const btn = (e.target && typeof e.target.closest === 'function') ? e.target.closest('.nav-item') : null;
+  if(!btn) return;
+  const id = btn.dataset.section;
+  if(id === state.section) return;
+  if(id === 'home') showHome();
+  else openSection(id);
+}
+
+function onViewClick(e){
+  const t = e.target;
+  if(!t || typeof t.closest !== 'function') return;
+
+  const pick = t.closest('.pick-row');
+  if(pick){
+    openSection(pick.dataset.section, {
+      source: pick.dataset.source,
+      index: parseInt(pick.dataset.index, 10) || 0
+    });
+    return;
+  }
+
+  const discover = t.closest('#discoverBtn');
+  if(discover){
+    openSection(discover.dataset.section, {
+      source: discover.dataset.source,
+      index: parseInt(discover.dataset.index, 10) || 0
+    });
+    return;
+  }
+
+  const tab = t.closest('.tab');
+  if(tab){
+    switchSource(tab.dataset.source);
+    return;
+  }
+
+  if(t.closest('#prevBtn')){ go(-1); return; }
+  if(t.closest('#nextBtn')){ go(1); return; }
+  if(t.closest('#listenBtn')){ repeatCurrent(); return; }
+  if(t.closest('#stage')){ repeatCurrent(); return; }
+}
+
+function onViewKeydown(e){
+  if(e.key !== ' ' && e.key !== 'Enter' && e.key !== 'Spacebar') return;
+  const t = e.target;
+  if(t && typeof t.closest === 'function' && t.closest('#stage')){
+    e.preventDefault();
+    repeatCurrent();
+  }
+}
+
+function onGlobalKeydown(e){
+  if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
+    if(state.section === 'home' || !state.section) return;
+    e.preventDefault();
+    go(e.key === 'ArrowLeft' ? -1 : 1);
+  } else if(e.key === 'Escape'){
+    if(state.section !== 'home' && !isFullscreen()) showHome();
+  }
+}
+
+/* ============================================================
+   十、初始化
+   ============================================================ */
+function init(){
+  Speech.init();
+
+  navEl.addEventListener('click', onNavClick);
+  viewHost.addEventListener('click', onViewClick);
+  viewHost.addEventListener('keydown', onViewKeydown);
+  fsBtnEl.addEventListener('click', toggleFullscreen);
+  document.addEventListener('fullscreenchange', updateFsButton);
+  document.addEventListener('webkitfullscreenchange', updateFsButton);
+  window.addEventListener('keydown', onGlobalKeydown);
+  document.addEventListener('gesturestart', (e) => e.preventDefault());
+
+  const fsSupported = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+  if(!fsSupported) fsBtnEl.hidden = true;
+  else updateFsButton();
+
+  showHome();
+  clockTimer = setInterval(updateClock, 10000);
+}
+
+init();
+
+/* ============================================================
+   十一、PWA：注册 Service Worker（离线缓存）
+   仅在 https 或本机 localhost 下生效；直接双击 file:// 打开时自动跳过。
+   ============================================================ */
+if('serviceWorker' in navigator &&
+   (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
