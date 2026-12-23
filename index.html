@@ -384,6 +384,9 @@ ruby rt{
 }
 .hero h1{
   margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
   font-size: clamp(28px, 3.4vw, 40px);
   font-weight: 800;
   color: #2C3357;
@@ -393,12 +396,128 @@ ruby rt{
 }
 .hero-date{
   margin: 5px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 9px;
   font-size: clamp(15px, 1.75vw, 19px);
   font-weight: 700;
   color: #4C5885;
   line-height: 1.35;
   letter-spacing: .02em;
   white-space: nowrap;
+}
+.date-lunar{
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 10px 2px;
+  border-radius: 999px;
+  background: rgba(255, 248, 219, .92);
+  color: #8B611E;
+  font-size: .84em;
+  font-weight: 800;
+  letter-spacing: .02em;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9), 0 3px 9px rgba(160, 126, 48, .10);
+}
+.date-lunar[hidden]{ display: none; }
+
+/* 问候 + 日期整块：点一点，有动效并播报完整日期 */
+.hero-greet{
+  cursor: pointer;
+  border-radius: 18px;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform .18s ease, background-color .25s ease;
+}
+.hero-greet:focus-visible{
+  box-shadow: 0 0 0 3px rgba(255, 193, 79, .8);
+}
+.hero-greet.is-tap{
+  animation: greetPop .48s cubic-bezier(.34, 1.56, .64, 1);
+}
+@keyframes greetPop{
+  0%{ transform: scale(1); }
+  30%{ transform: scale(.955); }
+  65%{ transform: scale(1.018); }
+  100%{ transform: scale(1); }
+}
+.greet-hint{
+  margin-left: 3px;
+  padding: 1px 8px 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .74);
+  color: #6F79A8;
+  font-size: .86em;
+  font-weight: 700;
+  letter-spacing: .01em;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .85);
+  transition: background-color .2s ease, color .2s ease;
+}
+.hero-greet.is-speaking .greet-hint{
+  background: #FFE2A6;
+  color: #96601A;
+}
+.greet-ico{
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: .84em;
+  height: .84em;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .82);
+  color: #E19A2B;
+  box-shadow: 0 3px 8px rgba(154, 126, 60, .16), inset 0 0 0 1px rgba(255, 255, 255, .9);
+  animation: greetNudge 2.8s ease-in-out infinite;
+}
+.greet-ico svg{
+  width: 62%;
+  height: 62%;
+  display: block;
+}
+.greet-ico .wave{
+  opacity: .35;
+  transition: opacity .2s ease;
+}
+.greet-ico::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 178, 46, .6);
+  opacity: 0;
+  transform: scale(1);
+  pointer-events: none;
+}
+@keyframes greetNudge{
+  0%, 100%{ transform: scale(1); }
+  50%{ transform: scale(1.07); }
+}
+.hero-greet.is-speaking .greet-ico{
+  background: #FFD66E;
+  color: #A45F10;
+  animation: greetBeat .42s ease-in-out infinite alternate;
+}
+.hero-greet.is-speaking .greet-ico .wave{ opacity: 1; }
+.hero-greet.is-speaking .greet-ico::after{
+  animation: greetRing 1s ease-out infinite;
+}
+.hero-greet.is-speaking h1 #greeting{
+  color: #B05F1E;
+}
+@keyframes greetBeat{
+  from{ transform: scale(.94) rotate(-5deg); }
+  to{ transform: scale(1.12) rotate(5deg); }
+}
+@keyframes greetRing{
+  0%{ opacity: .75; transform: scale(1); }
+  100%{ opacity: 0; transform: scale(1.8); }
 }
 .hero-sub{
   margin: 3px 0 0;
@@ -1258,6 +1377,349 @@ ruby rt{
   letter-spacing: .03em;
 }
 
+/* ============================================================
+   学习总览（点导航先看全貌，再点进单项）
+   ============================================================ */
+.back-btn{
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #5569D8;
+  background: #FFFFFF;
+  box-shadow: inset 0 0 0 1.5px #DDE7FF, 0 5px 14px rgba(95, 125, 230, .10);
+  transition: transform .12s ease, background .15s ease;
+}
+.back-btn svg{ width: 22px; height: 22px; display: block; }
+.back-btn:hover{ background: #F7FAFF; }
+.back-btn:active{ transform: scale(.94); }
+
+.scroll-hint{
+  flex: none;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #8A93B2;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: opacity .25s ease;
+}
+.scroll-hint::after{
+  content: "↓";
+  font-size: 13px;
+  font-weight: 800;
+  color: #7C8FE8;
+  animation: hintBob 1.5s ease-in-out infinite;
+}
+.scroll-hint.is-off{ opacity: 0; }
+@keyframes hintBob{
+  0%, 100%{ transform: translateY(-1px); }
+  50%{ transform: translateY(3px); }
+}
+
+.gallery{
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0 -4px;
+  padding: 4px 4px 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #DCE2F6 transparent;
+}
+.gallery::-webkit-scrollbar{ width: 8px; }
+.gallery::-webkit-scrollbar-thumb{ background: #DCE2F6; border-radius: 999px; }
+.gallery::-webkit-scrollbar-track{ background: transparent; }
+
+.gallery-grid{
+  --tile-min: 124px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--tile-min), 1fr));
+  gap: clamp(8px, 1vw, 14px);
+  align-content: start;
+}
+
+.tile{
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(4px, .7vh, 8px);
+  padding: 12px 8px 11px;
+  border-radius: 22px;
+  background: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(97, 112, 178, .08), 0 1px 3px rgba(97, 112, 178, .05), inset 0 0 0 1px rgba(233, 236, 247, .95);
+  transition: transform .14s ease, box-shadow .16s ease;
+}
+.tile:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(97, 112, 178, .13), 0 2px 5px rgba(97, 112, 178, .06), inset 0 0 0 1px #E3E9FB;
+}
+.tile:active{
+  transform: scale(.965);
+  box-shadow: 0 4px 12px rgba(97, 112, 178, .10), inset 0 0 0 1px #E3E9FB;
+}
+
+.tile-chip{
+  flex: none;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 9px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-play);
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1;
+  color: #6D5BE8;
+  background: #F0EEFF;
+  box-shadow: inset 0 0 0 1px rgba(160, 145, 240, .18);
+}
+.tile-art{
+  flex: none;
+  width: min(100%, 104px);
+  aspect-ratio: 1 / 1;
+  border-radius: 24%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #FDF6E5;
+  border: 1px solid rgba(122, 96, 48, .14);
+  box-shadow: 0 4px 10px rgba(97, 112, 178, .10);
+}
+.tile-art img{
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+.tile-emoji{
+  font-family: var(--emoji);
+  font-size: 56px;
+  line-height: 1;
+}
+.tile-label{
+  max-width: 100%;
+  margin-top: 1px;
+  font-size: clamp(14px, 1.35vw, 16px);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+  letter-spacing: .02em;
+  text-align: center;
+  white-space: nowrap;
+}
+.tile-label rt{
+  display: block;
+  margin-top: 1px;
+  font-size: .66em;
+  font-weight: 600;
+  color: #8D96B4;
+  letter-spacing: .02em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.tile-label .tile-word{
+  display: block;
+  font-family: var(--font-play);
+  font-size: clamp(15px, 1.45vw, 18px);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: .01em;
+}
+.tile-label .tile-sub{
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #8D96B4;
+  letter-spacing: .02em;
+  line-height: 1.2;
+}
+.tile-chip.chip-swatch{
+  padding: 0;
+  box-shadow: inset 0 0 0 1.5px rgba(46, 52, 84, .16), inset 0 0 0 3px rgba(255, 255, 255, .55);
+}
+.tile-chip.chip-glyph{ padding: 0; }
+.tile-chip .v-shape{ filter: drop-shadow(0 2px 0 rgba(90, 100, 160, .14)); }
+
+/* ============================================================
+   详情双区布局：大图 + 字母/名称
+   通过 JS 给 .stage 写入 --sw / --sh（内容区宽高）与 data-layout
+   ============================================================ */
+.detail-info{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: inherit;
+  min-width: 0;
+  max-width: 100%;
+}
+.item-example:empty{ display: none; }
+
+.detail-art{
+  flex: none;
+  width: 220px;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 25%;
+  background: #FDF6E5;
+  border: 2px solid rgba(122, 96, 48, .16);
+  box-shadow: 0 8px 0 rgba(122, 96, 48, .08), 0 16px 32px rgba(97, 112, 178, .16);
+}
+.detail-art img{
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+.detail-art .art-emoji{
+  font-family: var(--emoji);
+  font-size: clamp(56px, 22vh, 170px);
+  line-height: 1;
+}
+
+.stage.is-split .stage-content{
+  width: 100%;
+  max-width: 100%;
+}
+.stage.is-split .item-main{ padding-bottom: 0; }
+.stage.is-split .item-example:not(.is-word){ display: none; }
+.stage.is-split .item-example.is-word{
+  display: flex;
+  min-height: 0;
+  padding-top: 0;
+  gap: 0;
+}
+
+/* 默认 / 竖排：上图，下字母+名称 */
+.stage.is-split[data-layout="col"] .stage-content,
+.stage.is-split:not([data-layout="row"]) .stage-content{
+  gap: clamp(8px, calc(var(--sh, 300px) * .03), 22px);
+}
+.stage.is-split .detail-art{
+  width: min(calc(var(--sh, 300px) * .58), calc(var(--sw, 300px) * .84), 360px);
+}
+.stage.is-split .detail-info{
+  gap: clamp(5px, calc(var(--sh, 300px) * .03), 16px);
+}
+.stage.is-split .v-text{
+  font-size: clamp(52px, calc(var(--sh, 300px) * .17), 112px);
+  text-shadow: 0 3px 0 rgba(90, 100, 160, .12);
+}
+.stage.is-split .item-label{
+  padding-top: 0;
+  font-size: clamp(24px, calc(var(--sh, 300px) * .068), 42px);
+  letter-spacing: .04em;
+}
+
+/* 横排：左大图，右字母+名称 */
+.stage.is-split[data-layout="row"] .stage-content{
+  flex-direction: row;
+  gap: clamp(14px, calc(var(--sw, 600px) * .05), 56px);
+}
+.stage.is-split[data-layout="row"] .detail-art{
+  width: min(calc(var(--sh, 300px) * .8), calc(var(--sw, 600px) * .42), 456px);
+  border-width: 2.5px;
+  box-shadow: 0 10px 0 rgba(122, 96, 48, .08), 0 20px 40px rgba(97, 112, 178, .18);
+}
+.stage.is-split[data-layout="row"] .detail-info{
+  gap: clamp(6px, calc(var(--sh, 300px) * .034), 20px);
+}
+.stage.is-split[data-layout="row"] .v-text{
+  font-size: clamp(64px, calc(var(--sh, 300px) * .37), 208px);
+  text-shadow: 0 5px 0 rgba(90, 100, 160, .12);
+}
+.stage.is-split[data-layout="row"] .item-label{
+  font-size: clamp(28px, calc(var(--sh, 300px) * .095), 52px);
+}
+
+/* 双区详情：色块 / 形状 / 英文单词在信息区的尺寸 */
+.stage.is-split .v-color{
+  width: clamp(64px, calc(var(--sh, 300px) * .24), 150px);
+  border-radius: clamp(16px, calc(var(--sh, 300px) * .055), 32px);
+  border-width: clamp(4px, calc(var(--sh, 300px) * .014), 8px);
+}
+.stage.is-split[data-layout="row"] .v-color{
+  width: clamp(84px, calc(var(--sh, 300px) * .4), 200px);
+}
+.stage.is-split .v-shape{
+  --s: clamp(66px, calc(var(--sh, 300px) * .26), 158px);
+}
+.stage.is-split[data-layout="row"] .v-shape{
+  --s: clamp(86px, calc(var(--sh, 300px) * .42), 210px);
+}
+.stage.is-split .v-word{
+  font-family: var(--font-play);
+  font-weight: 800;
+  font-size: clamp(40px, min(calc(var(--sh, 300px) * .28), calc(var(--sw, 300px) * .16)), 112px);
+  line-height: 1.05;
+  letter-spacing: .01em;
+  word-break: break-word;
+  text-align: center;
+  text-shadow: 0 4px 0 rgba(90, 100, 160, .12);
+}
+.stage.is-split[data-layout="row"] .v-word{
+  font-size: clamp(42px, min(calc(var(--sh, 300px) * .3), calc(var(--sw, 600px) * .075)), 124px);
+}
+.stage.is-split .item-example.is-word .ex-word{
+  font-size: clamp(18px, calc(var(--sh, 300px) * .055), 36px);
+  color: #7A6BC9;
+}
+.stage.is-split[data-layout="row"] .item-example.is-word .ex-word{
+  font-size: clamp(22px, calc(var(--sh, 300px) * .07), 46px);
+}
+
+/* 数字详情：大图区域内按数量重复展示插画 */
+.detail-art .art-count{
+  width: 100%;
+  height: 100%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  align-items: center;
+  padding: 7%;
+  gap: clamp(2px, calc(var(--sh, 300px) * .012), 8px);
+}
+.detail-art .art-count.is-one{ padding: 4%; }
+.art-count .art-cell{
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+}
+.art-count .art-cell img{
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+.art-count .art-emoji{
+  font-family: var(--emoji);
+  font-size: clamp(22px, calc(var(--sh, 300px) * .14), 72px);
+  line-height: 1;
+}
+
 /* 数字模块的数量图 */
 .num-grid{
   display: grid;
@@ -1592,6 +2054,85 @@ ruby rt{
   .arrow-btn svg{ width: 26px; height: 26px; }
 }
 
+/* ============================================================
+   学习总览 / 详情双区：响应式微调
+   ============================================================ */
+@media (max-width: 900px){
+  .gallery-grid{ --tile-min: 114px; }
+}
+@media (max-width: 720px){
+  .gallery-grid{ --tile-min: 106px; }
+}
+@media (max-width: 640px){
+  .back-btn{ width: 42px; height: 42px; border-radius: 14px; }
+  .back-btn svg{ width: 20px; height: 20px; }
+  .gallery-grid{ --tile-min: 98px; }
+  .tile{ padding: 10px 6px 9px; border-radius: 20px; }
+  .tile-chip{ min-width: 30px; height: 30px; padding: 0 7px; border-radius: 10px; font-size: 17px; }
+  .tile-label{ font-size: 14px; }
+  .scroll-hint{ font-size: 11.5px; }
+}
+/* 有总览的板块：手机页头更紧凑——总览时数量胶囊与标题同一行，单项时只留「再听一次」 */
+@media (max-width: 480px){
+  /* 手机：页头只保留返回、图标、标题；数量与说明收进卡片内，给内容让出高度 */
+  .module-view.has-overview .head-actions{ width: auto; margin-left: auto; flex: none; }
+  .module-view.has-overview .page-head{ flex-wrap: nowrap; }
+  .module-view.has-overview .head-main{ flex: 1 1 auto; min-width: 0; }
+  .module-view.has-overview .head-actions .count-chip{ display: none; }
+  .module-view.has-overview:not(.is-overview) .head-sub{ display: none; }
+}
+@media (max-width: 359px){
+  .module-view.has-overview:not(.is-overview) .head-icon{ display: none; }
+}
+@media (max-width: 360px){
+  .gallery-grid{ --tile-min: 84px; gap: 7px; }
+  .tile{ padding: 8px 4px 8px; border-radius: 18px; }
+  .tile-chip{ min-width: 27px; height: 27px; padding: 0 6px; border-radius: 9px; font-size: 15px; }
+  .tile-label{ font-size: 13px; }
+}
+@media (max-height: 660px){
+  .back-btn{ width: 44px; height: 44px; border-radius: 14px; }
+}
+@media (max-height: 480px) and (max-width: 960px) and (orientation: landscape){
+  .back-btn{ width: 34px; height: 34px; border-radius: 11px; }
+  .back-btn svg{ width: 18px; height: 18px; }
+  .gallery{ padding-top: 2px; padding-bottom: 6px; }
+  .gallery-grid{ --tile-min: 90px; gap: 6px; }
+  .tile{ padding: 7px 5px 7px; gap: 2px; border-radius: 16px; }
+  .tile-chip{ min-width: 26px; height: 26px; padding: 0 6px; border-radius: 9px; font-size: 15px; }
+  .tile-art{ width: min(100%, 70px); }
+  .tile-label{ font-size: 12.5px; }
+  .tile-label rt{ font-size: .64em; }
+  .scroll-hint{ font-size: 11px; }
+}
+
+/* 双区详情：小屏 / 矮屏微调，确保大图与信息都完整落在舞台内 */
+@media (max-width: 640px) and (orientation: portrait) and (max-height: 700px){
+  .stage.is-split[data-source="letters"] .detail-art{
+    width: min(calc(var(--sh, 300px) * .54), calc(var(--sw, 300px) * .8), 340px);
+  }
+  .stage.is-split[data-source="letters"] .detail-info{ gap: clamp(4px, calc(var(--sh, 300px) * .02), 9px); }
+}
+@media (max-width: 640px) and (orientation: portrait) and (max-height: 620px){
+  .stage.is-split[data-source="letters"] .detail-art{
+    width: min(calc(var(--sh, 300px) * .52), calc(var(--sw, 300px) * .78), 320px);
+  }
+  .stage.is-split[data-source="letters"] .v-text{ font-size: clamp(40px, calc(var(--sh, 300px) * .15), 82px); }
+  .stage.is-split[data-source="letters"] .item-label{ font-size: clamp(18px, calc(var(--sh, 300px) * .06), 28px); }
+  .stage.is-split[data-source="letters"] .item-example.is-word .ex-word{ font-size: 16px; }
+  .stage.is-split[data-source="letters"] .detail-info{ gap: 2px; }
+  .stage.is-split[data-source="colors"] .v-color{ width: clamp(54px, calc(var(--sh, 300px) * .21), 100px); }
+  .stage.is-split[data-source="colors"] .detail-info{ gap: 3px; }
+  .stage.is-split[data-source="shapes"] .v-shape{ --s: clamp(54px, calc(var(--sh, 300px) * .22), 110px); }
+  .stage.is-split[data-source="shapes"] .detail-info{ gap: 3px; }
+}
+@media (max-height: 360px) and (max-width: 700px) and (orientation: landscape){
+  .stage.is-split[data-source="letters"][data-layout="row"] .v-text{ font-size: clamp(40px, calc(var(--sh, 300px) * .34), 64px); }
+  .stage.is-split[data-source="letters"][data-layout="row"] .item-label{ font-size: clamp(17px, calc(var(--sh, 300px) * .1), 24px); }
+  .stage.is-split[data-source="letters"][data-layout="row"] .item-example.is-word .ex-word{ font-size: clamp(14px, calc(var(--sh, 300px) * .07), 20px); }
+  .stage.is-split[data-source="letters"][data-layout="row"] .detail-info{ gap: 2px; }
+}
+
 @media (prefers-reduced-motion: reduce){
   *, *::before, *::after{
     animation-duration: .001ms !important;
@@ -1673,131 +2214,131 @@ ruby rt{
    ============================================================ */
 const DATA = {
 
-  /* ---------- 拼音（a–z，26 个） ---------- */
+  /* ---------- 拼音（a–z，26 个）；art = illustrations/webp/ 下的插画文件名 ---------- */
   pinyin: [
-    { id: 'a',  main: 'a', mainType: 'text', label: '阿姨', pinyin: 'ā yí',   example: '👩', speak: '啊', speakLang: 'zh-CN' },
-    { id: 'b',  main: 'b', mainType: 'text', label: '爸爸', pinyin: 'bà ba',  example: '👨', speak: '玻', speakLang: 'zh-CN' },
-    { id: 'c',  main: 'c', mainType: 'text', label: '草',   pinyin: 'cǎo',    example: '🌿', speak: '雌', speakLang: 'zh-CN' },
-    { id: 'd',  main: 'd', mainType: 'text', label: '灯',   pinyin: 'dēng',   example: '💡', speak: '得', speakLang: 'zh-CN' },
-    { id: 'e',  main: 'e', mainType: 'text', label: '鹅',   pinyin: 'é',      example: '🦢', speak: '鹅', speakLang: 'zh-CN' },
-    { id: 'f',  main: 'f', mainType: 'text', label: '飞机', pinyin: 'fēi jī', example: '✈️', speak: '佛', speakLang: 'zh-CN' },
-    { id: 'g',  main: 'g', mainType: 'text', label: '狗',   pinyin: 'gǒu',    example: '🐶', speak: '哥', speakLang: 'zh-CN' },
-    { id: 'h',  main: 'h', mainType: 'text', label: '花',   pinyin: 'huā',    example: '🌸', speak: '喝', speakLang: 'zh-CN' },
-    { id: 'i',  main: 'i', mainType: 'text', label: '衣服', pinyin: 'yī fu',  example: '👕', speak: '衣', speakLang: 'zh-CN' },
-    { id: 'j',  main: 'j', mainType: 'text', label: '鸡',   pinyin: 'jī',     example: '🐔', speak: '基', speakLang: 'zh-CN' },
-    { id: 'k',  main: 'k', mainType: 'text', label: '裤子', pinyin: 'kù zi',  example: '👖', speak: '科', speakLang: 'zh-CN' },
-    { id: 'l',  main: 'l', mainType: 'text', label: '鹿',   pinyin: 'lù',     example: '🦌', speak: '勒', speakLang: 'zh-CN' },
-    { id: 'm',  main: 'm', mainType: 'text', label: '猫',   pinyin: 'māo',    example: '🐱', speak: '摸', speakLang: 'zh-CN' },
-    { id: 'n',  main: 'n', mainType: 'text', label: '鸟',   pinyin: 'niǎo',   example: '🐦', speak: '讷', speakLang: 'zh-CN' },
-    { id: 'o',  main: 'o', mainType: 'text', label: '喔喔', pinyin: 'ō ō',    example: '🐓', speak: '喔', speakLang: 'zh-CN' },
-    { id: 'p',  main: 'p', mainType: 'text', label: '苹果', pinyin: 'píng guǒ', example: '🍎', speak: '坡', speakLang: 'zh-CN' },
-    { id: 'q',  main: 'q', mainType: 'text', label: '球',   pinyin: 'qiú',    example: '⚽', speak: '欺', speakLang: 'zh-CN' },
-    { id: 'r',  main: 'r', mainType: 'text', label: '肉',   pinyin: 'ròu',    example: '🍖', speak: '日', speakLang: 'zh-CN' },
-    { id: 's',  main: 's', mainType: 'text', label: '水',   pinyin: 'shuǐ',   example: '💧', speak: '思', speakLang: 'zh-CN' },
-    { id: 't',  main: 't', mainType: 'text', label: '兔',   pinyin: 'tù',     example: '🐰', speak: '特', speakLang: 'zh-CN' },
-    { id: 'u',  main: 'u', mainType: 'text', label: '乌龟', pinyin: 'wū guī', example: '🐢', speak: '乌', speakLang: 'zh-CN' },
-    { id: 'v',  main: 'v', mainType: 'text', label: '鱼',   pinyin: 'yú',     example: '🐟', speak: '迂', speakLang: 'zh-CN' },
-    { id: 'w',  main: 'w', mainType: 'text', label: '娃娃', pinyin: 'wá wa',  example: '🧸', speak: '乌', speakLang: 'zh-CN' },
-    { id: 'x',  main: 'x', mainType: 'text', label: '西瓜', pinyin: 'xī guā', example: '🍉', speak: '希', speakLang: 'zh-CN' },
-    { id: 'y',  main: 'y', mainType: 'text', label: '月亮', pinyin: 'yuè liang', example: '🌙', speak: '衣', speakLang: 'zh-CN' },
-    { id: 'z',  main: 'z', mainType: 'text', label: '桌子', pinyin: 'zhuō zi', example: '🪑', speak: '资', speakLang: 'zh-CN' }
+    { id: 'a',  main: 'a', mainType: 'text', label: '阿姨', pinyin: 'ā yí',       example: '👩', art: 'aunt',       speak: '啊', speakLang: 'zh-CN' },
+    { id: 'b',  main: 'b', mainType: 'text', label: '爸爸', pinyin: 'bà ba',      example: '👨', art: 'dad',        speak: '玻', speakLang: 'zh-CN' },
+    { id: 'c',  main: 'c', mainType: 'text', label: '草',   pinyin: 'cǎo',        example: '🌿', art: 'grass',      speak: '雌', speakLang: 'zh-CN' },
+    { id: 'd',  main: 'd', mainType: 'text', label: '灯',   pinyin: 'dēng',       example: '💡', art: 'lamp',       speak: '得', speakLang: 'zh-CN' },
+    { id: 'e',  main: 'e', mainType: 'text', label: '鹅',   pinyin: 'é',          example: '🦢', art: 'swan',       speak: '鹅', speakLang: 'zh-CN' },
+    { id: 'f',  main: 'f', mainType: 'text', label: '飞机', pinyin: 'fēi jī',     example: '✈️', art: 'plane',      speak: '佛', speakLang: 'zh-CN' },
+    { id: 'g',  main: 'g', mainType: 'text', label: '狗',   pinyin: 'gǒu',        example: '🐶', art: 'dog',        speak: '哥', speakLang: 'zh-CN' },
+    { id: 'h',  main: 'h', mainType: 'text', label: '花',   pinyin: 'huā',        example: '🌸', art: 'flower',     speak: '喝', speakLang: 'zh-CN' },
+    { id: 'i',  main: 'i', mainType: 'text', label: '衣服', pinyin: 'yī fu',      example: '👕', art: 'shirt',      speak: '衣', speakLang: 'zh-CN' },
+    { id: 'j',  main: 'j', mainType: 'text', label: '鸡',   pinyin: 'jī',         example: '🐔', art: 'hen',        speak: '基', speakLang: 'zh-CN' },
+    { id: 'k',  main: 'k', mainType: 'text', label: '裤子', pinyin: 'kù zi',      example: '👖', art: 'pants',      speak: '科', speakLang: 'zh-CN' },
+    { id: 'l',  main: 'l', mainType: 'text', label: '鹿',   pinyin: 'lù',         example: '🦌', art: 'deer',       speak: '勒', speakLang: 'zh-CN' },
+    { id: 'm',  main: 'm', mainType: 'text', label: '猫',   pinyin: 'māo',        example: '🐱', art: 'cat',        speak: '摸', speakLang: 'zh-CN' },
+    { id: 'n',  main: 'n', mainType: 'text', label: '鸟',   pinyin: 'niǎo',       example: '🐦', art: 'bird',       speak: '讷', speakLang: 'zh-CN' },
+    { id: 'o',  main: 'o', mainType: 'text', label: '喔喔', pinyin: 'ō ō',        example: '🐓', art: 'rooster',    speak: '喔', speakLang: 'zh-CN' },
+    { id: 'p',  main: 'p', mainType: 'text', label: '苹果', pinyin: 'píng guǒ',   example: '🍎', art: 'apple',      speak: '坡', speakLang: 'zh-CN' },
+    { id: 'q',  main: 'q', mainType: 'text', label: '球',   pinyin: 'qiú',        example: '⚽', art: 'soccer',     speak: '欺', speakLang: 'zh-CN' },
+    { id: 'r',  main: 'r', mainType: 'text', label: '肉',   pinyin: 'ròu',        example: '🍖', art: 'meat',       speak: '日', speakLang: 'zh-CN' },
+    { id: 's',  main: 's', mainType: 'text', label: '水',   pinyin: 'shuǐ',       example: '💧', art: 'water',      speak: '思', speakLang: 'zh-CN' },
+    { id: 't',  main: 't', mainType: 'text', label: '兔',   pinyin: 'tù',         example: '🐰', art: 'rabbit',     speak: '特', speakLang: 'zh-CN' },
+    { id: 'u',  main: 'u', mainType: 'text', label: '乌龟', pinyin: 'wū guī',     example: '🐢', art: 'turtle',     speak: '乌', speakLang: 'zh-CN' },
+    { id: 'v',  main: 'v', mainType: 'text', label: '鱼',   pinyin: 'yú',         example: '🐟', art: 'fish',       speak: '迂', speakLang: 'zh-CN' },
+    { id: 'w',  main: 'w', mainType: 'text', label: '娃娃', pinyin: 'wá wa',      example: '🧸', art: 'teddy',      speak: '乌', speakLang: 'zh-CN' },
+    { id: 'x',  main: 'x', mainType: 'text', label: '西瓜', pinyin: 'xī guā',     example: '🍉', art: 'watermelon', speak: '希', speakLang: 'zh-CN' },
+    { id: 'y',  main: 'y', mainType: 'text', label: '月亮', pinyin: 'yuè liang',  example: '🌙', art: 'moon',       speak: '衣', speakLang: 'zh-CN' },
+    { id: 'z',  main: 'z', mainType: 'text', label: '桌子', pinyin: 'zhuō zi',    example: '🪑', art: 'table',      speak: '资', speakLang: 'zh-CN' }
   ],
 
-  /* ---------- 数字（0–9，10 个） ---------- */
+  /* ---------- 数字（0–9，10 个）；每个数字使用不同主题的插画重复对应数量 ---------- */
   numbers: [
-    { id: '0', main: '0', mainType: 'text', label: '零', pinyin: 'líng', example: '🍽️', speak: '零', speakLang: 'zh-CN' },
-    { id: '1', main: '1', mainType: 'text', label: '一', pinyin: 'yī',   example: '🍎', speak: '一', speakLang: 'zh-CN' },
-    { id: '2', main: '2', mainType: 'text', label: '二', pinyin: 'èr',   example: '🍎', speak: '二', speakLang: 'zh-CN' },
-    { id: '3', main: '3', mainType: 'text', label: '三', pinyin: 'sān',  example: '🍎', speak: '三', speakLang: 'zh-CN' },
-    { id: '4', main: '4', mainType: 'text', label: '四', pinyin: 'sì',   example: '🍎', speak: '四', speakLang: 'zh-CN' },
-    { id: '5', main: '5', mainType: 'text', label: '五', pinyin: 'wǔ',   example: '🍎', speak: '五', speakLang: 'zh-CN' },
-    { id: '6', main: '6', mainType: 'text', label: '六', pinyin: 'liù',  example: '🍎', speak: '六', speakLang: 'zh-CN' },
-    { id: '7', main: '7', mainType: 'text', label: '七', pinyin: 'qī',   example: '🍎', speak: '七', speakLang: 'zh-CN' },
-    { id: '8', main: '8', mainType: 'text', label: '八', pinyin: 'bā',   example: '🍎', speak: '八', speakLang: 'zh-CN' },
-    { id: '9', main: '9', mainType: 'text', label: '九', pinyin: 'jiǔ',  example: '🍎', speak: '九', speakLang: 'zh-CN' }
+    { id: '0', main: '0', mainType: 'text', label: '零', pinyin: 'líng', example: '🍽️', art: 'plate',     speak: '零', speakLang: 'zh-CN' },
+    { id: '1', main: '1', mainType: 'text', label: '一', pinyin: 'yī',   example: '🍎', art: 'apple',     speak: '一', speakLang: 'zh-CN' },
+    { id: '2', main: '2', mainType: 'text', label: '二', pinyin: 'èr',   example: '🐰', art: 'rabbit',    speak: '二', speakLang: 'zh-CN' },
+    { id: '3', main: '3', mainType: 'text', label: '三', pinyin: 'sān',  example: '⭐', art: 'star',      speak: '三', speakLang: 'zh-CN' },
+    { id: '4', main: '4', mainType: 'text', label: '四', pinyin: 'sì',   example: '🌸', art: 'flower',    speak: '四', speakLang: 'zh-CN' },
+    { id: '5', main: '5', mainType: 'text', label: '五', pinyin: 'wǔ',   example: '🐟', art: 'fish',      speak: '五', speakLang: 'zh-CN' },
+    { id: '6', main: '6', mainType: 'text', label: '六', pinyin: 'liù',  example: '🥚', art: 'egg',       speak: '六', speakLang: 'zh-CN' },
+    { id: '7', main: '7', mainType: 'text', label: '七', pinyin: 'qī',   example: '🍪', art: 'cookie',    speak: '七', speakLang: 'zh-CN' },
+    { id: '8', main: '8', mainType: 'text', label: '八', pinyin: 'bā',   example: '🐦', art: 'bird',      speak: '八', speakLang: 'zh-CN' },
+    { id: '9', main: '9', mainType: 'text', label: '九', pinyin: 'jiǔ',  example: '❤️', art: 'heart-red', speak: '九', speakLang: 'zh-CN' }
   ],
 
   /* ---------- 颜色（9 种） ---------- */
   colors: [
-    { id: 'red',    main: '#E53935', mainType: 'color', label: '红色', pinyin: 'hóng sè', example: '🍎', speak: '红色', speakLang: 'zh-CN' },
-    { id: 'yellow', main: '#FDD835', mainType: 'color', label: '黄色', pinyin: 'huáng sè', example: '🍌', speak: '黄色', speakLang: 'zh-CN' },
-    { id: 'blue',   main: '#1E88E5', mainType: 'color', label: '蓝色', pinyin: 'lán sè', example: '💧', speak: '蓝色', speakLang: 'zh-CN' },
-    { id: 'green',  main: '#43A047', mainType: 'color', label: '绿色', pinyin: 'lǜ sè', example: '🌿', speak: '绿色', speakLang: 'zh-CN' },
-    { id: 'orange', main: '#FB8C00', mainType: 'color', label: '橙色', pinyin: 'chéng sè', example: '🍊', speak: '橙色', speakLang: 'zh-CN' },
-    { id: 'purple', main: '#8E24AA', mainType: 'color', label: '紫色', pinyin: 'zǐ sè', example: '🍇', speak: '紫色', speakLang: 'zh-CN' },
-    { id: 'black',  main: '#212121', mainType: 'color', label: '黑色', pinyin: 'hēi sè', example: '🐧', speak: '黑色', speakLang: 'zh-CN' },
-    { id: 'white',  main: '#FFFFFF', mainType: 'color', label: '白色', pinyin: 'bái sè', example: '☁️', speak: '白色', speakLang: 'zh-CN' },
-    { id: 'pink',   main: '#F48FB1', mainType: 'color', label: '粉色', pinyin: 'fěn sè', example: '🌸', speak: '粉色', speakLang: 'zh-CN' }
+    { id: 'red',    main: '#E53935', mainType: 'color', label: '红色', pinyin: 'hóng sè',  example: '🍎', art: 'apple',    speak: '红色', speakLang: 'zh-CN' },
+    { id: 'yellow', main: '#FDD835', mainType: 'color', label: '黄色', pinyin: 'huáng sè', example: '🍌', art: 'banana',   speak: '黄色', speakLang: 'zh-CN' },
+    { id: 'blue',   main: '#1E88E5', mainType: 'color', label: '蓝色', pinyin: 'lán sè',   example: '💧', art: 'water',    speak: '蓝色', speakLang: 'zh-CN' },
+    { id: 'green',  main: '#43A047', mainType: 'color', label: '绿色', pinyin: 'lǜ sè',    example: '🌿', art: 'grass',    speak: '绿色', speakLang: 'zh-CN' },
+    { id: 'orange', main: '#FB8C00', mainType: 'color', label: '橙色', pinyin: 'chéng sè', example: '🍊', art: 'orange',   speak: '橙色', speakLang: 'zh-CN' },
+    { id: 'purple', main: '#8E24AA', mainType: 'color', label: '紫色', pinyin: 'zǐ sè',    example: '🍇', art: 'grapes',   speak: '紫色', speakLang: 'zh-CN' },
+    { id: 'black',  main: '#212121', mainType: 'color', label: '黑色', pinyin: 'hēi sè',   example: '🐧', art: 'penguin',  speak: '黑色', speakLang: 'zh-CN' },
+    { id: 'white',  main: '#FFFFFF', mainType: 'color', label: '白色', pinyin: 'bái sè',   example: '☁️', art: 'cloud',    speak: '白色', speakLang: 'zh-CN' },
+    { id: 'pink',   main: '#F48FB1', mainType: 'color', label: '粉色', pinyin: 'fěn sè',   example: '🌸', art: 'flower',   speak: '粉色', speakLang: 'zh-CN' }
   ],
 
   /* ---------- 形状（6 种，CSS 绘制） ---------- */
   shapes: [
-    { id: 'circle',   main: 'circle',   mainType: 'shape', label: '圆形',   pinyin: 'yuán xíng',      example: '🍪', speak: '圆形',   speakLang: 'zh-CN', color: '#FF8A65' },
-    { id: 'square',   main: 'square',   mainType: 'shape', label: '方形',   pinyin: 'fāng xíng',      example: '📦', speak: '方形',   speakLang: 'zh-CN', color: '#FFB74D' },
-    { id: 'triangle', main: 'triangle', mainType: 'shape', label: '三角形', pinyin: 'sān jiǎo xíng',  example: '🍕', speak: '三角形', speakLang: 'zh-CN', color: '#7BC67E' },
-    { id: 'rect',     main: 'rect',     mainType: 'shape', label: '长方形', pinyin: 'cháng fāng xíng', example: '📱', speak: '长方形', speakLang: 'zh-CN', color: '#A48FF5' },
-    { id: 'star',     main: 'star',     mainType: 'shape', label: '星星',   pinyin: 'xīng xing',      example: '⭐', speak: '星星',   speakLang: 'zh-CN', color: '#FFD54F' },
-    { id: 'heart',    main: 'heart',    mainType: 'shape', label: '爱心',   pinyin: 'ài xīn',         example: '❤️', speak: '爱心',   speakLang: 'zh-CN', color: '#F48FB1' }
+    { id: 'circle',   main: 'circle',   mainType: 'shape', label: '圆形',   pinyin: 'yuán xíng',      example: '🍪', art: 'cookie',    speak: '圆形',   speakLang: 'zh-CN', color: '#FF8A65' },
+    { id: 'square',   main: 'square',   mainType: 'shape', label: '方形',   pinyin: 'fāng xíng',      example: '📦', art: 'box',       speak: '方形',   speakLang: 'zh-CN', color: '#FFB74D' },
+    { id: 'triangle', main: 'triangle', mainType: 'shape', label: '三角形', pinyin: 'sān jiǎo xíng',  example: '🍕', art: 'pizza',     speak: '三角形', speakLang: 'zh-CN', color: '#7BC67E' },
+    { id: 'rect',     main: 'rect',     mainType: 'shape', label: '长方形', pinyin: 'cháng fāng xíng', example: '📱', art: 'phone',    speak: '长方形', speakLang: 'zh-CN', color: '#A48FF5' },
+    { id: 'star',     main: 'star',     mainType: 'shape', label: '星星',   pinyin: 'xīng xing',      example: '⭐', art: 'star',      speak: '星星',   speakLang: 'zh-CN', color: '#FFD54F' },
+    { id: 'heart',    main: 'heart',    mainType: 'shape', label: '爱心',   pinyin: 'ài xīn',         example: '❤️', art: 'heart-red', speak: '爱心',   speakLang: 'zh-CN', color: '#F48FB1' }
   ],
 
   /* ---------- 英文字母（A–Z，26 个） ---------- */
   letters: [
-    { id: 'A', main: 'A', mainType: 'text', label: '苹果',   pinyin: 'píng guǒ',   example: '🍎', word: 'apple',     speak: 'A, apple',     speakLang: 'en-US' },
-    { id: 'B', main: 'B', mainType: 'text', label: '球',     pinyin: 'qiú',        example: '⚽', word: 'ball',      speak: 'B, ball',      speakLang: 'en-US' },
-    { id: 'C', main: 'C', mainType: 'text', label: '猫',     pinyin: 'māo',        example: '🐱', word: 'cat',       speak: 'C, cat',       speakLang: 'en-US' },
-    { id: 'D', main: 'D', mainType: 'text', label: '狗',     pinyin: 'gǒu',        example: '🐶', word: 'dog',       speak: 'D, dog',       speakLang: 'en-US' },
-    { id: 'E', main: 'E', mainType: 'text', label: '鸡蛋',   pinyin: 'jī dàn',     example: '🥚', word: 'egg',       speak: 'E, egg',       speakLang: 'en-US' },
-    { id: 'F', main: 'F', mainType: 'text', label: '鱼',     pinyin: 'yú',         example: '🐟', word: 'fish',      speak: 'F, fish',      speakLang: 'en-US' },
-    { id: 'G', main: 'G', mainType: 'text', label: '葡萄',   pinyin: 'pú tao',     example: '🍇', word: 'grapes',    speak: 'G, grapes',    speakLang: 'en-US' },
-    { id: 'H', main: 'H', mainType: 'text', label: '帽子',   pinyin: 'mào zi',     example: '🎩', word: 'hat',       speak: 'H, hat',       speakLang: 'en-US' },
-    { id: 'I', main: 'I', mainType: 'text', label: '冰淇淋', pinyin: 'bīng qí lín', example: '🍦', word: 'ice cream', speak: 'I, ice cream', speakLang: 'en-US' },
-    { id: 'J', main: 'J', mainType: 'text', label: '果汁',   pinyin: 'guǒ zhī',    example: '🧃', word: 'juice',     speak: 'J, juice',     speakLang: 'en-US' },
-    { id: 'K', main: 'K', mainType: 'text', label: '风筝',   pinyin: 'fēng zheng', example: '🪁', word: 'kite',      speak: 'K, kite',      speakLang: 'en-US' },
-    { id: 'L', main: 'L', mainType: 'text', label: '狮子',   pinyin: 'shī zi',     example: '🦁', word: 'lion',      speak: 'L, lion',      speakLang: 'en-US' },
-    { id: 'M', main: 'M', mainType: 'text', label: '牛奶',   pinyin: 'niú nǎi',    example: '🥛', word: 'milk',      speak: 'M, milk',      speakLang: 'en-US' },
-    { id: 'N', main: 'N', mainType: 'text', label: '鼻子',   pinyin: 'bí zi',      example: '👃', word: 'nose',      speak: 'N, nose',      speakLang: 'en-US' },
-    { id: 'O', main: 'O', mainType: 'text', label: '橙子',   pinyin: 'chéng zi',   example: '🍊', word: 'orange',    speak: 'O, orange',    speakLang: 'en-US' },
-    { id: 'P', main: 'P', mainType: 'text', label: '熊猫',   pinyin: 'xióng māo',  example: '🐼', word: 'panda',     speak: 'P, panda',     speakLang: 'en-US' },
-    { id: 'Q', main: 'Q', mainType: 'text', label: '女王',   pinyin: 'nǚ wáng',    example: '👑', word: 'queen',     speak: 'Q, queen',     speakLang: 'en-US' },
-    { id: 'R', main: 'R', mainType: 'text', label: '兔子',   pinyin: 'tù zi',      example: '🐰', word: 'rabbit',    speak: 'R, rabbit',    speakLang: 'en-US' },
-    { id: 'S', main: 'S', mainType: 'text', label: '太阳',   pinyin: 'tài yáng',   example: '☀️', word: 'sun',       speak: 'S, sun',       speakLang: 'en-US' },
-    { id: 'T', main: 'T', mainType: 'text', label: '树',     pinyin: 'shù',        example: '🌳', word: 'tree',      speak: 'T, tree',      speakLang: 'en-US' },
-    { id: 'U', main: 'U', mainType: 'text', label: '雨伞',   pinyin: 'yǔ sǎn',     example: '☂️', word: 'umbrella',  speak: 'U, umbrella',  speakLang: 'en-US' },
-    { id: 'V', main: 'V', mainType: 'text', label: '面包车', pinyin: 'miàn bāo chē', example: '🚐', word: 'van',     speak: 'V, van',       speakLang: 'en-US' },
-    { id: 'W', main: 'W', mainType: 'text', label: '水',     pinyin: 'shuǐ',       example: '💧', word: 'water',     speak: 'W, water',     speakLang: 'en-US' },
-    { id: 'X', main: 'X', mainType: 'text', label: '木琴',   pinyin: 'mù qín',     example: '🎹', word: 'xylophone', speak: 'X, xylophone', speakLang: 'en-US' },
-    { id: 'Y', main: 'Y', mainType: 'text', label: '黄色',   pinyin: 'huáng sè',   example: '💛', word: 'yellow',    speak: 'Y, yellow',    speakLang: 'en-US' },
-    { id: 'Z', main: 'Z', mainType: 'text', label: '斑马',   pinyin: 'bān mǎ',     example: '🦓', word: 'zebra',     speak: 'Z, zebra',     speakLang: 'en-US' }
+    { id: 'A', main: 'A', mainType: 'text', label: '苹果',   pinyin: 'píng guǒ',   example: '🍎', art: 'apple',     word: 'apple',     speak: 'A, apple',     speakLang: 'en-US' },
+    { id: 'B', main: 'B', mainType: 'text', label: '球',     pinyin: 'qiú',        example: '⚽', art: 'soccer',    word: 'ball',      speak: 'B, ball',      speakLang: 'en-US' },
+    { id: 'C', main: 'C', mainType: 'text', label: '猫',     pinyin: 'māo',        example: '🐱', art: 'cat',       word: 'cat',       speak: 'C, cat',       speakLang: 'en-US' },
+    { id: 'D', main: 'D', mainType: 'text', label: '狗',     pinyin: 'gǒu',        example: '🐶', art: 'dog',       word: 'dog',       speak: 'D, dog',       speakLang: 'en-US' },
+    { id: 'E', main: 'E', mainType: 'text', label: '鸡蛋',   pinyin: 'jī dàn',     example: '🥚', art: 'egg',       word: 'egg',       speak: 'E, egg',       speakLang: 'en-US' },
+    { id: 'F', main: 'F', mainType: 'text', label: '鱼',     pinyin: 'yú',         example: '🐟', art: 'fish',      word: 'fish',      speak: 'F, fish',      speakLang: 'en-US' },
+    { id: 'G', main: 'G', mainType: 'text', label: '葡萄',   pinyin: 'pú tao',     example: '🍇', art: 'grapes',    word: 'grapes',    speak: 'G, grapes',    speakLang: 'en-US' },
+    { id: 'H', main: 'H', mainType: 'text', label: '帽子',   pinyin: 'mào zi',     example: '🎩', art: 'top-hat',   word: 'hat',       speak: 'H, hat',       speakLang: 'en-US' },
+    { id: 'I', main: 'I', mainType: 'text', label: '冰淇淋', pinyin: 'bīng qí lín', example: '🍦', art: 'icecream', word: 'ice cream', speak: 'I, ice cream', speakLang: 'en-US' },
+    { id: 'J', main: 'J', mainType: 'text', label: '果汁',   pinyin: 'guǒ zhī',    example: '🧃', art: 'juice',     word: 'juice',     speak: 'J, juice',     speakLang: 'en-US' },
+    { id: 'K', main: 'K', mainType: 'text', label: '风筝',   pinyin: 'fēng zheng', example: '🪁', art: 'kite',      word: 'kite',      speak: 'K, kite',      speakLang: 'en-US' },
+    { id: 'L', main: 'L', mainType: 'text', label: '狮子',   pinyin: 'shī zi',     example: '🦁', art: 'lion',      word: 'lion',      speak: 'L, lion',      speakLang: 'en-US' },
+    { id: 'M', main: 'M', mainType: 'text', label: '牛奶',   pinyin: 'niú nǎi',    example: '🥛', art: 'milk',      word: 'milk',      speak: 'M, milk',      speakLang: 'en-US' },
+    { id: 'N', main: 'N', mainType: 'text', label: '鼻子',   pinyin: 'bí zi',      example: '👃', art: 'nose',      word: 'nose',      speak: 'N, nose',      speakLang: 'en-US' },
+    { id: 'O', main: 'O', mainType: 'text', label: '橙子',   pinyin: 'chéng zi',   example: '🍊', art: 'orange',    word: 'orange',    speak: 'O, orange',    speakLang: 'en-US' },
+    { id: 'P', main: 'P', mainType: 'text', label: '熊猫',   pinyin: 'xióng māo',  example: '🐼', art: 'panda',     word: 'panda',     speak: 'P, panda',     speakLang: 'en-US' },
+    { id: 'Q', main: 'Q', mainType: 'text', label: '女王',   pinyin: 'nǚ wáng',    example: '👑', art: 'crown',     word: 'queen',     speak: 'Q, queen',     speakLang: 'en-US' },
+    { id: 'R', main: 'R', mainType: 'text', label: '兔子',   pinyin: 'tù zi',      example: '🐰', art: 'rabbit',    word: 'rabbit',    speak: 'R, rabbit',    speakLang: 'en-US' },
+    { id: 'S', main: 'S', mainType: 'text', label: '太阳',   pinyin: 'tài yáng',   example: '☀️', art: 'sun',       word: 'sun',       speak: 'S, sun',       speakLang: 'en-US' },
+    { id: 'T', main: 'T', mainType: 'text', label: '树',     pinyin: 'shù',        example: '🌳', art: 'tree',      word: 'tree',      speak: 'T, tree',      speakLang: 'en-US' },
+    { id: 'U', main: 'U', mainType: 'text', label: '雨伞',   pinyin: 'yǔ sǎn',     example: '☂️', art: 'umbrella',  word: 'umbrella',  speak: 'U, umbrella',  speakLang: 'en-US' },
+    { id: 'V', main: 'V', mainType: 'text', label: '面包车', pinyin: 'miàn bāo chē', example: '🚐', art: 'van',     word: 'van',       speak: 'V, van',       speakLang: 'en-US' },
+    { id: 'W', main: 'W', mainType: 'text', label: '水',     pinyin: 'shuǐ',       example: '💧', art: 'water',     word: 'water',     speak: 'W, water',     speakLang: 'en-US' },
+    { id: 'X', main: 'X', mainType: 'text', label: '木琴',   pinyin: 'mù qín',     example: '🎹', art: 'xylophone', word: 'xylophone', speak: 'X, xylophone', speakLang: 'en-US' },
+    { id: 'Y', main: 'Y', mainType: 'text', label: '黄色',   pinyin: 'huáng sè',   example: '💛', art: 'heart-yellow', word: 'yellow', speak: 'Y, yellow',   speakLang: 'en-US' },
+    { id: 'Z', main: 'Z', mainType: 'text', label: '斑马',   pinyin: 'bān mǎ',     example: '🦓', art: 'zebra',     word: 'zebra',     speak: 'Z, zebra',     speakLang: 'en-US' }
   ],
 
   /* ---------- 英文单词（26 个生活名词） ---------- */
   words: [
-    { id: 'apple',  main: '🍎', mainType: 'emoji', label: '苹果', pinyin: 'píng guǒ',   example: 'apple',  speak: 'apple',  speakLang: 'en-US' },
-    { id: 'banana', main: '🍌', mainType: 'emoji', label: '香蕉', pinyin: 'xiāng jiāo', example: 'banana', speak: 'banana', speakLang: 'en-US' },
-    { id: 'cat',    main: '🐱', mainType: 'emoji', label: '猫',   pinyin: 'māo',        example: 'cat',    speak: 'cat',    speakLang: 'en-US' },
-    { id: 'dog',    main: '🐶', mainType: 'emoji', label: '狗',   pinyin: 'gǒu',        example: 'dog',    speak: 'dog',    speakLang: 'en-US' },
-    { id: 'car',    main: '🚗', mainType: 'emoji', label: '汽车', pinyin: 'qì chē',     example: 'car',    speak: 'car',    speakLang: 'en-US' },
-    { id: 'ball',   main: '⚽', mainType: 'emoji', label: '球',   pinyin: 'qiú',        example: 'ball',   speak: 'ball',   speakLang: 'en-US' },
-    { id: 'book',   main: '📖', mainType: 'emoji', label: '书',   pinyin: 'shū',        example: 'book',   speak: 'book',   speakLang: 'en-US' },
-    { id: 'milk',   main: '🥛', mainType: 'emoji', label: '牛奶', pinyin: 'niú nǎi',    example: 'milk',   speak: 'milk',   speakLang: 'en-US' },
-    { id: 'water',  main: '💧', mainType: 'emoji', label: '水',   pinyin: 'shuǐ',       example: 'water',  speak: 'water',  speakLang: 'en-US' },
-    { id: 'shoe',   main: '👟', mainType: 'emoji', label: '鞋',   pinyin: 'xié',        example: 'shoe',   speak: 'shoe',   speakLang: 'en-US' },
-    { id: 'hat',    main: '🎩', mainType: 'emoji', label: '帽子', pinyin: 'mào zi',     example: 'hat',    speak: 'hat',    speakLang: 'en-US' },
-    { id: 'bed',    main: '🛏️', mainType: 'emoji', label: '床',   pinyin: 'chuáng',     example: 'bed',    speak: 'bed',    speakLang: 'en-US' },
-    { id: 'cup',    main: '🥤', mainType: 'emoji', label: '杯子', pinyin: 'bēi zi',     example: 'cup',    speak: 'cup',    speakLang: 'en-US' },
-    { id: 'fish',   main: '🐟', mainType: 'emoji', label: '鱼',   pinyin: 'yú',         example: 'fish',   speak: 'fish',   speakLang: 'en-US' },
-    { id: 'bird',   main: '🐦', mainType: 'emoji', label: '鸟',   pinyin: 'niǎo',       example: 'bird',   speak: 'bird',   speakLang: 'en-US' },
-    { id: 'sun',    main: '☀️', mainType: 'emoji', label: '太阳', pinyin: 'tài yáng',   example: 'sun',    speak: 'sun',    speakLang: 'en-US' },
-    { id: 'moon',   main: '🌙', mainType: 'emoji', label: '月亮', pinyin: 'yuè liang',  example: 'moon',   speak: 'moon',   speakLang: 'en-US' },
-    { id: 'star',   main: '⭐', mainType: 'emoji', label: '星星', pinyin: 'xīng xing',  example: 'star',   speak: 'star',   speakLang: 'en-US' },
-    { id: 'tree',   main: '🌳', mainType: 'emoji', label: '树',   pinyin: 'shù',        example: 'tree',   speak: 'tree',   speakLang: 'en-US' },
-    { id: 'flower', main: '🌸', mainType: 'emoji', label: '花',   pinyin: 'huā',        example: 'flower', speak: 'flower', speakLang: 'en-US' },
-    { id: 'duck',   main: '🦆', mainType: 'emoji', label: '鸭子', pinyin: 'yā zi',      example: 'duck',   speak: 'duck',   speakLang: 'en-US' },
-    { id: 'bear',   main: '🐻', mainType: 'emoji', label: '熊',   pinyin: 'xióng',      example: 'bear',   speak: 'bear',   speakLang: 'en-US' },
-    { id: 'bike',   main: '🚲', mainType: 'emoji', label: '自行车', pinyin: 'zì xíng chē', example: 'bike', speak: 'bike',   speakLang: 'en-US' },
-    { id: 'cake',   main: '🍰', mainType: 'emoji', label: '蛋糕', pinyin: 'dàn gāo',    example: 'cake',   speak: 'cake',   speakLang: 'en-US' },
-    { id: 'hand',   main: '✋', mainType: 'emoji', label: '手',   pinyin: 'shǒu',       example: 'hand',   speak: 'hand',   speakLang: 'en-US' },
-    { id: 'eye',    main: '👁️', mainType: 'emoji', label: '眼睛', pinyin: 'yǎn jing',   example: 'eye',    speak: 'eye',    speakLang: 'en-US' }
+    { id: 'apple',  main: '🍎', mainType: 'emoji', label: '苹果', pinyin: 'píng guǒ',   example: 'apple',  art: 'apple',    speak: 'apple',  speakLang: 'en-US' },
+    { id: 'banana', main: '🍌', mainType: 'emoji', label: '香蕉', pinyin: 'xiāng jiāo', example: 'banana', art: 'banana',   speak: 'banana', speakLang: 'en-US' },
+    { id: 'cat',    main: '🐱', mainType: 'emoji', label: '猫',   pinyin: 'māo',        example: 'cat',    art: 'cat',      speak: 'cat',    speakLang: 'en-US' },
+    { id: 'dog',    main: '🐶', mainType: 'emoji', label: '狗',   pinyin: 'gǒu',        example: 'dog',    art: 'dog',      speak: 'dog',    speakLang: 'en-US' },
+    { id: 'car',    main: '🚗', mainType: 'emoji', label: '汽车', pinyin: 'qì chē',     example: 'car',    art: 'car',      speak: 'car',    speakLang: 'en-US' },
+    { id: 'ball',   main: '⚽', mainType: 'emoji', label: '球',   pinyin: 'qiú',        example: 'ball',   art: 'soccer',   speak: 'ball',   speakLang: 'en-US' },
+    { id: 'book',   main: '📖', mainType: 'emoji', label: '书',   pinyin: 'shū',        example: 'book',   art: 'book',     speak: 'book',   speakLang: 'en-US' },
+    { id: 'milk',   main: '🥛', mainType: 'emoji', label: '牛奶', pinyin: 'niú nǎi',    example: 'milk',   art: 'milk',     speak: 'milk',   speakLang: 'en-US' },
+    { id: 'water',  main: '💧', mainType: 'emoji', label: '水',   pinyin: 'shuǐ',       example: 'water',  art: 'water',    speak: 'water',  speakLang: 'en-US' },
+    { id: 'shoe',   main: '👟', mainType: 'emoji', label: '鞋',   pinyin: 'xié',        example: 'shoe',   art: 'shoe',     speak: 'shoe',   speakLang: 'en-US' },
+    { id: 'hat',    main: '🎩', mainType: 'emoji', label: '帽子', pinyin: 'mào zi',     example: 'hat',    art: 'top-hat',  speak: 'hat',    speakLang: 'en-US' },
+    { id: 'bed',    main: '🛏️', mainType: 'emoji', label: '床',   pinyin: 'chuáng',     example: 'bed',    art: 'bed',      speak: 'bed',    speakLang: 'en-US' },
+    { id: 'cup',    main: '🥤', mainType: 'emoji', label: '杯子', pinyin: 'bēi zi',     example: 'cup',    art: 'cup',      speak: 'cup',    speakLang: 'en-US' },
+    { id: 'fish',   main: '🐟', mainType: 'emoji', label: '鱼',   pinyin: 'yú',         example: 'fish',   art: 'fish',     speak: 'fish',   speakLang: 'en-US' },
+    { id: 'bird',   main: '🐦', mainType: 'emoji', label: '鸟',   pinyin: 'niǎo',       example: 'bird',   art: 'bird',     speak: 'bird',   speakLang: 'en-US' },
+    { id: 'sun',    main: '☀️', mainType: 'emoji', label: '太阳', pinyin: 'tài yáng',   example: 'sun',    art: 'sun',      speak: 'sun',    speakLang: 'en-US' },
+    { id: 'moon',   main: '🌙', mainType: 'emoji', label: '月亮', pinyin: 'yuè liang',  example: 'moon',   art: 'moon',     speak: 'moon',   speakLang: 'en-US' },
+    { id: 'star',   main: '⭐', mainType: 'emoji', label: '星星', pinyin: 'xīng xing',  example: 'star',   art: 'star',     speak: 'star',   speakLang: 'en-US' },
+    { id: 'tree',   main: '🌳', mainType: 'emoji', label: '树',   pinyin: 'shù',        example: 'tree',   art: 'tree',     speak: 'tree',   speakLang: 'en-US' },
+    { id: 'flower', main: '🌸', mainType: 'emoji', label: '花',   pinyin: 'huā',        example: 'flower', art: 'flower',   speak: 'flower', speakLang: 'en-US' },
+    { id: 'duck',   main: '🦆', mainType: 'emoji', label: '鸭子', pinyin: 'yā zi',      example: 'duck',   art: 'duck',     speak: 'duck',   speakLang: 'en-US' },
+    { id: 'bear',   main: '🐻', mainType: 'emoji', label: '熊',   pinyin: 'xióng',      example: 'bear',   art: 'bear',     speak: 'bear',   speakLang: 'en-US' },
+    { id: 'bike',   main: '🚲', mainType: 'emoji', label: '自行车', pinyin: 'zì xíng chē', example: 'bike', art: 'bike',     speak: 'bike',   speakLang: 'en-US' },
+    { id: 'cake',   main: '🍰', mainType: 'emoji', label: '蛋糕', pinyin: 'dàn gāo',    example: 'cake',   art: 'cake',     speak: 'cake',   speakLang: 'en-US' },
+    { id: 'hand',   main: '✋', mainType: 'emoji', label: '手',   pinyin: 'shǒu',       example: 'hand',   art: 'hand',     speak: 'hand',   speakLang: 'en-US' },
+    { id: 'eye',    main: '👁️', mainType: 'emoji', label: '眼睛', pinyin: 'yǎn jing',   example: 'eye',    art: 'eye',      speak: 'eye',    speakLang: 'en-US' }
   ]
 };
 
@@ -1839,6 +2380,12 @@ const EN_TABS = [
 const SECTION_LABEL = {
   pinyin: '拼音', numbers: '数字', colors: '颜色', shapes: '形状', english: '英文'
 };
+
+/* 所有学习板块：点导航先看总览，点卡片再进入单项 */
+const OVERVIEW_FIRST = { pinyin: true, numbers: true, colors: true, shapes: true, english: true };
+
+/* 插画目录（相对 index.html） */
+const ILLU_DIR = 'illustrations/webp/';
 
 /* 首页每日方案：下标 0 = 星期日 … 6 = 星期六 */
 const DAY_PLANS = [
@@ -1936,10 +2483,16 @@ const viewHost = $('viewHost');
 const navEl = $('nav');
 const fsBtnEl = $('fsBtn');
 
-const state = { section: null, source: null, index: 0 };
+/* mode：'home' 首页 / 'overview' 板块总览 / 'detail' 单项学习 */
+const state = { section: null, source: null, index: 0, mode: 'home', galleryScroll: 0 };
 let tintTimer = null;
 let clockTimer = null;
 let currentDateKey = '';
+let lastGreetKey = '';
+let greetAnimTimer = null;
+let greetSpeakTimer = null;
+let stageRO = null;
+let scrollHintRaf = 0;
 
 const WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 const pad2 = (n) => (n < 10 ? '0' : '') + n;
@@ -1978,19 +2531,35 @@ function makeEmojiSpan(text, cls){
 }
 
 /* ============================================================
-   三、语音播报（SpeechSynthesis）
-   - 中文 zh-CN，英文 en-US
+   三、语音播报（离线神经网络音频包 + 系统语音回退）
+   - 优先播放 audio/ 下预生成的神经网络语音（中文男童声、英文童声）
+   - 单词先英文、停顿后再中文；音频缺失/失败自动回退系统语音
    - 短锁 LOCK_MS：点击播报 800ms 内不重复触发
    - force=true：进板块 / 翻页 / 切换英文标签时自动播报，先取消旧语音
    ============================================================ */
 const Speech = {
   synth: ('speechSynthesis' in window) ? window.speechSynthesis : null,
   voices: [],
+  player: null,
   token: 0,
   lastAt: -1e9,
   LOCK_MS: 800,
+  PART_GAP_MS: 220, /* 英文读完 → 中文之间的停顿 */
+  preloaded: {},
+  _gapTimer: null,
+  onDone: null, /* 整段播完后的回调（如首页问候停掉动效）；被 cancel 打断时不触发 */
 
   init(){
+    if(!this.player && typeof Audio === 'function'){
+      try {
+        const p = new Audio();
+        p.preload = 'auto';
+        p.playsInline = true;
+        try { p.setAttribute('playsinline', ''); } catch (e) {}
+        try { p.setAttribute('webkit-playsinline', ''); } catch (e) {}
+        this.player = p;
+      } catch (e) { this.player = null; }
+    }
     if(!this.synth) return;
     const load = () => {
       try { this.voices = this.synth.getVoices() || []; } catch (e) { this.voices = []; }
@@ -2018,58 +2587,163 @@ const Speech = {
         || null;
   },
 
+  /* 提前拉取马上可能点的音频，利用浏览器 / Service Worker 缓存减少首次出声等待 */
+  preload(parts){
+    if(!parts || !parts.length || typeof fetch !== 'function') return;
+    /* file:// 下 fetch 会被跨域策略拦截并刷控制台错误，直接跳过（本地媒体元素仍可正常播放） */
+    if(location.protocol === 'file:') return;
+    parts.forEach((p) => {
+      const url = p && p.audio;
+      if(!url || this.preloaded[url]) return;
+      this.preloaded[url] = true;
+      try {
+        fetch(url).catch(() => { this.preloaded[url] = false; });
+      } catch (e) { this.preloaded[url] = false; }
+    });
+  },
+
   cancel(){
     this.token++;
+    this.onDone = null;
+    clearTimeout(this._gapTimer);
+    this._gapTimer = null;
+    const player = this.player;
+    if(player){
+      try { player.onended = null; player.onerror = null; } catch (e) {}
+      try { player.pause(); } catch (e) {}
+      try { player.currentTime = 0; } catch (e) {}
+    }
     if(!this.synth) return;
     try { this.synth.cancel(); } catch (e) {}
   },
 
-  speak(parts, force){
-    if(!this.synth || !parts || !parts.length) return false;
+  emitDone(token){
+    if(token !== this.token) return;
+    const cb = this.onDone;
+    this.onDone = null;
+    if(typeof cb === 'function'){
+      try { cb(); } catch (e) {}
+    }
+  },
+
+  speak(parts, force, onDone){
+    if(!parts || !parts.length) return false;
+    const hasAudio = !!(this.player && parts.some(p => p && p.audio));
+    if(!this.synth && !hasAudio) return false;
     const now = performance.now();
     if(!force && (now - this.lastAt) < this.LOCK_MS) return false;
     this.lastAt = now;
 
-    let active = false;
-    try { active = !!(this.synth.speaking || this.synth.pending); } catch (e) {}
-    if(active) this.cancel();
-    else this.token++;
-    const token = ++this.token;
+    this.token++;
+    const token = this.token;
+    this.onDone = typeof onDone === 'function' ? onDone : null;
+    clearTimeout(this._gapTimer);
+    this._gapTimer = null;
 
-    let i = 0;
-    const next = () => {
-      if(token !== this.token) return;
-      if(i >= parts.length) return;
-      const p = parts[i++];
-      let u;
-      try { u = new SpeechSynthesisUtterance(String(p.text)); } catch (e) { return; }
-      u.lang = p.lang || 'zh-CN';
-      const voice = this.pickVoice(u.lang);
-      if(voice){ try { u.voice = voice; } catch (e) {} }
-      u.rate = typeof p.rate === 'number' ? p.rate : 0.82;
-      u.pitch = 1.02;
-      u.volume = 1;
-      u.onend = () => { if(token === this.token) next(); };
-      u.onerror = () => { if(token === this.token) next(); };
-      try {
-        if(this.synth.paused){ try { this.synth.resume(); } catch (e) {} }
-        this.synth.speak(u);
-      } catch (e) {}
-    };
-    next();
+    /* 先停掉正在播的音频 / 系统语音，避免叠音 */
+    if(this.player){
+      try { this.player.onended = null; this.player.onerror = null; } catch (e) {}
+      try { this.player.pause(); } catch (e) {}
+    }
+    if(this.synth){
+      try { this.synth.cancel(); } catch (e) {}
+    }
+
+    this.playFrom(parts, 0, token);
     return true;
+  },
+
+  playFrom(parts, i, token){
+    if(token !== this.token) return;
+    if(i >= parts.length){ this.emitDone(token); return; }
+    const p = parts[i] || {};
+    if(!p.audio || !this.player){
+      this.speakTtsFrom(parts, i, token);
+      return;
+    }
+    const player = this.player;
+    let failed = false;
+    const fallback = () => {
+      if(failed || token !== this.token) return;
+      failed = true;
+      try { player.onended = null; player.onerror = null; } catch (e) {}
+      try { player.pause(); } catch (e) {}
+      this.speakTtsFrom(parts, i, token);
+    };
+
+    try { player.onended = null; player.onerror = null; } catch (e) {}
+    try { player.pause(); } catch (e) {}
+    player.onended = () => {
+      if(token !== this.token) return;
+      if(i + 1 >= parts.length){ this.emitDone(token); return; }
+      clearTimeout(this._gapTimer);
+      this._gapTimer = setTimeout(() => {
+        if(token === this.token) this.playFrom(parts, i + 1, token);
+      }, typeof p.gap === 'number' ? p.gap : this.PART_GAP_MS);
+    };
+    player.onerror = fallback;
+    try { player.src = p.audio; } catch (e) { fallback(); return; }
+    let attempt;
+    try { attempt = player.play(); } catch (e) { fallback(); return; }
+    if(attempt && typeof attempt.catch === 'function'){
+      attempt.catch(fallback);
+    }
+  },
+
+  /* 系统语音回退：语速放慢、音调略高，尽量柔和 */
+  speakTtsFrom(parts, i, token){
+    if(token !== this.token) return;
+    if(i >= parts.length){ this.emitDone(token); return; }
+    if(!this.synth) return;
+    const p = parts[i] || {};
+    const text = String(p.text || '').trim();
+    if(!text){ this.speakTtsFrom(parts, i + 1, token); return; }
+    let u;
+    try { u = new SpeechSynthesisUtterance(text); } catch (e) { return; }
+    u.lang = p.lang || 'zh-CN';
+    const voice = this.pickVoice(u.lang);
+    if(voice){ try { u.voice = voice; } catch (e) {} }
+    u.rate = typeof p.rate === 'number' ? p.rate : 0.68;
+    u.pitch = u.lang.indexOf('zh') === 0 ? 1.12 : 1.08;
+    u.volume = 1;
+    u.onend = () => {
+      if(token !== this.token) return;
+      if(i + 1 >= parts.length){ this.emitDone(token); return; }
+      clearTimeout(this._gapTimer);
+      this._gapTimer = setTimeout(() => {
+        if(token === this.token) this.speakTtsFrom(parts, i + 1, token);
+      }, typeof p.gap === 'number' ? p.gap : this.PART_GAP_MS);
+    };
+    u.onerror = () => {
+      if(token === this.token) this.speakTtsFrom(parts, i + 1, token);
+    };
+    try {
+      if(this.synth.paused){ try { this.synth.resume(); } catch (e) {} }
+      this.synth.speak(u);
+    } catch (e) {}
   }
 };
 
+function audioPath(source, item, suffix){
+  const id = String(item && item.id || '').toLowerCase();
+  return 'audio/' + source + '/' + id + (suffix || '') + '.mp3';
+}
+
 function buildSpeech(source, item){
-  /* 单词：先英文，再中文；字母：字母名 + 英文单词；其余：单项中文 */
-  if(source === 'words'){
+  /* 拼音：先读呼读音，稍作停顿再读示例词；单词：先英文童声，再中文男童声 */
+  if(source === 'pinyin'){
     return [
-      { text: item.speak, lang: 'en-US' },
-      { text: item.label, lang: 'zh-CN' }
+      { text: item.speak, lang: 'zh-CN', audio: audioPath('pinyin', item), gap: 340 },
+      { text: item.label, lang: 'zh-CN', audio: audioPath('pinyin', item, '-word') }
     ];
   }
-  return [{ text: item.speak, lang: item.speakLang || 'zh-CN' }];
+  if(source === 'words'){
+    return [
+      { text: item.speak, lang: 'en-US', audio: audioPath('words', item, '-en') },
+      { text: item.label, lang: 'zh-CN', audio: audioPath('words', item, '-zh') }
+    ];
+  }
+  return [{ text: item.speak, lang: item.speakLang || 'zh-CN', audio: audioPath(source, item) }];
 }
 
 function speechLabel(source, item){
@@ -2079,25 +2753,173 @@ function speechLabel(source, item){
 }
 
 /* ============================================================
-   四、日期、问候与首页
+   四、日期、农历、问候与首页
    ============================================================ */
+/* 农历 1900-2099：低 4 位为闰月月份（0 无闰月），bit4-15 为十二月大小（1=30 天），bit16 为闰月大小 */
+const LUNAR_INFO = [
+  0x4bd8,0x4ae0,0xa570,0x54d5,0xd260,0xd950,0x16554,0x56a0,0x9ad0,0x55d2,
+  0x4ae0,0xa5b6,0xa4d0,0xd250,0x1d255,0xb540,0xd6a0,0xada2,0x95b0,0x14977,
+  0x4970,0xa4b0,0xb4b5,0x6a50,0x6d40,0x1ab54,0x2b60,0x9570,0x52f2,0x4970,
+  0x6566,0xd4a0,0xea50,0x16a95,0x5ad0,0x2b60,0x186e3,0x92e0,0x1c8d7,0xc950,
+  0xd4a0,0x1d8a6,0xb550,0x56a0,0x1a5b4,0x25d0,0x92d0,0xd2b2,0xa950,0xb557,
+  0x6ca0,0xb550,0x15355,0x4da0,0xa5b0,0x14573,0x52b0,0xa9a8,0xe950,0x6aa0,
+  0xaea6,0xab50,0x4b60,0xaae4,0xa570,0x5260,0xf263,0xd950,0x5b57,0x56a0,
+  0x96d0,0x4dd5,0x4ad0,0xa4d0,0xd4d4,0xd250,0xd558,0xb540,0xb6a0,0x195a6,
+  0x95b0,0x49b0,0xa974,0xa4b0,0xb27a,0x6a50,0x6d40,0xaf46,0xab60,0x9570,
+  0x4af5,0x4970,0x64b0,0x74a3,0xea50,0x6b58,0x5ac0,0xab60,0x96d5,0x92e0,
+  0xc960,0xd954,0xd4a0,0xda50,0x7552,0x56a0,0xabb7,0x25d0,0x92d0,0xcab5,
+  0xa950,0xb4a0,0xbaa4,0xad50,0x55d9,0x4ba0,0xa5b0,0x15176,0x52b0,0xa930,
+  0x7954,0x6aa0,0xad50,0x5b52,0x4b60,0xa6e6,0xa4e0,0xd260,0xea65,0xd530,
+  0x5aa0,0x76a3,0x96d0,0x4afb,0x4ad0,0xa4d0,0x1d0b6,0xd250,0xd520,0xdd45,
+  0xb5a0,0x56d0,0x55b2,0x49b0,0xa577,0xa4b0,0xaa50,0x1b255,0x6d20,0xada0,
+  0x14b63,0x9370,0x49f8,0x4970,0x64b0,0x168a6,0xea50,0x6aa0,0x1a6c4,0xaae0,
+  0x92e0,0xd2e3,0xc960,0xd557,0xd4a0,0xda50,0x5d55,0x56a0,0xa6d0,0x55d4,
+  0x52d0,0xa9b8,0xa950,0xb4a0,0xb6a6,0xad50,0x55a0,0xaba4,0xa5b0,0x52b0,
+  0xb273,0x6930,0x7337,0x6aa0,0xad50,0x14b55,0x4b60,0xa570,0x54e4,0xd160,
+  0xe968,0xd520,0xdaa0,0x16aa6,0x56d0,0x4ae0,0xa9d4,0xa2d0,0xd150,0xf252
+];;
+
+function lunarLeapMonth(y){ return LUNAR_INFO[y - 1900] & 0xf; }
+function lunarLeapDays(y){
+  if(!lunarLeapMonth(y)) return 0;
+  return (LUNAR_INFO[y - 1900] & 0x10000) ? 30 : 29;
+}
+function lunarMonthDays(y, m){
+  return (LUNAR_INFO[y - 1900] & (0x10000 >> m)) ? 30 : 29;
+}
+function lunarYearDays(y){
+  let sum = 348;
+  for(let bit = 0x8000; bit > 0x8; bit >>= 1){
+    if(LUNAR_INFO[y - 1900] & bit) sum += 1;
+  }
+  return sum + lunarLeapDays(y);
+}
+
+/* 公历 → 农历：返回 { year, month, day, isLeap }，超出 1900-2099 返回 null */
+function solarToLunar(y, m, d){
+  if(y < 1900 || y > 2099) return null;
+  let offset = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 31)) / 86400000);
+  if(offset < 0) return null;
+  let temp = 0;
+  let year = 1900;
+  for(; year < 2100 && offset > 0; year++){
+    temp = lunarYearDays(year);
+    offset -= temp;
+  }
+  if(offset < 0){ offset += temp; year--; }
+
+  const leap = lunarLeapMonth(year);
+  let isLeap = false;
+  let month = 1;
+  for(month = 1; month < 13 && offset > 0; month++){
+    if(leap > 0 && month === leap + 1 && !isLeap){
+      --month;
+      isLeap = true;
+      temp = lunarLeapDays(year);
+    } else {
+      temp = lunarMonthDays(year, month);
+    }
+    if(isLeap && month === leap + 1) isLeap = false;
+    offset -= temp;
+  }
+  if(offset === 0 && leap > 0 && month === leap + 1){
+    if(isLeap){ isLeap = false; }
+    else { isLeap = true; --month; }
+  }
+  if(offset < 0){ offset += temp; --month; }
+  return { year, month, day: offset + 1, isLeap };
+}
+
+const LUNAR_MONTHS = ['正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
+const LUNAR_DAYS = [
+  '初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十',
+  '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
+  '二十一', '二十二', '二十三', '二十四', '二十五', '二十六', '二十七', '二十八', '二十九', '三十'
+];
+const YEAR_DIGITS = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+
+function lunarFor(date){
+  const l = solarToLunar(date.getFullYear(), date.getMonth() + 1, date.getDate());
+  if(!l) return null;
+  const monthName = LUNAR_MONTHS[l.month - 1];
+  const dayName = LUNAR_DAYS[l.day - 1];
+  const prefix = l.isLeap ? '闰' : '';
+  return {
+    year: l.year,
+    month: l.month,
+    day: l.day,
+    isLeap: l.isLeap,
+    monthName: monthName,
+    dayName: dayName,
+    text: '农历' + prefix + monthName + dayName
+  };
+}
+
+/* 按时段显示/播报：早上 5-8 / 上午 9-11 / 下午 12-17 / 晚上 18-次日 4 */
+const GREETINGS = {
+  morning:   { greet: '早上好', audio: 'greet-morning',   sub: '新的一天开始啦，今天也要元气满满哦。' },
+  forenoon:  { greet: '上午好', audio: 'greet-forenoon',  sub: '上午精神好，一起听一听、学一学吧。' },
+  afternoon: { greet: '下午好', audio: 'greet-afternoon', sub: '点一点，听一听，今天也要元气满满哦。' },
+  evening:   { greet: '晚上好', audio: 'greet-evening',   sub: '睡前听一听，和今天说声晚安吧。' }
+};
+
 function greetingFor(hour){
-  if(hour < 5)  return { greet: '夜深了', sub: '该休息啦，明天再一起探索吧。' };
-  if(hour < 11) return { greet: '早上好', sub: '新的一天开始啦，今天也要元气满满哦。' };
-  if(hour < 13) return { greet: '中午好', sub: '吃过午饭，来听一个小故事吧。' };
-  if(hour < 18) return { greet: '下午好', sub: '点一点，听一听，今天也要元气满满哦。' };
-  if(hour < 23) return { greet: '晚上好', sub: '睡前听一听，和今天说声晚安吧。' };
-  return { greet: '夜深了', sub: '该休息啦，明天再一起探索吧。' };
+  if(hour >= 5 && hour < 9)  return Object.assign({ key: 'morning' }, GREETINGS.morning);
+  if(hour >= 9 && hour < 12) return Object.assign({ key: 'forenoon' }, GREETINGS.forenoon);
+  if(hour >= 12 && hour < 18) return Object.assign({ key: 'afternoon' }, GREETINGS.afternoon);
+  return {
+    key: 'evening',
+    greet: GREETINGS.evening.greet,
+    audio: GREETINGS.evening.audio,
+    sub: (hour >= 21 || hour < 5) ? '夜深啦，听一听就早点休息吧。' : GREETINGS.evening.sub
+  };
+}
+
+const GREET_AUDIO_DIR = 'audio/greeting/';
+function greetPart(file, text, gap){
+  return { text: text, lang: 'zh-CN', audio: GREET_AUDIO_DIR + file + '.mp3', gap: typeof gap === 'number' ? gap : 0 };
+}
+
+/* 首页问候播报：问候 → 今天日期 → 星期 → 农历（全部由预生成片段拼接，离线可用） */
+function buildGreetingSpeech(now){
+  const g = greetingFor(now.getHours());
+  const lunar = lunarFor(now);
+  const y = now.getFullYear();
+  const month = now.getMonth() + 1;
+  const day = now.getDate();
+  const week = now.getDay();
+  const yearText = String(y).split('').map(ch => YEAR_DIGITS[Number(ch)] || ch).join('');
+  const fullText = g.greet + '呀，宝宝，今天是' + y + '年' + month + '月' + day + '日，' + WEEKDAYS[week] +
+    (lunar ? '，' + lunar.text : '') + '。';
+
+  const parts = [];
+  parts.push(greetPart(g.audio, g.greet + '呀，宝宝', 180));
+  parts.push(greetPart('today', '今天是', 40));
+  const digits = String(y).split('');
+  digits.forEach((ch, idx) => {
+    parts.push(greetPart('num-' + ch, YEAR_DIGITS[Number(ch)] || ch, idx === digits.length - 1 ? 40 : 18));
+  });
+  parts.push(greetPart('year', '年', 90));
+  parts.push(greetPart('month-' + month, month + '月', 30));
+  parts.push(greetPart('day-' + day, day + '日', 240));
+  parts.push(greetPart('week-' + (week === 0 ? 7 : week), WEEKDAYS[week], 240));
+  if(lunar){
+    parts.push(greetPart('lunar', '农历', 30));
+    if(lunar.isLeap) parts.push(greetPart('leap', '闰', 20));
+    parts.push(greetPart(lunar.month === 1 ? 'lunar-month-1' : 'month-' + lunar.month, lunar.monthName, 20));
+    parts.push(greetPart('lunar-day-' + lunar.day, lunar.dayName, 0));
+  }
+  return { parts: parts, text: fullText, greet: g, lunar: lunar, yearText: yearText };
 }
 
 function homeTemplate(){
   return `
   <section class="view home-view view-enter" id="homeView" aria-label="首页">
     <header class="hero">
-      <div class="hero-copy">
-        <div class="hero-eyebrow"><span aria-hidden="true">🌟</span> 每日陪伴</div>
-        <h1 id="greeting">下午好，宝宝！</h1>
-        <p class="hero-date" id="dateLine">2026年1月1日 · 星期四</p>
+      <div class="hero-copy hero-greet" id="heroGreet" role="button" tabindex="0" aria-label="点一点，听今天的问候和日期">
+        <div class="hero-eyebrow"><span aria-hidden="true">🌟</span> 每日陪伴 <span class="greet-hint" id="greetHint">点我听一听</span></div>
+        <h1><span id="greeting">下午好，宝宝！</span><span class="greet-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 9.3v5.4h3.4l4.7 3.7V5.6L7.4 9.3H4z" fill="currentColor"/><path class="wave" d="M15.4 9a4.3 4.3 0 0 1 0 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="wave" d="M17.9 6.6a7.8 7.8 0 0 1 0 10.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></h1>
+        <p class="hero-date"><span id="dateLine">2026年1月1日 · 星期四</span><span class="date-lunar" id="lunarLine">农历十一月十五</span></p>
         <p class="hero-sub" id="heroSub">点一点，听一听，今天也要元气满满哦。</p>
       </div>
       <div class="hero-stats" aria-label="今日概览">
@@ -2165,10 +2987,73 @@ function renderDateTime(now){
   const greetingEl = $('greeting');
   if(!greetingEl) return;
   const g = greetingFor(now.getHours());
+  const lunar = lunarFor(now);
   greetingEl.textContent = g.greet + '，宝宝！';
   $('dateLine').textContent = now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日 · ' + WEEKDAYS[now.getDay()];
+  const lunarEl = $('lunarLine');
+  if(lunarEl){
+    if(lunar){ lunarEl.textContent = lunar.text; lunarEl.hidden = false; }
+    else { lunarEl.hidden = true; }
+  }
   $('heroSub').textContent = g.sub;
-  $('clockLine').textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+  const clockEl = $('clockLine');
+  if(clockEl) clockEl.textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+  const greetEl = $('heroGreet');
+  if(greetEl){
+    greetEl.setAttribute('aria-label', '点一点，听今天的问候和日期：' + buildGreetingSpeech(now).text);
+    greetEl.setAttribute('title', '点我听一听');
+  }
+  lastGreetKey = g.key;
+}
+
+/* 点击/回车首页问候块：弹跳动效 + 播报「早上/上午/下午/晚上好呀，宝宝，今天是…农历…」 */
+function stopGreetingAnim(){
+  clearTimeout(greetAnimTimer);
+  clearTimeout(greetSpeakTimer);
+  greetAnimTimer = null;
+  greetSpeakTimer = null;
+  const el = $('heroGreet');
+  if(el){
+    el.classList.remove('is-tap');
+    el.classList.remove('is-speaking');
+  }
+  const hint = $('greetHint');
+  if(hint) hint.textContent = '点我听一听';
+}
+
+function playGreeting(){
+  const el = $('heroGreet');
+  if(!el) return;
+  clearTimeout(greetAnimTimer);
+  clearTimeout(greetSpeakTimer);
+  el.classList.remove('is-tap');
+  void el.offsetWidth; /* 重启动画 */
+  el.classList.add('is-tap');
+  el.classList.add('is-speaking');
+  const hint = $('greetHint');
+  if(hint) hint.textContent = '正在播报…';
+  greetAnimTimer = setTimeout(() => {
+    const cur = $('heroGreet');
+    if(cur) cur.classList.remove('is-tap');
+  }, 520);
+
+  const parts = buildGreetingSpeech(new Date()).parts;
+  const started = Speech.speak(parts, true, () => {
+    if(state.section === 'home') stopGreetingAnim();
+    else {
+      /* 已离开首页：只清样式，不碰其他内容 */
+      clearTimeout(greetSpeakTimer);
+      greetSpeakTimer = null;
+    }
+  });
+  if(!started){ stopGreetingAnim(); return; }
+  /* 兜底：极端情况下（音频与系统语音都不可用）最多 30 秒也收起动效 */
+  greetSpeakTimer = setTimeout(() => {
+    const cur = $('heroGreet');
+    if(cur){ cur.classList.remove('is-speaking'); cur.classList.remove('is-tap'); }
+    const h = $('greetHint');
+    if(h) h.textContent = '点我听一听';
+  }, 30000);
 }
 
 function describePick(pick){
@@ -2226,10 +3111,14 @@ function updateClock(){
     currentDateKey = key;
     return;
   }
+  const gKey = greetingFor(now.getHours()).key;
   if(key !== currentDateKey){
     currentDateKey = key;
     renderDateTime(now);
     renderHomeData(now);
+  } else if(gKey !== lastGreetKey){
+    /* 跨时段（如 8:59 → 9:00）：同步刷新问候语与播报内容 */
+    renderDateTime(now);
   } else {
     const clockEl = $('clockLine');
     if(clockEl) clockEl.textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
@@ -2237,31 +3126,47 @@ function updateClock(){
 }
 
 function showHome(){
-  if(state.section === 'home') return;
+  if(state.section === 'home' && state.mode === 'home') return;
   Speech.cancel();
   clearTint();
+  if(stageRO){ stageRO.disconnect(); stageRO = null; }
   state.section = 'home';
   state.source = null;
   state.index = 0;
+  state.mode = 'home';
+  state.galleryScroll = 0;
   updateNav();
   viewHost.innerHTML = homeTemplate();
   const now = new Date();
   currentDateKey = dateKeyOf(now);
   renderDateTime(now);
   renderHomeData(now);
+  Speech.preload(buildGreetingSpeech(now).parts);
 }
 
 /* ============================================================
    五、学习模块页
    ============================================================ */
-function moduleTemplate(view){
+function hasOverview(section){
+  return !!OVERVIEW_FIRST[section];
+}
+
+/* 详情统一使用「大图 + 信息」双区布局；全部内容都接入了插画 */
+function usesSplitDetail(source, item){
+  return !!(item && item.art);
+}
+
+function moduleTemplate(view, section){
   const tabsHTML = view.sources.length > 1
     ? EN_TABS.map(t => '<button class="tab" type="button" role="tab" data-source="' + t.source + '" aria-selected="false">' + t.label + '</button>').join('')
     : '';
   return `
-  <section class="view module-view view-enter" id="moduleView" aria-labelledby="moduleTitle">
+  <section class="view module-view view-enter" id="moduleView" aria-labelledby="moduleTitle" data-section="${section}">
     <header class="page-head">
       <div class="head-main">
+        <button id="backBtn" class="back-btn" type="button" aria-label="返回总览" title="返回总览" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
         <div class="head-icon tone-${view.tone}" aria-hidden="true">${view.icon}</div>
         <div class="head-text">
           <div class="head-title-row">
@@ -2280,22 +3185,30 @@ function moduleTemplate(view){
       </div>
     </header>
 
-    <section class="learn-card">
+    <section class="learn-card" id="learnCard">
       <div class="card-top">
         <div class="tabs" id="tabs" role="tablist" aria-label="英文内容分类" hidden>${tabsHTML}</div>
         <div class="kicker" id="kicker"><span class="kicker-mark" aria-hidden="true">✦</span><span id="kickerText"></span></div>
         <span class="pager" id="pager" aria-label="当前进度">1 / 1</span>
+        <span class="scroll-hint" id="scrollHint" aria-hidden="true" hidden>上下滑动看全部</span>
+      </div>
+
+      <div class="gallery" id="gallery" aria-label="${SECTION_LABEL[section] || ''}总览" hidden>
+        <div class="gallery-grid" id="galleryGrid"></div>
       </div>
 
       <div class="stage" id="stage" role="button" tabindex="0" aria-label="点一点，再听一次">
-        <div class="stage-content">
-          <div class="item-main" id="itemMain"></div>
-          <div class="item-label" id="itemLabel"></div>
-          <div class="item-example" id="itemExample"></div>
+        <div class="stage-content" id="stageContent">
+          <div class="detail-art visual" id="detailArt" hidden></div>
+          <div class="detail-info" id="detailInfo">
+            <div class="item-main" id="itemMain"></div>
+            <div class="item-label" id="itemLabel"></div>
+            <div class="item-example" id="itemExample"></div>
+          </div>
         </div>
       </div>
 
-      <footer class="pager-bar">
+      <footer class="pager-bar" id="pagerBar">
         <button id="prevBtn" class="arrow-btn prev" type="button" aria-label="上一个">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 9 15 24l15 15" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -2305,6 +3218,157 @@ function moduleTemplate(view){
       </footer>
     </section>
   </section>`;
+}
+
+/* 插画渲染：优先 load 插画，失败时回退成原 emoji */
+function fillArt(box, item, emojiCls, lazy){
+  box.innerHTML = '';
+  if(!item.art){
+    box.appendChild(makeEmojiSpan(item.example || '🌟', emojiCls));
+    return;
+  }
+  const img = document.createElement('img');
+  img.src = ILLU_DIR + item.art + '.webp';
+  img.alt = '';
+  img.draggable = false;
+  img.decoding = 'async';
+  if(lazy) img.loading = 'lazy';
+  img.addEventListener('error', () => {
+    box.innerHTML = '';
+    box.appendChild(makeEmojiSpan(item.example || '🌟', emojiCls));
+  });
+  box.appendChild(img);
+}
+
+/* 总览网格：每个内容一张小卡片 */
+function buildGallery(section, source){
+  const grid = $('galleryGrid');
+  if(!grid) return;
+  const gallery = $('gallery');
+  if(gallery) gallery.dataset.source = source;
+  const items = DATA[source] || [];
+  grid.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  items.forEach((item, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tile';
+    btn.dataset.source = source;
+    btn.dataset.index = String(i);
+    const aria = source === 'numbers'
+      ? item.main + '，' + item.label
+      : speechLabel(source, item);
+    btn.setAttribute('aria-label', aria + '，进去听一听');
+
+    const chip = document.createElement('span');
+    chip.className = 'tile-chip';
+    if(source === 'colors'){
+      chip.classList.add('chip-swatch');
+      chip.style.background = item.main;
+      chip.setAttribute('aria-hidden', 'true');
+    } else if(source === 'shapes'){
+      chip.classList.add('chip-glyph');
+      chip.setAttribute('aria-hidden', 'true');
+      const mini = document.createElement('span');
+      mini.className = 'v-shape s-' + item.main;
+      mini.style.setProperty('--s', '20px');
+      mini.style.setProperty('--shape-color', item.color);
+      chip.appendChild(mini);
+    } else if(source === 'words'){
+      chip.textContent = String(item.example || '').charAt(0).toUpperCase();
+    } else {
+      chip.textContent = item.main;
+    }
+
+    const art = document.createElement('span');
+    art.className = 'tile-art';
+    fillArt(art, item, 'tile-emoji', true);
+
+    const label = document.createElement('span');
+    label.className = 'tile-label';
+    if(source === 'words'){
+      const w = document.createElement('span');
+      w.className = 'tile-word';
+      w.textContent = item.example;
+      const sub = document.createElement('span');
+      sub.className = 'tile-sub';
+      sub.textContent = item.label;
+      label.append(w, sub);
+    } else {
+      label.appendChild(makeRuby(item.label, item.pinyin));
+    }
+
+    btn.append(chip, art, label);
+    frag.appendChild(btn);
+  });
+  grid.appendChild(frag);
+}
+
+/* 观察舞台尺寸：宽矮时左右排，窄高时上下排 */
+function layoutStage(){
+  const stage = $('stage');
+  if(!stage || stage.hidden) return;
+  const cs = getComputedStyle(stage);
+  const w = stage.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+  const h = stage.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+  if(w <= 0 || h <= 0) return;
+  stage.style.setProperty('--sw', Math.round(w) + 'px');
+  stage.style.setProperty('--sh', Math.round(h) + 'px');
+  const row = (w >= h * 1.25 && w >= 220) || (w >= 760 && w >= h * 0.98);
+  stage.dataset.layout = row ? 'row' : 'col';
+}
+
+function observeStage(){
+  if(stageRO){ stageRO.disconnect(); stageRO = null; }
+  const stage = $('stage');
+  if(!stage || typeof ResizeObserver === 'undefined') return;
+  stageRO = new ResizeObserver(layoutStage);
+  stageRO.observe(stage);
+}
+
+/* 总览提示：内容超出一屏才显示「上下滑动看全部」，滑到底淡出 */
+function updateScrollHint(){
+  const gallery = $('gallery');
+  const hint = $('scrollHint');
+  if(!gallery || !hint || gallery.hidden) return;
+  const overflow = gallery.scrollHeight > gallery.clientHeight + 4;
+  hint.hidden = !overflow;
+  const atEnd = gallery.scrollTop + gallery.clientHeight >= gallery.scrollHeight - 6;
+  hint.classList.toggle('is-off', !overflow || atEnd);
+}
+
+function queueScrollHint(){
+  if(scrollHintRaf) return;
+  scrollHintRaf = requestAnimationFrame(() => {
+    scrollHintRaf = 0;
+    updateScrollHint();
+  });
+}
+
+/* 根据 state.mode 切换总览 / 单项的显隐 */
+function applyModeUI(){
+  const root = $('moduleView');
+  if(!root) return;
+  const overview = state.mode === 'overview';
+  const canOverview = hasOverview(state.section);
+  root.classList.toggle('is-overview', overview);
+  root.classList.toggle('has-overview', canOverview);
+
+  const gallery = $('gallery');
+  const stage = $('stage');
+  const bar = $('pagerBar');
+  const listen = $('listenBtn');
+  const back = $('backBtn');
+  const pager = $('pager');
+  const hint = $('scrollHint');
+
+  if(gallery) gallery.hidden = !overview;
+  if(stage) stage.hidden = overview;
+  if(bar) bar.hidden = overview;
+  if(listen) listen.hidden = overview;
+  if(back) back.hidden = !(canOverview && !overview);
+  if(pager) pager.hidden = overview;
+  if(hint) hint.hidden = !overview;
 }
 
 function updateNav(){
@@ -2330,6 +3394,7 @@ function renderCardTop(){
   const kickerEl = $('kicker');
   if(!tabsEl || !kickerEl) return;
   const view = VIEWS[state.section];
+  const overview = state.mode === 'overview';
   if(view.sources.length > 1){
     tabsEl.hidden = false;
     kickerEl.hidden = true;
@@ -2338,17 +3403,22 @@ function renderCardTop(){
     tabsEl.hidden = true;
     kickerEl.hidden = false;
     const k = $('kickerText');
-    if(k) k.textContent = view.kicker;
+    if(k) k.textContent = overview ? '点一点，进去听一听' : view.kicker;
   }
+  if(overview) updateScrollHint();
 }
 
-function renderMainContent(source, item){
+function renderMainContent(source, item, split){
   const box = $('itemMain');
   if(!box) return;
   box.innerHTML = '';
   const v = document.createElement('div');
   v.className = 'visual';
-  if(item.mainType === 'text'){
+  if(split && source === 'words'){
+    /* 单词详情：大图已经在 detail-art 里，信息区直接展示英文单词 */
+    v.classList.add('v-text', 'v-word');
+    v.textContent = item.example;
+  } else if(item.mainType === 'text'){
     v.classList.add('v-text');
     if(source === 'letters') v.classList.add('v-letter');
     v.textContent = item.main;
@@ -2365,10 +3435,22 @@ function renderMainContent(source, item){
   box.appendChild(v);
 }
 
-function renderExample(source, item){
+function renderExample(source, item, split){
   const box = $('itemExample');
   if(!box) return;
   box.innerHTML = '';
+  box.classList.remove('is-word');
+  if(split){
+    /* 示例插画已经放大到 detail-art（数字在 detail-art 中按数量重复展示） */
+    if(source === 'letters'){
+      box.classList.add('is-word');
+      const w = document.createElement('span');
+      w.className = 'ex-word ex-word--big';
+      w.textContent = item.word || '';
+      box.appendChild(w);
+    }
+    return;
+  }
   if(source === 'numbers'){
     const n = parseInt(item.main, 10);
     if(!n){
@@ -2399,18 +3481,60 @@ function renderExample(source, item){
   }
 }
 
+function renderDetailArt(source, item, split){
+  const box = $('detailArt');
+  if(!box) return;
+  box.innerHTML = '';
+  if(!split){
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  if(source === 'numbers'){
+    const n = parseInt(item.main, 10) || 0;
+    if(n <= 0){
+      /* 0：空盘子单图 */
+      fillArt(box, item, 'art-emoji', false);
+      return;
+    }
+    /* 1–9：按数量重复同主题插画 */
+    const grid = document.createElement('div');
+    grid.className = 'art-count' + (n === 1 ? ' is-one' : '');
+    const cols = (n === 2 || n === 4) ? 2 : 3;
+    grid.style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)';
+    for(let i = 0; i < n; i++){
+      const cell = document.createElement('span');
+      cell.className = 'art-cell';
+      fillArt(cell, item, 'art-emoji', false);
+      grid.appendChild(cell);
+    }
+    box.appendChild(grid);
+    return;
+  }
+  fillArt(box, item, 'art-emoji', false);
+}
+
 function renderItem(autoSpeak){
-  if(state.section === 'home') return;
+  if(state.section === 'home' || !state.section || state.mode === 'overview') return;
   const items = DATA[state.source];
   if(!items) return;
   const item = items[state.index];
   if(!item) return;
   const view = VIEWS[state.section];
+  const split = usesSplitDetail(state.source, item);
 
   const pager = $('pager');
   if(pager) pager.textContent = (state.index + 1) + ' / ' + items.length;
 
-  renderMainContent(state.source, item);
+  const stage = $('stage');
+  if(stage){
+    stage.className = 'stage tone-' + view.tone + (split ? ' is-split' : '');
+    stage.style.backgroundColor = '';
+    stage.dataset.source = state.source;
+    stage.setAttribute('aria-label', '点一点，再听一次：' + speechLabel(state.source, item));
+  }
+
+  renderMainContent(state.source, item, split);
 
   const labelEl = $('itemLabel');
   if(labelEl){
@@ -2418,14 +3542,11 @@ function renderItem(autoSpeak){
     labelEl.appendChild(makeRuby(item.label, item.pinyin));
   }
 
-  renderExample(state.source, item);
+  renderDetailArt(state.source, item, split);
+  renderExample(state.source, item, split);
 
-  const stage = $('stage');
   if(stage){
-    stage.className = 'stage tone-' + view.tone;
-    stage.style.backgroundColor = '';
-    stage.dataset.source = state.source;
-    stage.setAttribute('aria-label', '点一点，再听一次：' + speechLabel(state.source, item));
+    layoutStage();
 
     if(state.source === 'colors') applyTint(item.main);
     else clearTint();
@@ -2441,12 +3562,79 @@ function renderItem(autoSpeak){
   if(autoSpeak){
     Speech.speak(buildSpeech(state.source, item), true);
   }
+  preloadNeighbors();
+}
+
+/* 提前拉取相邻两项的音频，翻页时更跟手 */
+function preloadNeighbors(){
+  if(state.section === 'home' || !state.section || state.mode !== 'detail') return;
+  const items = DATA[state.source];
+  if(!items || items.length < 2) return;
+  const prev = items[(state.index - 1 + items.length) % items.length];
+  const next = items[(state.index + 1) % items.length];
+  if(prev) Speech.preload(buildSpeech(state.source, prev));
+  if(next) Speech.preload(buildSpeech(state.source, next));
 }
 
 function mountModuleView(){
   const view = VIEWS[state.section];
   if(!view) return;
-  viewHost.innerHTML = moduleTemplate(view);
+  viewHost.innerHTML = moduleTemplate(view, state.section);
+  observeStage();
+  if(hasOverview(state.section)) buildGallery(state.section, state.source);
+}
+
+/* 从总览点卡片 / 首页推荐：进入单项学习 */
+function enterDetail(source, index){
+  if(!state.section || state.section === 'home') return;
+  const view = VIEWS[state.section];
+  const items = DATA[source];
+  if(!view || !items || !items.length) return;
+  if(view.sources.indexOf(source) < 0) return;
+  if(!Number.isInteger(index) || index < 0 || index >= items.length) index = 0;
+
+  const gallery = $('gallery');
+  state.galleryScroll = gallery ? gallery.scrollTop : 0;
+
+  state.mode = 'detail';
+  state.source = source;
+  state.index = index;
+
+  applyModeUI();
+  renderCardTop();
+  renderItem(true);
+
+  /* 从总览点进来时，把焦点交给内容面板，键盘 / 读屏继续操作更顺手 */
+  const stage = $('stage');
+  if(stage){
+    try { stage.focus({ preventScroll: true }); } catch (e) { try { stage.focus(); } catch (e2) {} }
+  }
+}
+
+/* 返回该板块的总览，并恢复离开时的滚动位置 */
+function showOverviewOf(section){
+  if(section !== state.section || !hasOverview(section) || state.mode === 'overview') return;
+  Speech.cancel();
+  clearTint();
+
+  const gallery = $('gallery');
+  const sameSource = !!(gallery && gallery.dataset.source === state.source);
+  const keepScroll = sameSource ? (state.galleryScroll || 0) : 0;
+  /* 英文页在单项里切换过标签时，返回总览需要重建对应标签的卡片 */
+  if(!sameSource) buildGallery(section, state.source);
+
+  state.mode = 'overview';
+  applyModeUI();
+  renderCardTop();
+
+  const fresh = $('gallery');
+  if(fresh){
+    fresh.scrollTop = keepScroll;
+    requestAnimationFrame(() => {
+      if(state.mode === 'overview' && $('gallery') === fresh) fresh.scrollTop = keepScroll;
+    });
+  }
+  updateScrollHint();
 }
 
 function openSection(section, opts){
@@ -2467,14 +3655,22 @@ function openSection(section, opts){
   clearTimeout(tintTimer);
   tintTimer = null;
 
+  /* 点导航进入（mode='overview'）：有总览的板块先看总览；首页推荐 / 明确指定时直接进单项 */
+  const mode = (hasOverview(section) && opts.mode === 'overview') ? 'overview' : 'detail';
+  /* 切到总览页时不播报，若上一页还有语音/音频在播要先停掉 */
+  if(mode === 'overview') Speech.cancel();
+
   state.section = section;
   state.source = source;
   state.index = index;
+  state.mode = mode;
+  state.galleryScroll = 0;
 
   updateNav();
   mountModuleView();
+  applyModeUI();
   renderCardTop();
-  renderItem(opts.speak !== false);
+  if(mode === 'detail') renderItem(opts.speak !== false);
 }
 
 function switchSource(source){
@@ -2483,12 +3679,23 @@ function switchSource(source){
   if(state.source === source) return;
   state.source = source;
   state.index = 0;
+  state.galleryScroll = 0;
+  if(state.mode === 'overview'){
+    syncTabs();
+    buildGallery(state.section, state.source);
+    renderCardTop();
+    const gallery = $('gallery');
+    if(gallery) gallery.scrollTop = 0;
+    updateScrollHint();
+    return;
+  }
+  if(state.mode !== 'detail') return;
   syncTabs();
   renderItem(true);
 }
 
 function go(delta){
-  if(state.section === 'home' || !state.section) return;
+  if(state.section === 'home' || !state.section || state.mode !== 'detail') return;
   const items = DATA[state.source];
   if(!items || !items.length) return;
   state.index = (state.index + delta + items.length) % items.length;
@@ -2537,15 +3744,17 @@ function clearTint(){
    七、点击播报与动画
    ============================================================ */
 function popMain(){
-  const v = document.querySelector('#itemMain .visual');
-  if(!v) return;
-  v.classList.remove('pop');
-  void v.offsetWidth; /* 强制重排以重启动画 */
-  v.classList.add('pop');
+  const els = document.querySelectorAll('#stage .visual');
+  if(!els.length) return;
+  els.forEach((v) => {
+    v.classList.remove('pop');
+    void v.offsetWidth; /* 强制重排以重启动画 */
+    v.classList.add('pop');
+  });
 }
 
 function repeatCurrent(){
-  if(state.section === 'home' || !state.section) return;
+  if(state.section === 'home' || !state.section || state.mode !== 'detail') return;
   const items = DATA[state.source];
   const item = items && items[state.index];
   if(!item) return;
@@ -2603,14 +3812,34 @@ function onNavClick(e){
   const btn = (e.target && typeof e.target.closest === 'function') ? e.target.closest('.nav-item') : null;
   if(!btn) return;
   const id = btn.dataset.section;
-  if(id === state.section) return;
+  if(id === state.section){
+    /* 在单项页再点一次当前板块：回到总览 */
+    if(id !== 'home' && state.mode === 'detail' && hasOverview(id)) showOverviewOf(id);
+    return;
+  }
   if(id === 'home') showHome();
-  else openSection(id);
+  else openSection(id, { mode: 'overview' });
 }
 
 function onViewClick(e){
   const t = e.target;
   if(!t || typeof t.closest !== 'function') return;
+
+  if(t.closest('#heroGreet')){
+    playGreeting();
+    return;
+  }
+
+  const tile = t.closest('.tile');
+  if(tile){
+    enterDetail(tile.dataset.source, parseInt(tile.dataset.index, 10) || 0);
+    return;
+  }
+
+  if(t.closest('#backBtn')){
+    showOverviewOf(state.section);
+    return;
+  }
 
   const pick = t.closest('.pick-row');
   if(pick){
@@ -2642,9 +3871,47 @@ function onViewClick(e){
   if(t.closest('#stage')){ repeatCurrent(); return; }
 }
 
+/* 手指按下（早于 click）就先拉取接下来要播的音频，减少首次出声等待 */
+function itemRefFromTarget(t){
+  if(!t || typeof t.closest !== 'function') return null;
+  const tile = t.closest('.tile');
+  if(tile) return { source: tile.dataset.source, index: parseInt(tile.dataset.index, 10) || 0 };
+  const pick = t.closest('.pick-row');
+  if(pick) return { source: pick.dataset.source, index: parseInt(pick.dataset.index, 10) || 0 };
+  const discover = t.closest('#discoverBtn');
+  if(discover) return { source: discover.dataset.source, index: parseInt(discover.dataset.index, 10) || 0 };
+  if(state.section && state.section !== 'home' && state.mode === 'detail' && state.source && DATA[state.source]){
+    const items = DATA[state.source];
+    if(t.closest('#prevBtn') || t.closest('#nextBtn')){
+      const d = t.closest('#nextBtn') ? 1 : -1;
+      return { source: state.source, index: (state.index + d + items.length) % items.length };
+    }
+    if(t.closest('#stage') || t.closest('#listenBtn')) return { source: state.source, index: state.index };
+  }
+  return null;
+}
+
+function onViewPointerDown(e){
+  const t = e.target;
+  if(t && typeof t.closest === 'function' && t.closest('#heroGreet')){
+    Speech.preload(buildGreetingSpeech(new Date()).parts);
+    return;
+  }
+  const ref = itemRefFromTarget(t);
+  if(!ref || !ref.source) return;
+  const items = DATA[ref.source];
+  const item = items && items[ref.index];
+  if(item) Speech.preload(buildSpeech(ref.source, item));
+}
+
 function onViewKeydown(e){
   if(e.key !== ' ' && e.key !== 'Enter' && e.key !== 'Spacebar') return;
   const t = e.target;
+  if(t && typeof t.closest === 'function' && t.closest('#heroGreet')){
+    e.preventDefault();
+    playGreeting();
+    return;
+  }
   if(t && typeof t.closest === 'function' && t.closest('#stage')){
     e.preventDefault();
     repeatCurrent();
@@ -2653,11 +3920,14 @@ function onViewKeydown(e){
 
 function onGlobalKeydown(e){
   if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
-    if(state.section === 'home' || !state.section) return;
+    if(state.section === 'home' || !state.section || state.mode !== 'detail') return;
     e.preventDefault();
     go(e.key === 'ArrowLeft' ? -1 : 1);
   } else if(e.key === 'Escape'){
-    if(state.section !== 'home' && !isFullscreen()) showHome();
+    if(isFullscreen() || state.section === 'home' || !state.section) return;
+    if(state.mode === 'overview') showHome();
+    else if(hasOverview(state.section)) showOverviewOf(state.section);
+    else showHome();
   }
 }
 
@@ -2669,7 +3939,10 @@ function init(){
 
   navEl.addEventListener('click', onNavClick);
   viewHost.addEventListener('click', onViewClick);
+  viewHost.addEventListener('pointerdown', onViewPointerDown, { passive: true });
   viewHost.addEventListener('keydown', onViewKeydown);
+  viewHost.addEventListener('scroll', queueScrollHint, true);
+  window.addEventListener('resize', () => { layoutStage(); queueScrollHint(); });
   fsBtnEl.addEventListener('click', toggleFullscreen);
   document.addEventListener('fullscreenchange', updateFsButton);
   document.addEventListener('webkitfullscreenchange', updateFsButton);
