@@ -1,18 +1,21 @@
 /* 宝宝启蒙小课堂 · Service Worker
  *
  * 缓存策略：
- *  - 安装时预缓存核心文件（index.html / manifest / 图标）、121 张学习插画与 386 段语音，单个文件失败不影响整体安装；
+ *  - 安装时预缓存核心文件（index.html / apple.html / manifest / 图标）、121 张学习插画与 386 段语音，单个文件失败不影响整体安装；
  *  - 页面导航（打开页面）：网络优先，3.5 秒内无响应或断网时使用缓存，联网后自动更新缓存；
  *  - 其他同源静态资源：缓存优先，同时在后台更新。
  *
- * 发布新版本时如改动了图标 / 插画等静态文件，请把 VERSION 加 1（例如 v5 → v6）。
+ * 两套页面：index.html（经典版）与 apple.html（苹果风皮肤页）共用同一批插画和语音，都进 CORE。
+ *
+ * 发布新版本时如改动了图标 / 插画等静态文件，请把 VERSION 加 1（例如 v7 → v8）。
  */
-const VERSION = 'baby-learn-v6';
+const VERSION = 'baby-learn-v8';
 const CACHE = VERSION;
 
 const CORE = [
   './',
   './index.html',
+  './apple.html',
   './manifest.webmanifest',
   './icons/icon.svg',
   './icons/icon-192.png',
@@ -577,8 +580,12 @@ async function networkFirst(req) {
   try {
     const fresh = await fetchWithTimeout(req, 3500);
     if (fresh && fresh.ok) {
-      cache.put('./index.html', fresh.clone()).catch(() => {});
       cache.put(req, fresh.clone()).catch(() => {});
+      /* 只有首页导航才刷新 './index.html' 的缓存；apple.html 等其它页面不能覆盖它 */
+      const path = new URL(req.url).pathname;
+      if (path.endsWith('/') || path.endsWith('/index.html')) {
+        cache.put('./index.html', fresh.clone()).catch(() => {});
+      }
     }
     return fresh;
   } catch (err) {

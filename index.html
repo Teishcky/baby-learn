@@ -12,6 +12,15 @@
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <title>宝宝启蒙小课堂</title>
+<script>
+/* 换肤记忆：家长在首页「给爸爸妈妈的小提示」里切到苹果风后，下次打开首页直接进入 apple.html。
+   默认（没有记录 / 记录为 classic）仍停在这个经典版。 */
+(function(){
+  try {
+    if(localStorage.getItem('babyLearnSkin') === 'apple') location.replace('apple.html' + location.hash);
+  } catch (e) {}
+})();
+</script>
 <style>
 /* ============================================================
    设计变量
@@ -881,6 +890,27 @@ ruby rt{
   border-radius: 50%;
   background: #F3B37A;
 }
+/* 给家长的换肤入口：混在「小提示」里的一行小字，宝宝基本不会注意到 */
+.tip-list .skin-btn{
+  display: inline;
+  margin: 0;
+  padding: 0 2px 4px;
+  color: #5B76D8;
+  font-size: inherit;
+  font-weight: 800;
+  line-height: inherit;
+  letter-spacing: .01em;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color .15s ease;
+}
+.tip-list .skin-btn:hover{ color: #3D57B8; }
+.tip-list .skin-btn:active{ transform: translateY(1px); }
+.tip-list .skin-btn:focus-visible{ outline: 2px solid rgba(95, 134, 242, .55); outline-offset: 2px; }
 
 /* ============================================================
    学习模块页
@@ -1559,6 +1589,108 @@ ruby rt{
 }
 .tile-chip.chip-glyph{ padding: 0; }
 .tile-chip .v-shape{ filter: drop-shadow(0 2px 0 rgba(90, 100, 160, .14)); }
+
+/* ============================================================
+   单词总览：按主题分区（主题头吸顶，不另加导航条）
+   #galleryGrid 加 .is-grouped 后由 grid 变为普通块，内部每个
+   .theme-sec 各带一个 .gallery-grid；主题配色通过 CSS 变量注入
+   ============================================================ */
+.gallery-grid.is-grouped{ display: block; }
+.theme-sec{ scroll-margin-top: 4px; }
+.theme-sec + .theme-sec{ margin-top: clamp(14px, 2.2vh, 20px); }
+.theme-head{
+  position: sticky; top: -4px; z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 9px;
+  padding: 7px 0;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 82%, rgba(255, 255, 255, 0) 100%);
+}
+.theme-badge{
+  flex: none;
+  height: 38px;
+  padding: 0 14px 0 5px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7);
+}
+.theme-ico{
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #FFFFFF;
+  font-family: var(--emoji);
+  font-size: 16px;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(97, 112, 178, .14);
+}
+.theme-zh{
+  font-size: clamp(14.5px, 1.45vw, 16px);
+  font-weight: 800;
+  color: var(--deep);
+  letter-spacing: .02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.theme-en{
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--deep);
+  opacity: .62;
+  letter-spacing: .02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.theme-rule{
+  flex: 1 1 auto;
+  min-width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--line) 0%, rgba(255, 255, 255, 0) 100%);
+}
+.theme-num{
+  flex: none;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  background: #F7F8FD;
+  color: #7C86A6;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px #EEF1F9;
+}
+@media (max-width: 640px){
+  .theme-en{ display: none; }
+  .theme-badge{ height: 34px; padding: 0 12px 0 4px; gap: 6px; }
+  .theme-ico{ width: 26px; height: 26px; font-size: 15px; }
+  .theme-head{ margin-bottom: 8px; padding: 6px 0; }
+  .theme-zh{ font-size: 14px; }
+}
+@media (max-width: 640px) and (orientation: portrait) and (max-height: 620px){
+  .theme-head{ margin-bottom: 7px; padding: 5px 0; }
+  .theme-badge{ height: 32px; }
+  .theme-ico{ width: 24px; height: 24px; font-size: 14px; }
+}
+@media (max-height: 480px) and (max-width: 960px) and (orientation: landscape){
+  .theme-sec + .theme-sec{ margin-top: 10px; }
+  .theme-head{ padding: 4px 0; margin-bottom: 6px; }
+  .theme-badge{ height: 30px; padding: 0 10px 0 4px; gap: 5px; }
+  .theme-ico{ width: 24px; height: 24px; font-size: 14px; }
+  .theme-zh{ font-size: 13px; }
+  .theme-en{ display: none; }
+  .theme-num{ height: 24px; padding: 0 8px; font-size: 11px; }
+}
 
 /* ============================================================
    详情双区布局：大图 + 字母/名称
@@ -2317,98 +2449,98 @@ const DATA = {
   /* ---------- 英文单词（92 个，按主题分组；由 content/words.tsv 生成） ---------- */
   /* WORDS_DATA_START */
   words: [
-    { id: 'apple', main: '🍎', mainType: 'emoji', label: '苹果', pinyin: 'píng guǒ', example: 'apple', art: 'apple', speak: 'apple', speakLang: 'en-US' },
-    { id: 'banana', main: '🍌', mainType: 'emoji', label: '香蕉', pinyin: 'xiāng jiāo', example: 'banana', art: 'banana', speak: 'banana', speakLang: 'en-US' },
-    { id: 'pear', main: '🍐', mainType: 'emoji', label: '梨', pinyin: 'lí', example: 'pear', art: 'pear', speak: 'pear', speakLang: 'en-US' },
-    { id: 'peach', main: '🍑', mainType: 'emoji', label: '桃子', pinyin: 'táo zi', example: 'peach', art: 'peach', speak: 'peach', speakLang: 'en-US' },
-    { id: 'egg', main: '🥚', mainType: 'emoji', label: '鸡蛋', pinyin: 'jī dàn', example: 'egg', art: 'egg', speak: 'egg', speakLang: 'en-US' },
-    { id: 'cake', main: '🍰', mainType: 'emoji', label: '蛋糕', pinyin: 'dàn gāo', example: 'cake', art: 'cake', speak: 'cake', speakLang: 'en-US' },
-    { id: 'cookie', main: '🍪', mainType: 'emoji', label: '饼干', pinyin: 'bǐng gān', example: 'cookie', art: 'cookie', speak: 'cookie', speakLang: 'en-US' },
-    { id: 'bread', main: '🍞', mainType: 'emoji', label: '面包', pinyin: 'miàn bāo', example: 'bread', art: 'bread', speak: 'bread', speakLang: 'en-US' },
-    { id: 'candy', main: '🍬', mainType: 'emoji', label: '糖果', pinyin: 'táng guǒ', example: 'candy', art: 'candy', speak: 'candy', speakLang: 'en-US' },
-    { id: 'milk', main: '🥛', mainType: 'emoji', label: '牛奶', pinyin: 'niú nǎi', example: 'milk', art: 'milk', speak: 'milk', speakLang: 'en-US' },
-    { id: 'water', main: '💧', mainType: 'emoji', label: '水', pinyin: 'shuǐ', example: 'water', art: 'water', speak: 'water', speakLang: 'en-US' },
-    { id: 'cat', main: '🐱', mainType: 'emoji', label: '猫', pinyin: 'māo', example: 'cat', art: 'cat', speak: 'cat', speakLang: 'en-US' },
-    { id: 'dog', main: '🐶', mainType: 'emoji', label: '狗', pinyin: 'gǒu', example: 'dog', art: 'dog', speak: 'dog', speakLang: 'en-US' },
-    { id: 'duck', main: '🦆', mainType: 'emoji', label: '鸭子', pinyin: 'yā zi', example: 'duck', art: 'duck', speak: 'duck', speakLang: 'en-US' },
-    { id: 'bear', main: '🐻', mainType: 'emoji', label: '熊', pinyin: 'xióng', example: 'bear', art: 'bear', speak: 'bear', speakLang: 'en-US' },
-    { id: 'fish', main: '🐟', mainType: 'emoji', label: '鱼', pinyin: 'yú', example: 'fish', art: 'fish', speak: 'fish', speakLang: 'en-US' },
-    { id: 'bird', main: '🐦', mainType: 'emoji', label: '鸟', pinyin: 'niǎo', example: 'bird', art: 'bird', speak: 'bird', speakLang: 'en-US' },
-    { id: 'pig', main: '🐷', mainType: 'emoji', label: '猪', pinyin: 'zhū', example: 'pig', art: 'pig', speak: 'pig', speakLang: 'en-US' },
-    { id: 'cow', main: '🐮', mainType: 'emoji', label: '牛', pinyin: 'niú', example: 'cow', art: 'cow', speak: 'cow', speakLang: 'en-US' },
-    { id: 'sheep', main: '🐑', mainType: 'emoji', label: '羊', pinyin: 'yáng', example: 'sheep', art: 'sheep', speak: 'sheep', speakLang: 'en-US' },
-    { id: 'monkey', main: '🐵', mainType: 'emoji', label: '猴子', pinyin: 'hóu zi', example: 'monkey', art: 'monkey', speak: 'monkey', speakLang: 'en-US' },
-    { id: 'rabbit', main: '🐰', mainType: 'emoji', label: '兔子', pinyin: 'tù zi', example: 'rabbit', art: 'rabbit', speak: 'rabbit', speakLang: 'en-US' },
-    { id: 'frog', main: '🐸', mainType: 'emoji', label: '青蛙', pinyin: 'qīng wā', example: 'frog', art: 'frog', speak: 'frog', speakLang: 'en-US' },
-    { id: 'bee', main: '🐝', mainType: 'emoji', label: '蜜蜂', pinyin: 'mì fēng', example: 'bee', art: 'bee', speak: 'bee', speakLang: 'en-US' },
-    { id: 'tiger', main: '🐯', mainType: 'emoji', label: '老虎', pinyin: 'lǎo hǔ', example: 'tiger', art: 'tiger', speak: 'tiger', speakLang: 'en-US' },
-    { id: 'elephant', main: '🐘', mainType: 'emoji', label: '大象', pinyin: 'dà xiàng', example: 'elephant', art: 'elephant', speak: 'elephant', speakLang: 'en-US' },
-    { id: 'horse', main: '🐴', mainType: 'emoji', label: '马', pinyin: 'mǎ', example: 'horse', art: 'horse', speak: 'horse', speakLang: 'en-US' },
-    { id: 'mouse', main: '🐭', mainType: 'emoji', label: '老鼠', pinyin: 'lǎo shǔ', example: 'mouse', art: 'mouse', speak: 'mouse', speakLang: 'en-US' },
-    { id: 'chick', main: '🐤', mainType: 'emoji', label: '小鸡', pinyin: 'xiǎo jī', example: 'chick', art: 'chick', speak: 'chick', speakLang: 'en-US' },
-    { id: 'butterfly', main: '🦋', mainType: 'emoji', label: '蝴蝶', pinyin: 'hú dié', example: 'butterfly', art: 'butterfly', speak: 'butterfly', speakLang: 'en-US' },
-    { id: 'hand', main: '✋', mainType: 'emoji', label: '手', pinyin: 'shǒu', example: 'hand', art: 'hand', speak: 'hand', speakLang: 'en-US' },
-    { id: 'eye', main: '👁️', mainType: 'emoji', label: '眼睛', pinyin: 'yǎn jing', example: 'eye', art: 'eye', speak: 'eye', speakLang: 'en-US' },
-    { id: 'nose', main: '👃', mainType: 'emoji', label: '鼻子', pinyin: 'bí zi', example: 'nose', art: 'nose', speak: 'nose', speakLang: 'en-US' },
-    { id: 'ear', main: '👂', mainType: 'emoji', label: '耳朵', pinyin: 'ěr duo', example: 'ear', art: 'ear', speak: 'ear', speakLang: 'en-US' },
-    { id: 'mouth', main: '👄', mainType: 'emoji', label: '嘴巴', pinyin: 'zuǐ ba', example: 'mouth', art: 'mouth', speak: 'mouth', speakLang: 'en-US' },
-    { id: 'foot', main: '🦶', mainType: 'emoji', label: '脚', pinyin: 'jiǎo', example: 'foot', art: 'foot', speak: 'foot', speakLang: 'en-US' },
-    { id: 'hair', main: '👧', mainType: 'emoji', label: '头发', pinyin: 'tóu fa', example: 'hair', art: 'hair', speak: 'hair', speakLang: 'en-US' },
-    { id: 'book', main: '📖', mainType: 'emoji', label: '书', pinyin: 'shū', example: 'book', art: 'book', speak: 'book', speakLang: 'en-US' },
-    { id: 'ball', main: '⚽', mainType: 'emoji', label: '球', pinyin: 'qiú', example: 'ball', art: 'soccer', speak: 'ball', speakLang: 'en-US' },
-    { id: 'cup', main: '🥤', mainType: 'emoji', label: '杯子', pinyin: 'bēi zi', example: 'cup', art: 'cup', speak: 'cup', speakLang: 'en-US' },
-    { id: 'shoe', main: '👟', mainType: 'emoji', label: '鞋', pinyin: 'xié', example: 'shoe', art: 'shoe', speak: 'shoe', speakLang: 'en-US' },
-    { id: 'hat', main: '🎩', mainType: 'emoji', label: '帽子', pinyin: 'mào zi', example: 'hat', art: 'top-hat', speak: 'hat', speakLang: 'en-US' },
-    { id: 'bed', main: '🛏️', mainType: 'emoji', label: '床', pinyin: 'chuáng', example: 'bed', art: 'bed', speak: 'bed', speakLang: 'en-US' },
-    { id: 'sock', main: '🧦', mainType: 'emoji', label: '袜子', pinyin: 'wà zi', example: 'sock', art: 'sock', speak: 'sock', speakLang: 'en-US' },
-    { id: 'spoon', main: '🥄', mainType: 'emoji', label: '勺子', pinyin: 'sháo zi', example: 'spoon', art: 'spoon', speak: 'spoon', speakLang: 'en-US' },
-    { id: 'bowl', main: '🥣', mainType: 'emoji', label: '碗', pinyin: 'wǎn', example: 'bowl', art: 'bowl', speak: 'bowl', speakLang: 'en-US' },
-    { id: 'chair', main: '🪑', mainType: 'emoji', label: '椅子', pinyin: 'yǐ zi', example: 'chair', art: 'chair', speak: 'chair', speakLang: 'en-US' },
-    { id: 'door', main: '🚪', mainType: 'emoji', label: '门', pinyin: 'mén', example: 'door', art: 'door', speak: 'door', speakLang: 'en-US' },
-    { id: 'key', main: '🔑', mainType: 'emoji', label: '钥匙', pinyin: 'yào shi', example: 'key', art: 'key', speak: 'key', speakLang: 'en-US' },
-    { id: 'umbrella', main: '☂️', mainType: 'emoji', label: '雨伞', pinyin: 'yǔ sǎn', example: 'umbrella', art: 'umbrella', speak: 'umbrella', speakLang: 'en-US' },
-    { id: 'phone', main: '📱', mainType: 'emoji', label: '手机', pinyin: 'shǒu jī', example: 'phone', art: 'phone', speak: 'phone', speakLang: 'en-US' },
-    { id: 'clock', main: '⏰', mainType: 'emoji', label: '钟', pinyin: 'zhōng', example: 'clock', art: 'clock', speak: 'clock', speakLang: 'en-US' },
-    { id: 'box', main: '📦', mainType: 'emoji', label: '盒子', pinyin: 'hé zi', example: 'box', art: 'box', speak: 'box', speakLang: 'en-US' },
-    { id: 'bag', main: '👜', mainType: 'emoji', label: '包', pinyin: 'bāo', example: 'bag', art: 'bag', speak: 'bag', speakLang: 'en-US' },
-    { id: 'bottle', main: '🍼', mainType: 'emoji', label: '奶瓶', pinyin: 'nǎi píng', example: 'bottle', art: 'bottle', speak: 'bottle', speakLang: 'en-US' },
-    { id: 'toy', main: '🧸', mainType: 'emoji', label: '玩具', pinyin: 'wán jù', example: 'toy', art: 'teddy', speak: 'toy', speakLang: 'en-US' },
-    { id: 'car', main: '🚗', mainType: 'emoji', label: '汽车', pinyin: 'qì chē', example: 'car', art: 'car', speak: 'car', speakLang: 'en-US' },
-    { id: 'bike', main: '🚲', mainType: 'emoji', label: '自行车', pinyin: 'zì xíng chē', example: 'bike', art: 'bike', speak: 'bike', speakLang: 'en-US' },
-    { id: 'bus', main: '🚌', mainType: 'emoji', label: '公交车', pinyin: 'gōng jiāo chē', example: 'bus', art: 'bus', speak: 'bus', speakLang: 'en-US' },
-    { id: 'train', main: '🚂', mainType: 'emoji', label: '火车', pinyin: 'huǒ chē', example: 'train', art: 'train', speak: 'train', speakLang: 'en-US' },
-    { id: 'plane', main: '✈️', mainType: 'emoji', label: '飞机', pinyin: 'fēi jī', example: 'plane', art: 'plane', speak: 'plane', speakLang: 'en-US' },
-    { id: 'boat', main: '⛵', mainType: 'emoji', label: '船', pinyin: 'chuán', example: 'boat', art: 'boat', speak: 'boat', speakLang: 'en-US' },
-    { id: 'sun', main: '☀️', mainType: 'emoji', label: '太阳', pinyin: 'tài yáng', example: 'sun', art: 'sun', speak: 'sun', speakLang: 'en-US' },
-    { id: 'moon', main: '🌙', mainType: 'emoji', label: '月亮', pinyin: 'yuè liang', example: 'moon', art: 'moon', speak: 'moon', speakLang: 'en-US' },
-    { id: 'star', main: '⭐', mainType: 'emoji', label: '星星', pinyin: 'xīng xing', example: 'star', art: 'star', speak: 'star', speakLang: 'en-US' },
-    { id: 'tree', main: '🌳', mainType: 'emoji', label: '树', pinyin: 'shù', example: 'tree', art: 'tree', speak: 'tree', speakLang: 'en-US' },
-    { id: 'flower', main: '🌸', mainType: 'emoji', label: '花', pinyin: 'huā', example: 'flower', art: 'flower', speak: 'flower', speakLang: 'en-US' },
-    { id: 'rain', main: '🌧️', mainType: 'emoji', label: '雨', pinyin: 'yǔ', example: 'rain', art: 'rain', speak: 'rain', speakLang: 'en-US' },
-    { id: 'snow', main: '❄️', mainType: 'emoji', label: '雪', pinyin: 'xuě', example: 'snow', art: 'snow', speak: 'snow', speakLang: 'en-US' },
-    { id: 'cloud', main: '☁️', mainType: 'emoji', label: '云', pinyin: 'yún', example: 'cloud', art: 'cloud', speak: 'cloud', speakLang: 'en-US' },
-    { id: 'leaf', main: '🍃', mainType: 'emoji', label: '树叶', pinyin: 'shù yè', example: 'leaf', art: 'leaf', speak: 'leaf', speakLang: 'en-US' },
-    { id: 'river', main: '🏞️', mainType: 'emoji', label: '小河', pinyin: 'xiǎo hé', example: 'river', art: 'river', speak: 'river', speakLang: 'en-US' },
-    { id: 'sea', main: '🌊', mainType: 'emoji', label: '大海', pinyin: 'dà hǎi', example: 'sea', art: 'sea', speak: 'sea', speakLang: 'en-US' },
-    { id: 'red', main: '🔴', mainType: 'emoji', label: '红色', pinyin: 'hóng sè', example: 'red', art: 'crayon-red', speak: 'red', speakLang: 'en-US' },
-    { id: 'blue', main: '🔵', mainType: 'emoji', label: '蓝色', pinyin: 'lán sè', example: 'blue', art: 'crayon-blue', speak: 'blue', speakLang: 'en-US' },
-    { id: 'green', main: '🟢', mainType: 'emoji', label: '绿色', pinyin: 'lǜ sè', example: 'green', art: 'crayon-green', speak: 'green', speakLang: 'en-US' },
-    { id: 'pink', main: '🌷', mainType: 'emoji', label: '粉色', pinyin: 'fěn sè', example: 'pink', art: 'crayon-pink', speak: 'pink', speakLang: 'en-US' },
-    { id: 'yellow', main: '💛', mainType: 'emoji', label: '黄色', pinyin: 'huáng sè', example: 'yellow', art: 'crayon-yellow', speak: 'yellow', speakLang: 'en-US' },
-    { id: 'hello', main: '👋', mainType: 'emoji', label: '你好', pinyin: 'nǐ hǎo', example: 'hello', art: 'hello', speak: 'hello', speakLang: 'en-US' },
-    { id: 'byebye', main: '👋', mainType: 'emoji', label: '再见', pinyin: 'zài jiàn', example: 'bye-bye', art: 'byebye', speak: 'bye-bye', speakLang: 'en-US' },
-    { id: 'thankyou', main: '🙏', mainType: 'emoji', label: '谢谢', pinyin: 'xiè xie', example: 'thank you', art: 'thankyou', speak: 'thank you', speakLang: 'en-US' },
-    { id: 'please', main: '🤲', mainType: 'emoji', label: '请', pinyin: 'qǐng', example: 'please', art: 'please', speak: 'please', speakLang: 'en-US' },
-    { id: 'more', main: '➕', mainType: 'emoji', label: '还要', pinyin: 'hái yào', example: 'more', art: 'more', speak: 'more', speakLang: 'en-US' },
-    { id: 'up', main: '⬆️', mainType: 'emoji', label: '上', pinyin: 'shàng', example: 'up', art: 'up', speak: 'up', speakLang: 'en-US' },
-    { id: 'down', main: '⬇️', mainType: 'emoji', label: '下', pinyin: 'xià', example: 'down', art: 'down', speak: 'down', speakLang: 'en-US' },
-    { id: 'eat', main: '🍽️', mainType: 'emoji', label: '吃', pinyin: 'chī', example: 'eat', art: 'eat', speak: 'eat', speakLang: 'en-US' },
-    { id: 'drink', main: '🥤', mainType: 'emoji', label: '喝', pinyin: 'hē', example: 'drink', art: 'drink', speak: 'drink', speakLang: 'en-US' },
-    { id: 'sleep', main: '😴', mainType: 'emoji', label: '睡觉', pinyin: 'shuì jiào', example: 'sleep', art: 'sleep', speak: 'sleep', speakLang: 'en-US' },
-    { id: 'wash', main: '🧼', mainType: 'emoji', label: '洗', pinyin: 'xǐ', example: 'wash', art: 'wash', speak: 'wash', speakLang: 'en-US' },
-    { id: 'hug', main: '🤗', mainType: 'emoji', label: '抱抱', pinyin: 'bào bào', example: 'hug', art: 'hug', speak: 'hug', speakLang: 'en-US' },
-    { id: 'love', main: '❤️', mainType: 'emoji', label: '爱', pinyin: 'ài', example: 'love', art: 'heart-red', speak: 'love', speakLang: 'en-US' },
-    { id: 'no', main: '🙅', mainType: 'emoji', label: '不', pinyin: 'bù', example: 'no', art: 'no', speak: 'no', speakLang: 'en-US' },
+    { id: 'apple', main: '🍎', mainType: 'emoji', label: '苹果', pinyin: 'píng guǒ', example: 'apple', art: 'apple', theme: 'food', speak: 'apple', speakLang: 'en-US' },
+    { id: 'banana', main: '🍌', mainType: 'emoji', label: '香蕉', pinyin: 'xiāng jiāo', example: 'banana', art: 'banana', theme: 'food', speak: 'banana', speakLang: 'en-US' },
+    { id: 'pear', main: '🍐', mainType: 'emoji', label: '梨', pinyin: 'lí', example: 'pear', art: 'pear', theme: 'food', speak: 'pear', speakLang: 'en-US' },
+    { id: 'peach', main: '🍑', mainType: 'emoji', label: '桃子', pinyin: 'táo zi', example: 'peach', art: 'peach', theme: 'food', speak: 'peach', speakLang: 'en-US' },
+    { id: 'egg', main: '🥚', mainType: 'emoji', label: '鸡蛋', pinyin: 'jī dàn', example: 'egg', art: 'egg', theme: 'food', speak: 'egg', speakLang: 'en-US' },
+    { id: 'cake', main: '🍰', mainType: 'emoji', label: '蛋糕', pinyin: 'dàn gāo', example: 'cake', art: 'cake', theme: 'food', speak: 'cake', speakLang: 'en-US' },
+    { id: 'cookie', main: '🍪', mainType: 'emoji', label: '饼干', pinyin: 'bǐng gān', example: 'cookie', art: 'cookie', theme: 'food', speak: 'cookie', speakLang: 'en-US' },
+    { id: 'bread', main: '🍞', mainType: 'emoji', label: '面包', pinyin: 'miàn bāo', example: 'bread', art: 'bread', theme: 'food', speak: 'bread', speakLang: 'en-US' },
+    { id: 'candy', main: '🍬', mainType: 'emoji', label: '糖果', pinyin: 'táng guǒ', example: 'candy', art: 'candy', theme: 'food', speak: 'candy', speakLang: 'en-US' },
+    { id: 'milk', main: '🥛', mainType: 'emoji', label: '牛奶', pinyin: 'niú nǎi', example: 'milk', art: 'milk', theme: 'food', speak: 'milk', speakLang: 'en-US' },
+    { id: 'water', main: '💧', mainType: 'emoji', label: '水', pinyin: 'shuǐ', example: 'water', art: 'water', theme: 'food', speak: 'water', speakLang: 'en-US' },
+    { id: 'cat', main: '🐱', mainType: 'emoji', label: '猫', pinyin: 'māo', example: 'cat', art: 'cat', theme: 'animal', speak: 'cat', speakLang: 'en-US' },
+    { id: 'dog', main: '🐶', mainType: 'emoji', label: '狗', pinyin: 'gǒu', example: 'dog', art: 'dog', theme: 'animal', speak: 'dog', speakLang: 'en-US' },
+    { id: 'duck', main: '🦆', mainType: 'emoji', label: '鸭子', pinyin: 'yā zi', example: 'duck', art: 'duck', theme: 'animal', speak: 'duck', speakLang: 'en-US' },
+    { id: 'bear', main: '🐻', mainType: 'emoji', label: '熊', pinyin: 'xióng', example: 'bear', art: 'bear', theme: 'animal', speak: 'bear', speakLang: 'en-US' },
+    { id: 'fish', main: '🐟', mainType: 'emoji', label: '鱼', pinyin: 'yú', example: 'fish', art: 'fish', theme: 'animal', speak: 'fish', speakLang: 'en-US' },
+    { id: 'bird', main: '🐦', mainType: 'emoji', label: '鸟', pinyin: 'niǎo', example: 'bird', art: 'bird', theme: 'animal', speak: 'bird', speakLang: 'en-US' },
+    { id: 'pig', main: '🐷', mainType: 'emoji', label: '猪', pinyin: 'zhū', example: 'pig', art: 'pig', theme: 'animal', speak: 'pig', speakLang: 'en-US' },
+    { id: 'cow', main: '🐮', mainType: 'emoji', label: '牛', pinyin: 'niú', example: 'cow', art: 'cow', theme: 'animal', speak: 'cow', speakLang: 'en-US' },
+    { id: 'sheep', main: '🐑', mainType: 'emoji', label: '羊', pinyin: 'yáng', example: 'sheep', art: 'sheep', theme: 'animal', speak: 'sheep', speakLang: 'en-US' },
+    { id: 'monkey', main: '🐵', mainType: 'emoji', label: '猴子', pinyin: 'hóu zi', example: 'monkey', art: 'monkey', theme: 'animal', speak: 'monkey', speakLang: 'en-US' },
+    { id: 'rabbit', main: '🐰', mainType: 'emoji', label: '兔子', pinyin: 'tù zi', example: 'rabbit', art: 'rabbit', theme: 'animal', speak: 'rabbit', speakLang: 'en-US' },
+    { id: 'frog', main: '🐸', mainType: 'emoji', label: '青蛙', pinyin: 'qīng wā', example: 'frog', art: 'frog', theme: 'animal', speak: 'frog', speakLang: 'en-US' },
+    { id: 'bee', main: '🐝', mainType: 'emoji', label: '蜜蜂', pinyin: 'mì fēng', example: 'bee', art: 'bee', theme: 'animal', speak: 'bee', speakLang: 'en-US' },
+    { id: 'tiger', main: '🐯', mainType: 'emoji', label: '老虎', pinyin: 'lǎo hǔ', example: 'tiger', art: 'tiger', theme: 'animal', speak: 'tiger', speakLang: 'en-US' },
+    { id: 'elephant', main: '🐘', mainType: 'emoji', label: '大象', pinyin: 'dà xiàng', example: 'elephant', art: 'elephant', theme: 'animal', speak: 'elephant', speakLang: 'en-US' },
+    { id: 'horse', main: '🐴', mainType: 'emoji', label: '马', pinyin: 'mǎ', example: 'horse', art: 'horse', theme: 'animal', speak: 'horse', speakLang: 'en-US' },
+    { id: 'mouse', main: '🐭', mainType: 'emoji', label: '老鼠', pinyin: 'lǎo shǔ', example: 'mouse', art: 'mouse', theme: 'animal', speak: 'mouse', speakLang: 'en-US' },
+    { id: 'chick', main: '🐤', mainType: 'emoji', label: '小鸡', pinyin: 'xiǎo jī', example: 'chick', art: 'chick', theme: 'animal', speak: 'chick', speakLang: 'en-US' },
+    { id: 'butterfly', main: '🦋', mainType: 'emoji', label: '蝴蝶', pinyin: 'hú dié', example: 'butterfly', art: 'butterfly', theme: 'animal', speak: 'butterfly', speakLang: 'en-US' },
+    { id: 'hand', main: '✋', mainType: 'emoji', label: '手', pinyin: 'shǒu', example: 'hand', art: 'hand', theme: 'body', speak: 'hand', speakLang: 'en-US' },
+    { id: 'eye', main: '👁️', mainType: 'emoji', label: '眼睛', pinyin: 'yǎn jing', example: 'eye', art: 'eye', theme: 'body', speak: 'eye', speakLang: 'en-US' },
+    { id: 'nose', main: '👃', mainType: 'emoji', label: '鼻子', pinyin: 'bí zi', example: 'nose', art: 'nose', theme: 'body', speak: 'nose', speakLang: 'en-US' },
+    { id: 'ear', main: '👂', mainType: 'emoji', label: '耳朵', pinyin: 'ěr duo', example: 'ear', art: 'ear', theme: 'body', speak: 'ear', speakLang: 'en-US' },
+    { id: 'mouth', main: '👄', mainType: 'emoji', label: '嘴巴', pinyin: 'zuǐ ba', example: 'mouth', art: 'mouth', theme: 'body', speak: 'mouth', speakLang: 'en-US' },
+    { id: 'foot', main: '🦶', mainType: 'emoji', label: '脚', pinyin: 'jiǎo', example: 'foot', art: 'foot', theme: 'body', speak: 'foot', speakLang: 'en-US' },
+    { id: 'hair', main: '👧', mainType: 'emoji', label: '头发', pinyin: 'tóu fa', example: 'hair', art: 'hair', theme: 'body', speak: 'hair', speakLang: 'en-US' },
+    { id: 'book', main: '📖', mainType: 'emoji', label: '书', pinyin: 'shū', example: 'book', art: 'book', theme: 'object', speak: 'book', speakLang: 'en-US' },
+    { id: 'ball', main: '⚽', mainType: 'emoji', label: '球', pinyin: 'qiú', example: 'ball', art: 'soccer', theme: 'object', speak: 'ball', speakLang: 'en-US' },
+    { id: 'cup', main: '🥤', mainType: 'emoji', label: '杯子', pinyin: 'bēi zi', example: 'cup', art: 'cup', theme: 'object', speak: 'cup', speakLang: 'en-US' },
+    { id: 'shoe', main: '👟', mainType: 'emoji', label: '鞋', pinyin: 'xié', example: 'shoe', art: 'shoe', theme: 'object', speak: 'shoe', speakLang: 'en-US' },
+    { id: 'hat', main: '🎩', mainType: 'emoji', label: '帽子', pinyin: 'mào zi', example: 'hat', art: 'top-hat', theme: 'object', speak: 'hat', speakLang: 'en-US' },
+    { id: 'bed', main: '🛏️', mainType: 'emoji', label: '床', pinyin: 'chuáng', example: 'bed', art: 'bed', theme: 'object', speak: 'bed', speakLang: 'en-US' },
+    { id: 'sock', main: '🧦', mainType: 'emoji', label: '袜子', pinyin: 'wà zi', example: 'sock', art: 'sock', theme: 'object', speak: 'sock', speakLang: 'en-US' },
+    { id: 'spoon', main: '🥄', mainType: 'emoji', label: '勺子', pinyin: 'sháo zi', example: 'spoon', art: 'spoon', theme: 'object', speak: 'spoon', speakLang: 'en-US' },
+    { id: 'bowl', main: '🥣', mainType: 'emoji', label: '碗', pinyin: 'wǎn', example: 'bowl', art: 'bowl', theme: 'object', speak: 'bowl', speakLang: 'en-US' },
+    { id: 'chair', main: '🪑', mainType: 'emoji', label: '椅子', pinyin: 'yǐ zi', example: 'chair', art: 'chair', theme: 'object', speak: 'chair', speakLang: 'en-US' },
+    { id: 'door', main: '🚪', mainType: 'emoji', label: '门', pinyin: 'mén', example: 'door', art: 'door', theme: 'object', speak: 'door', speakLang: 'en-US' },
+    { id: 'key', main: '🔑', mainType: 'emoji', label: '钥匙', pinyin: 'yào shi', example: 'key', art: 'key', theme: 'object', speak: 'key', speakLang: 'en-US' },
+    { id: 'umbrella', main: '☂️', mainType: 'emoji', label: '雨伞', pinyin: 'yǔ sǎn', example: 'umbrella', art: 'umbrella', theme: 'object', speak: 'umbrella', speakLang: 'en-US' },
+    { id: 'phone', main: '📱', mainType: 'emoji', label: '手机', pinyin: 'shǒu jī', example: 'phone', art: 'phone', theme: 'object', speak: 'phone', speakLang: 'en-US' },
+    { id: 'clock', main: '⏰', mainType: 'emoji', label: '钟', pinyin: 'zhōng', example: 'clock', art: 'clock', theme: 'object', speak: 'clock', speakLang: 'en-US' },
+    { id: 'box', main: '📦', mainType: 'emoji', label: '盒子', pinyin: 'hé zi', example: 'box', art: 'box', theme: 'object', speak: 'box', speakLang: 'en-US' },
+    { id: 'bag', main: '👜', mainType: 'emoji', label: '包', pinyin: 'bāo', example: 'bag', art: 'bag', theme: 'object', speak: 'bag', speakLang: 'en-US' },
+    { id: 'bottle', main: '🍼', mainType: 'emoji', label: '奶瓶', pinyin: 'nǎi píng', example: 'bottle', art: 'bottle', theme: 'object', speak: 'bottle', speakLang: 'en-US' },
+    { id: 'toy', main: '🧸', mainType: 'emoji', label: '玩具', pinyin: 'wán jù', example: 'toy', art: 'teddy', theme: 'object', speak: 'toy', speakLang: 'en-US' },
+    { id: 'car', main: '🚗', mainType: 'emoji', label: '汽车', pinyin: 'qì chē', example: 'car', art: 'car', theme: 'vehicle', speak: 'car', speakLang: 'en-US' },
+    { id: 'bike', main: '🚲', mainType: 'emoji', label: '自行车', pinyin: 'zì xíng chē', example: 'bike', art: 'bike', theme: 'vehicle', speak: 'bike', speakLang: 'en-US' },
+    { id: 'bus', main: '🚌', mainType: 'emoji', label: '公交车', pinyin: 'gōng jiāo chē', example: 'bus', art: 'bus', theme: 'vehicle', speak: 'bus', speakLang: 'en-US' },
+    { id: 'train', main: '🚂', mainType: 'emoji', label: '火车', pinyin: 'huǒ chē', example: 'train', art: 'train', theme: 'vehicle', speak: 'train', speakLang: 'en-US' },
+    { id: 'plane', main: '✈️', mainType: 'emoji', label: '飞机', pinyin: 'fēi jī', example: 'plane', art: 'plane', theme: 'vehicle', speak: 'plane', speakLang: 'en-US' },
+    { id: 'boat', main: '⛵', mainType: 'emoji', label: '船', pinyin: 'chuán', example: 'boat', art: 'boat', theme: 'vehicle', speak: 'boat', speakLang: 'en-US' },
+    { id: 'sun', main: '☀️', mainType: 'emoji', label: '太阳', pinyin: 'tài yáng', example: 'sun', art: 'sun', theme: 'nature', speak: 'sun', speakLang: 'en-US' },
+    { id: 'moon', main: '🌙', mainType: 'emoji', label: '月亮', pinyin: 'yuè liang', example: 'moon', art: 'moon', theme: 'nature', speak: 'moon', speakLang: 'en-US' },
+    { id: 'star', main: '⭐', mainType: 'emoji', label: '星星', pinyin: 'xīng xing', example: 'star', art: 'star', theme: 'nature', speak: 'star', speakLang: 'en-US' },
+    { id: 'tree', main: '🌳', mainType: 'emoji', label: '树', pinyin: 'shù', example: 'tree', art: 'tree', theme: 'nature', speak: 'tree', speakLang: 'en-US' },
+    { id: 'flower', main: '🌸', mainType: 'emoji', label: '花', pinyin: 'huā', example: 'flower', art: 'flower', theme: 'nature', speak: 'flower', speakLang: 'en-US' },
+    { id: 'rain', main: '🌧️', mainType: 'emoji', label: '雨', pinyin: 'yǔ', example: 'rain', art: 'rain', theme: 'nature', speak: 'rain', speakLang: 'en-US' },
+    { id: 'snow', main: '❄️', mainType: 'emoji', label: '雪', pinyin: 'xuě', example: 'snow', art: 'snow', theme: 'nature', speak: 'snow', speakLang: 'en-US' },
+    { id: 'cloud', main: '☁️', mainType: 'emoji', label: '云', pinyin: 'yún', example: 'cloud', art: 'cloud', theme: 'nature', speak: 'cloud', speakLang: 'en-US' },
+    { id: 'leaf', main: '🍃', mainType: 'emoji', label: '树叶', pinyin: 'shù yè', example: 'leaf', art: 'leaf', theme: 'nature', speak: 'leaf', speakLang: 'en-US' },
+    { id: 'river', main: '🏞️', mainType: 'emoji', label: '小河', pinyin: 'xiǎo hé', example: 'river', art: 'river', theme: 'nature', speak: 'river', speakLang: 'en-US' },
+    { id: 'sea', main: '🌊', mainType: 'emoji', label: '大海', pinyin: 'dà hǎi', example: 'sea', art: 'sea', theme: 'nature', speak: 'sea', speakLang: 'en-US' },
+    { id: 'red', main: '🔴', mainType: 'emoji', label: '红色', pinyin: 'hóng sè', example: 'red', art: 'crayon-red', theme: 'color', speak: 'red', speakLang: 'en-US' },
+    { id: 'blue', main: '🔵', mainType: 'emoji', label: '蓝色', pinyin: 'lán sè', example: 'blue', art: 'crayon-blue', theme: 'color', speak: 'blue', speakLang: 'en-US' },
+    { id: 'green', main: '🟢', mainType: 'emoji', label: '绿色', pinyin: 'lǜ sè', example: 'green', art: 'crayon-green', theme: 'color', speak: 'green', speakLang: 'en-US' },
+    { id: 'pink', main: '🌷', mainType: 'emoji', label: '粉色', pinyin: 'fěn sè', example: 'pink', art: 'crayon-pink', theme: 'color', speak: 'pink', speakLang: 'en-US' },
+    { id: 'yellow', main: '💛', mainType: 'emoji', label: '黄色', pinyin: 'huáng sè', example: 'yellow', art: 'crayon-yellow', theme: 'color', speak: 'yellow', speakLang: 'en-US' },
+    { id: 'hello', main: '👋', mainType: 'emoji', label: '你好', pinyin: 'nǐ hǎo', example: 'hello', art: 'hello', theme: 'action', speak: 'hello', speakLang: 'en-US' },
+    { id: 'byebye', main: '👋', mainType: 'emoji', label: '再见', pinyin: 'zài jiàn', example: 'bye-bye', art: 'byebye', theme: 'action', speak: 'bye-bye', speakLang: 'en-US' },
+    { id: 'thankyou', main: '🙏', mainType: 'emoji', label: '谢谢', pinyin: 'xiè xie', example: 'thank you', art: 'thankyou', theme: 'action', speak: 'thank you', speakLang: 'en-US' },
+    { id: 'please', main: '🤲', mainType: 'emoji', label: '请', pinyin: 'qǐng', example: 'please', art: 'please', theme: 'action', speak: 'please', speakLang: 'en-US' },
+    { id: 'more', main: '➕', mainType: 'emoji', label: '还要', pinyin: 'hái yào', example: 'more', art: 'more', theme: 'action', speak: 'more', speakLang: 'en-US' },
+    { id: 'up', main: '⬆️', mainType: 'emoji', label: '上', pinyin: 'shàng', example: 'up', art: 'up', theme: 'action', speak: 'up', speakLang: 'en-US' },
+    { id: 'down', main: '⬇️', mainType: 'emoji', label: '下', pinyin: 'xià', example: 'down', art: 'down', theme: 'action', speak: 'down', speakLang: 'en-US' },
+    { id: 'eat', main: '🍽️', mainType: 'emoji', label: '吃', pinyin: 'chī', example: 'eat', art: 'eat', theme: 'action', speak: 'eat', speakLang: 'en-US' },
+    { id: 'drink', main: '🥤', mainType: 'emoji', label: '喝', pinyin: 'hē', example: 'drink', art: 'drink', theme: 'action', speak: 'drink', speakLang: 'en-US' },
+    { id: 'sleep', main: '😴', mainType: 'emoji', label: '睡觉', pinyin: 'shuì jiào', example: 'sleep', art: 'sleep', theme: 'action', speak: 'sleep', speakLang: 'en-US' },
+    { id: 'wash', main: '🧼', mainType: 'emoji', label: '洗', pinyin: 'xǐ', example: 'wash', art: 'wash', theme: 'action', speak: 'wash', speakLang: 'en-US' },
+    { id: 'hug', main: '🤗', mainType: 'emoji', label: '抱抱', pinyin: 'bào bào', example: 'hug', art: 'hug', theme: 'action', speak: 'hug', speakLang: 'en-US' },
+    { id: 'love', main: '❤️', mainType: 'emoji', label: '爱', pinyin: 'ài', example: 'love', art: 'heart-red', theme: 'action', speak: 'love', speakLang: 'en-US' },
+    { id: 'no', main: '🙅', mainType: 'emoji', label: '不', pinyin: 'bù', example: 'no', art: 'no', theme: 'action', speak: 'no', speakLang: 'en-US' },
   ]
   /* WORDS_DATA_END */
 };
@@ -2465,6 +2597,22 @@ const OVERVIEW_FIRST = { pinyin: true, numbers: true, colors: true, shapes: true
 
 /* 插画目录（相对 index.html） */
 const ILLU_DIR = 'illustrations/webp/';
+
+/* 单词主题：决定单词总览的分区顺序、标题与配色
+   key 与 tools/content.py 的 THEME_HEADERS（content/words.tsv 的分组注释）一一对应；
+   新增主题时两处都要登记，否则该主题单词会落到最后的“更多单词”分区 */
+const WORD_THEMES = [
+  { key: 'food',    zh: '水果食物 · 饮品', en: 'Food & Drink',      icon: '🍎', c: '#FF9A4D', tint: '#FFF3E4', line: '#FFD8B5', deep: '#A9550F' },
+  { key: 'animal',  zh: '动物',           en: 'Animals',           icon: '🐾', c: '#47B380', tint: '#E9F8F0', line: '#BFE8D3', deep: '#1F7550' },
+  { key: 'body',    zh: '身体',           en: 'My Body',           icon: '✋', c: '#EF7C9C', tint: '#FFEDF3', line: '#FBD1DE', deep: '#AE3D5C' },
+  { key: 'object',  zh: '物品',           en: 'Things',            icon: '🧸', c: '#6B8CF2', tint: '#ECF1FF', line: '#CBD8FB', deep: '#3757BC' },
+  { key: 'vehicle', zh: '交通',           en: 'Vehicles',          icon: '🚗', c: '#9A7BEF', tint: '#F2EDFF', line: '#DCD0FB', deep: '#6242B4' },
+  { key: 'nature',  zh: '自然 · 天气',     en: 'Nature & Weather',  icon: '🌤️', c: '#38B4C7', tint: '#E7F7F9', line: '#BCE7EE', deep: '#136F7C' },
+  { key: 'color',   zh: '颜色',           en: 'Colors',            icon: '🎨', c: '#F0A93C', tint: '#FFF6E2', line: '#FBE0AC', deep: '#A2660B' },
+  { key: 'action',  zh: '动作 · 社交',     en: 'Actions & Manners', icon: '👋', c: '#FA8363', tint: '#FFEEE8', line: '#FDD0C2', deep: '#B0482C' }
+];
+/* 未标主题 / 主题 key 未登记的单词统一落到最后这个分区，保证新增内容不会“消失” */
+const WORD_THEME_EXTRA = { key: 'other', zh: '更多单词', en: 'More Words', icon: '✨', c: '#8B93B8', tint: '#F1F3FA', line: '#DFE4F2', deep: '#49537A' };
 
 /* 首页每日方案：下标 0 = 星期日 … 6 = 星期六 */
 const DAY_PLANS = [
@@ -3056,6 +3204,7 @@ function homeTemplate(){
           <li>每次玩 5–10 分钟，跟着宝宝的兴趣走。</li>
           <li>点大图、色块或“再听一次”，都会再读一遍。</li>
           <li>颜色页背景会短暂变成对应颜色，帮助宝宝建立联想。</li>
+          <li class="tip-skin"><span>大人换界面：</span><button class="skin-btn" id="skinBtn" type="button" title="切换成苹果风；内容、插画、读音完全不变，只是样式不同">切换风格 →</button></li>
         </ul>
       </section>
     </div>
@@ -3234,6 +3383,9 @@ function showHome(){
   currentDateKey = dateKeyOf(now);
   renderDateTime(now);
   renderHomeData(now);
+  /* 首页「给爸爸妈妈的小提示」里的换肤入口（每次渲染首页都重新绑定） */
+  const skinBtnEl = $('skinBtn');
+  if(skinBtnEl) skinBtnEl.addEventListener('click', switchSkin);
   Speech.preload(buildGreetingSpeech(now).parts);
 }
 
@@ -3333,7 +3485,125 @@ function fillArt(box, item, emojiCls, lazy){
   box.appendChild(img);
 }
 
-/* 总览网格：每个内容一张小卡片 */
+/* 总览小卡片：一张卡对应一个内容（单词卡片只有插画 + 英文 + 中文） */
+function makeTile(source, item, i){
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'tile';
+  btn.dataset.source = source;
+  btn.dataset.index = String(i);
+  const aria = source === 'numbers'
+    ? item.main + '，' + item.label
+    : speechLabel(source, item);
+  btn.setAttribute('aria-label', aria + '，进去听一听');
+
+  /* 单词卡片只保留「插画 + 英文单词 + 中文」三要素，不放字母徽章 */
+  let chip = null;
+  if(source !== 'words'){
+    chip = document.createElement('span');
+    chip.className = 'tile-chip';
+    if(source === 'colors'){
+      chip.classList.add('chip-swatch');
+      chip.style.background = item.main;
+      chip.setAttribute('aria-hidden', 'true');
+    } else if(source === 'shapes'){
+      chip.classList.add('chip-glyph');
+      chip.setAttribute('aria-hidden', 'true');
+      const mini = document.createElement('span');
+      mini.className = 'v-shape s-' + item.main;
+      mini.style.setProperty('--s', '20px');
+      mini.style.setProperty('--shape-color', item.color);
+      chip.appendChild(mini);
+    } else {
+      chip.textContent = item.main;
+    }
+  }
+
+  const art = document.createElement('span');
+  art.className = 'tile-art';
+  fillArt(art, item, 'tile-emoji', true);
+
+  const label = document.createElement('span');
+  label.className = 'tile-label';
+  if(source === 'words'){
+    const w = document.createElement('span');
+    w.className = 'tile-word';
+    w.textContent = item.example;
+    const sub = document.createElement('span');
+    sub.className = 'tile-sub';
+    sub.textContent = item.label;
+    label.append(w, sub);
+  } else {
+    label.appendChild(makeRuby(item.label, item.pinyin));
+  }
+
+  if(chip) btn.append(chip, art, label);
+  else btn.append(art, label);
+  return btn;
+}
+
+/* 单词总览：按主题分区分组（数据里的 theme 字段由 content/words.tsv 的分组注释生成） */
+function buildWordGallery(grid, items){
+  grid.innerHTML = '';
+  const groups = WORD_THEMES.map((theme) => ({ theme: theme, list: [] }));
+  const byKey = {};
+  groups.forEach((g) => { byKey[g.theme.key] = g; });
+  const rest = [];
+  items.forEach((item, i) => {
+    const g = byKey[item.theme];
+    if(g) g.list.push(i);
+    else rest.push(i);
+  });
+  const sections = groups.filter((g) => g.list.length);
+  if(rest.length) sections.push({ theme: WORD_THEME_EXTRA, list: rest });
+
+  const frag = document.createDocumentFragment();
+  sections.forEach(({ theme, list }) => {
+    const sec = document.createElement('section');
+    sec.className = 'theme-sec';
+    sec.dataset.theme = theme.key;
+    sec.setAttribute('aria-label', theme.zh + '，' + list.length + ' 个单词');
+    sec.style.setProperty('--c', theme.c);
+    sec.style.setProperty('--tint', theme.tint);
+    sec.style.setProperty('--line', theme.line);
+    sec.style.setProperty('--deep', theme.deep);
+
+    const head = document.createElement('header');
+    head.className = 'theme-head';
+    const badge = document.createElement('span');
+    badge.className = 'theme-badge';
+    const ico = document.createElement('span');
+    ico.className = 'theme-ico';
+    ico.setAttribute('aria-hidden', 'true');
+    ico.textContent = theme.icon;
+    const zh = document.createElement('span');
+    zh.className = 'theme-zh';
+    zh.textContent = theme.zh;
+    const en = document.createElement('span');
+    en.className = 'theme-en';
+    en.textContent = theme.en;
+    badge.append(ico, zh, en);
+    const rule = document.createElement('span');
+    rule.className = 'theme-rule';
+    rule.setAttribute('aria-hidden', 'true');
+    const num = document.createElement('span');
+    num.className = 'theme-num';
+    num.textContent = list.length + ' 个';
+    head.append(badge, rule, num);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'gallery-grid';
+    const part = document.createDocumentFragment();
+    list.forEach((i) => part.appendChild(makeTile('words', items[i], i)));
+    wrap.appendChild(part);
+
+    sec.append(head, wrap);
+    frag.appendChild(sec);
+  });
+  grid.appendChild(frag);
+}
+
+/* 总览网格：每个内容一张小卡片；单词按主题分区展示 */
 function buildGallery(section, source){
   const grid = $('galleryGrid');
   if(!grid) return;
@@ -3341,62 +3611,14 @@ function buildGallery(section, source){
   if(gallery) gallery.dataset.source = source;
   const items = DATA[source] || [];
   grid.innerHTML = '';
+  const grouped = source === 'words';
+  grid.classList.toggle('is-grouped', grouped);
+  if(grouped){
+    buildWordGallery(grid, items);
+    return;
+  }
   const frag = document.createDocumentFragment();
-  items.forEach((item, i) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'tile';
-    btn.dataset.source = source;
-    btn.dataset.index = String(i);
-    const aria = source === 'numbers'
-      ? item.main + '，' + item.label
-      : speechLabel(source, item);
-    btn.setAttribute('aria-label', aria + '，进去听一听');
-
-    /* 单词卡片只保留「插画 + 英文单词 + 中文」三要素，不放字母徽章 */
-    let chip = null;
-    if(source !== 'words'){
-      chip = document.createElement('span');
-      chip.className = 'tile-chip';
-      if(source === 'colors'){
-        chip.classList.add('chip-swatch');
-        chip.style.background = item.main;
-        chip.setAttribute('aria-hidden', 'true');
-      } else if(source === 'shapes'){
-        chip.classList.add('chip-glyph');
-        chip.setAttribute('aria-hidden', 'true');
-        const mini = document.createElement('span');
-        mini.className = 'v-shape s-' + item.main;
-        mini.style.setProperty('--s', '20px');
-        mini.style.setProperty('--shape-color', item.color);
-        chip.appendChild(mini);
-      } else {
-        chip.textContent = item.main;
-      }
-    }
-
-    const art = document.createElement('span');
-    art.className = 'tile-art';
-    fillArt(art, item, 'tile-emoji', true);
-
-    const label = document.createElement('span');
-    label.className = 'tile-label';
-    if(source === 'words'){
-      const w = document.createElement('span');
-      w.className = 'tile-word';
-      w.textContent = item.example;
-      const sub = document.createElement('span');
-      sub.className = 'tile-sub';
-      sub.textContent = item.label;
-      label.append(w, sub);
-    } else {
-      label.appendChild(makeRuby(item.label, item.pinyin));
-    }
-
-    if(chip) btn.append(chip, art, label);
-    else btn.append(art, label);
-    frag.appendChild(btn);
-  });
+  items.forEach((item, i) => frag.appendChild(makeTile(source, item, i)));
   grid.appendChild(frag);
 }
 
@@ -3899,6 +4121,23 @@ function updateFsButton(){
   fsBtnEl.setAttribute('aria-label', fs ? '退出全屏' : '全屏');
   const label = fsBtnEl.querySelector('.fs-label');
   if(label) label.textContent = fs ? '退出全屏' : '全屏';
+}
+
+/* ============================================================
+   八·二、换肤（家长入口：首页「给爸爸妈妈的小提示」最后一行）
+   选择记在 localStorage.babyLearnSkin；进入苹果风页面 apple.html 后，
+   那里的页脚「切换风格」会把它改回 classic 并返回本页。
+   ============================================================ */
+const SKIN_KEY = 'babyLearnSkin';
+function skinHashForApple(){
+  if(state.section === 'english') return '#' + (state.source === 'letters' ? 'letters' : 'words');
+  if(state.section && state.section !== 'home' && VIEWS[state.section]) return '#' + state.section;
+  return '';
+}
+function switchSkin(){
+  try { localStorage.setItem(SKIN_KEY, 'apple'); } catch (e) {}
+  Speech.cancel();
+  location.replace('apple.html' + skinHashForApple());
 }
 
 /* ============================================================
